@@ -1,0 +1,25 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "reflexive",
+  "version": "2.0.0",
+  "description": "Portable Reflexive Engineering repository adoption toolkit (reflexive-init, reflexive-setup, reflexive-doctor) for discovery, approval-gated setup, and drift verification.",
+  "author": {
+    "name": "Alper Candemir",
+    "url": "https://github.com/alpercandemir"
+  },
+  "homepage": "https://alpercandemir.github.io/reflexive-engineering/skills/",
+  "repository": "https://github.com/alpercandemir/reflexive-engineering",
+  "license": "MIT",
+  "keywords": [
+    "reflexive-engineering",
+    "adoption",
+    "repository-setup",
+    "verification",
+    "skills"
+  ],
+  "skills": [
+    "./.agents/skills/reflexive-init",
+    "./.agents/skills/reflexive-setup",
+    "./.agents/skills/reflexive-doctor"
+  ]
+}

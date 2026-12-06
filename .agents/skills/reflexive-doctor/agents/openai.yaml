@@ -1,0 +1,7 @@
+interface:
+  display_name: "Reflexive Doctor (Verify & Audit)"
+  short_description: "Run a read-only verification and drift audit on a repository's Reflexive Engineering playground."
+  default_prompt: "Use $reflexive-doctor to run deterministic checks and a clearly separated semantic audit of this repository's Reflexive Engineering setup without modifying files."
+
+policy:
+  allow_implicit_invocation: false

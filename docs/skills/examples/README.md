@@ -1,18 +1,13 @@
-# Worked Examples: Order & Payment Lifecycle Service
+# Worked Repository Adoption Examples
 
-These eight scenarios illustrate how `reflexive-init` and `reflexive-execute` operate across risk tiers, blockers, warnings, cross-agent handoffs, mid-execution discoveries, and verification failures using the playbook's **Order & Payment Lifecycle Service** domain.
+These five validated `.reflexive/adoption-plan.md` examples show how the adoption toolkit adapts to different repository archetypes without forcing a single folder layout or hiding unresolved gaps.
 
-> **Actual test results vs. illustrative behavior:**
-> - **Actually verified by automated tests (`node scripts/validate-skills.mjs` & `node --test tests/skills.test.mjs`):** All eight `spec.md` and `execution.md` pairs are deterministically checked for schema validity, gap ID uniqueness, readiness/blocker/warning consistency, approval enforcement, retry bounds, and cross-file lifecycle invariants.
-> - **Illustrative / expected agent behavior:** The execution logs and `make verify` snippets inside these example files model expected agent behavior on the Order & Payment Lifecycle Service—they are **not** live transcripts from executing Claude Code or OpenAI Codex against `reflexive-showcase`.
+Every example plan below is checked deterministically by `node scripts/validate-skills.mjs` as part of `make verify`.
 
-| # | Scenario | Folder | Risk Tier | Readiness | Approval | Lifecycle State | What It Demonstrates |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Straightforward low-risk doc fix | [`01-low-risk-fast-path/`](01-low-risk-fast-path/spec.md) | `Low` | `READY` | `not_required` | `verified` | Direct `reflexive-execute` fast path without separate `reflexive-init`; proportionate spec; deterministic allowlist check |
-| 2 | Incomplete feature request ("add order export") | [`02-incomplete-feature-discovery/`](02-incomplete-feature-discovery/spec.md) | `Standard` | `BLOCKED` | `not_required` | `blocked` | Repo-grounded discovery spots `orders_role` DB boundary (`42501`) before asking 2 targeted questions; refuses coding while blocked |
-| 3 | Payment/refund business decision blocker | [`03-payment-refund-blocker/`](03-payment-refund-blocker/spec.md) | `High` | `BLOCKED` | `pending` | `blocked` | Refuses to guess monetary rounding or shipping refund rules; shows readiness (`BLOCKED`) and approval (`pending`) tracked independently |
-| 4 | Proceed with documented minor assumption | [`04-ready-with-warnings/`](04-ready-with-warnings/spec.md) | `Standard` | `READY_WITH_WARNINGS` | `not_required` | `awaiting_independent_verification` | Proceeds safely with reversible `WARNING` assumption (`ORDER BY created_at DESC, id DESC`), keeping local checks distinct from independent verification |
-| 5 | High-risk approval & independent verification | [`05-high-risk-approval-verify/`](05-high-risk-approval-verify/spec.md) | `High` | `READY` | `approved` | `awaiting_independent_verification` | Explicit human approval before coding, feature-flagged merge separation, retry recovery without check tampering, and fresh-context handoff |
-| 6 | Cross-agent resumption (Claude Code -> Codex) | [`06-cross-agent-resumption/`](06-cross-agent-resumption/spec.md) | `Standard` | `READY` | `approved` | `awaiting_independent_verification` | Session 1 runs `/reflexive-init` in Claude Code; Session 2 runs `$reflexive-execute` in Codex purely from persisted `spec.md` + `execution.md` |
-| 7 | Mid-execution discovery of new blocker | [`07-mid-execution-new-blocker/`](07-mid-execution-new-blocker/spec.md) | `High` | `BLOCKED` | `stale` | `blocked` | Execution discovers cross-tenant provider idempotency collision, halts affected edits, records `GAP-001 (BLOCKER)`, marks prior approval `stale`, and routes back to discovery |
-| 8 | Failed verification without tampering | [`08-failed-verification-no-tampering/`](08-failed-verification-no-tampering/spec.md) | `High` | `READY` | `approved` | `failed_or_stopped` | Exhausts `3/3` retry budget on protected crash-recovery invariant test; stops cleanly with zero edits to `tests/protected/` or `scripts/verify*` |
+| Example | Archetype / Scenario | Readiness | Approval / Lifecycle | Key Behavior Demonstrated |
+| --- | --- | --- | --- | --- |
+| [01 — Empty Greenfield](01-empty-greenfield/adoption-plan.md) | New repo with only `README.md` | `READY_WITH_WARNINGS` | `pending` / `planning` | Minimal day-1 setup (no 15 empty folders); defers CI & protected tests until code exists |
+| [02 — Legacy Java Monolith](02-legacy-java-monolith/adoption-plan.md) | 180k-LOC Maven monolith, sparse docs | `READY_WITH_WARNINGS` | `approved` / `in_progress` | Strictly incremental around 1 critical module (Billing); applies Extraction Rule; zero legacy refactoring |
+| [03 — Polyglot Monorepo](03-polyglot-monorepo/adoption-plan.md) | Node + Go + Python on GitLab CI | `READY` | `pending` / `planning` | Root `AGENTS.md` routes to per-service docs; uses `.gitlab/CODEOWNERS` instead of `.github/` |
+| [04 — Conflicting Instructions (Blocked + Partial)](04-conflicting-instructions-blocked/adoption-plan.md) | Contradictory `AGENTS.md` vs `CLAUDE.md` | `BLOCKED` | `partially_approved` / `partially_completed` | Blocks conflicting doc merge (`GAP-001`) while safely applying independent `make verify` step (`STEP-01`) |
+| [05 — Interrupted Adoption Resume](05-interrupted-resumed-adoption/adoption-plan.md) | Mid-setup pause across agents/sessions | `READY` | `approved` / `in_progress` | `STEP-01` & `STEP-02` completed on disk; fresh session resumes cleanly at `STEP-03` without duplicating work |

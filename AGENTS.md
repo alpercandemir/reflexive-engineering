@@ -5,11 +5,11 @@ Use English for all project content, including code identifiers, comments, messa
 ## Repository map
 
 - `README.md` — Project overview, core failure modes, quick start, and local commands.
-- `.agents/skills/` — Canonical portable Agent Skills (`reflexive-init`, `reflexive-execute`) following the open Agent Skills standard, with Codex sidecars (`agents/openai.yaml`).
+- `.agents/skills/` — Canonical portable Repository Adoption Toolkit skills (`reflexive-init`, `reflexive-setup`, `reflexive-doctor`) following the open Agent Skills standard, with bundled deterministic scripts (`scan-repo.mjs`, `doctor-check.mjs`) and Codex sidecars (`agents/openai.yaml`).
 - `.claude/skills/` & `CLAUDE.md` — Generated thin Claude Code skill adapters (synced via `scripts/sync-skill-adapters.mjs`) and minimal `@AGENTS.md` router.
-- `docs/skills/` — Skill usage guide (`guide.md`), worked Order & Payment example specifications (`examples/`), and behavioral evaluation scenarios (`evals/`).
-- `.reflexive/changes/` — Active persistent change specifications (`spec.md` + `execution.md`); `.reflexive/scratch/` is gitignored.
-- `templates/` — Drop-in starter kit files (`intent-templates.md`, `change-spec-template.md`, PR template, `protected-verify.yml` GitHub Action, `CODEOWNERS`, `ruleset-and-selftest.md`, independent verifier prompt, weekly reflexive cadence). Rendered directly into the Starter Kit page at build time.
+- `.claude-plugin/` — Claude Code native plugin and marketplace manifests (`plugin.json`, `marketplace.json`) enabling `claude plugin install reflexive --marketplace alpercandemir/reflexive-engineering`.
+- `docs/skills/` — Adoption toolkit usage & compatibility guide (`guide.md`), five worked repository adoption plan examples (`examples/`), and nine-scenario evaluation & trigger test record (`evals/`).
+- `templates/` — Drop-in starter kit files (`intent-templates.md`, `adoption-plan-template.md`, PR template, `protected-verify.yml` GitHub Action, `CODEOWNERS`, `ruleset-and-selftest.md`, independent verifier prompt, weekly reflexive cadence). Rendered directly into the Starter Kit page at build time.
 - `site/content/` — Source data for all handbook pages (`overview.mjs`, `walkthrough.mjs`, `adoption.mjs`, `case-study.mjs`, `skills.mjs`, `starter-kit.mjs`, and `stages/*.mjs`).
 - `site/diagrams/` — Inline SVG lifecycle map (`system-map.mjs`) and stage diagrams (`stage-figures.mjs`).
 - `site/build.mjs` — Zero-dependency static site generator (Node.js 22+) writing into `site/dist/`.

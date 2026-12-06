@@ -1,5 +1,7 @@
 interface:
-  display_name: "Reflexive Init"
-  short_description: "Discover repo context, resolve gaps, and produce a risk-aware change specification."
+  display_name: "Reflexive Init (Repo Adoption)"
+  short_description: "Analyze a repository and generate a Reflexive Engineering adoption plan without editing code."
+  default_prompt: "Use $reflexive-init to inspect this repository, assess Reflexive Engineering readiness, ask only consequential missing questions, and produce .reflexive/adoption-plan.md."
+
 policy:
   allow_implicit_invocation: false

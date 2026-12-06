@@ -64,6 +64,7 @@ export default {
       },
     ],
     links: [
+      { href: "skills/", text: "Automate repo onboarding with the Repository Adoption Skills (/reflexive-init)" },
       { href: "stages/foundation/#repo-design", text: "See agent-ready repository structure" },
       { href: "#quick-start", text: "Review the seven-habit Quick Start", rootRelative: true },
     ],

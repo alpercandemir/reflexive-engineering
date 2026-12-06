@@ -137,7 +137,7 @@ disable-model-invocation: true
 
 This thin adapter enables native Claude Code discovery (\`/${name}\`) with \`disable-model-invocation: true\` while keeping a single authoritative workflow definition.
 
-Read and execute [\`.agents/skills/${name}/SKILL.md\`](../../../.agents/skills/${name}/SKILL.md) verbatim, loading its supporting files under \`.agents/skills/${name}/references/\` on demand.
+Read and execute [\`.agents/skills/${name}/SKILL.md\`](../../../.agents/skills/${name}/SKILL.md) verbatim, loading its supporting files under \`.agents/skills/${name}/references/\` and running bundled scripts under \`.agents/skills/${name}/scripts/\` on demand.
 
 When interactive discovery requires user input in Claude Code, prefer the native \`AskUserQuestion\` tool when available and fall back to concise numbered questions otherwise.
 `;

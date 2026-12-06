@@ -5,7 +5,7 @@ Copy only the files that solve real friction in your repository. None of these t
 | File | Drop into your repo | Stage | What it gives you |
 | --- | --- | --- | --- |
 | [`intent-templates.md`](intent-templates.md) | Issue templates or team snippet | 02 · Intent | Three right-sized intent notes (`Low`, `Standard`, `High`) so small work stays light |
-| [`change-spec-template.md`](change-spec-template.md) | `.reflexive/changes/<id>/` | 02–04 · Intent–Verify | Resumable two-file change specification (`spec.md` approved intent + `execution.md` mutable progress and verification evidence) |
+| [`adoption-plan-template.md`](adoption-plan-template.md) | `.reflexive/adoption-plan.md` | 01 · Adoption | Minimal, versionable repository adoption plan separating verified facts, classified gaps (`Blocking` / `Resolvable` / `Non-blocking` / `Deferred` / `Not applicable`), human approval, and resumable setup steps |
 | [`github/pull_request_template.md`](github/pull_request_template.md) | `.github/pull_request_template.md` | 04 · Verify | Lean PR summary for intent, before/after observable behavior, trade-offs, and explicit untested gaps (risk checkboxes marked non-authoritative) |
 | [`github/workflows/protected-verify.yml`](github/workflows/protected-verify.yml) | `.github/workflows/protected-verify.yml` | 04 · Verify | Unconditionally overlays and runs `main`’s clean protected baseline against the PR, reporting exact PR Head, Base, and Tested Merge SHAs |
 | [`github/CODEOWNERS`](github/CODEOWNERS) | `.github/CODEOWNERS` | 04 · Verify | Locks `.github/`, `tests/protected/`, `contracts/`, verify scripts, `AGENTS.md`, and agent-routed docs to human owners |

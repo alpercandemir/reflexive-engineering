@@ -1,12 +1,12 @@
 ---
 name: reflexive-init
 description: >-
-  Transform an engineering request into a persistent, risk-aware change
-  specification (.reflexive/changes/<change-id>/spec.md and execution.md)
-  through repo-grounded discovery without modifying application code. Invoke
-  explicitly when starting non-trivial, ambiguous, or risky changes, or when
-  reflexive-execute redirects a blocked or underspecified task back to
-  discovery.
+  Analyze a repository and produce an actionable Reflexive Engineering adoption
+  plan (.reflexive/adoption-plan.md) through progressive evidence-based
+  discovery, contextual questions, and gap classification—without modifying
+  application code or CI behavior. Invoke explicitly ONLY for repository-level
+  Reflexive Engineering adoption or re-planning; NEVER trigger for individual
+  features, bug fixes, or routine PR tasks.
 disable-model-invocation: true
 ---
 
@@ -16,6 +16,6 @@ disable-model-invocation: true
 
 This thin adapter enables native Claude Code discovery (`/reflexive-init`) with `disable-model-invocation: true` while keeping a single authoritative workflow definition.
 
-Read and execute [`.agents/skills/reflexive-init/SKILL.md`](../../../.agents/skills/reflexive-init/SKILL.md) verbatim, loading its supporting files under `.agents/skills/reflexive-init/references/` on demand.
+Read and execute [`.agents/skills/reflexive-init/SKILL.md`](../../../.agents/skills/reflexive-init/SKILL.md) verbatim, loading its supporting files under `.agents/skills/reflexive-init/references/` and running bundled scripts under `.agents/skills/reflexive-init/scripts/` on demand.
 
 When interactive discovery requires user input in Claude Code, prefer the native `AskUserQuestion` tool when available and fall back to concise numbered questions otherwise.

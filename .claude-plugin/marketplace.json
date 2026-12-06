@@ -1,0 +1,24 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "reflexive-engineering",
+  "owner": {
+    "name": "Alper Candemir"
+  },
+  "metadata": {
+    "description": "Portable Reflexive Engineering repository adoption toolkit (reflexive-init, reflexive-setup, reflexive-doctor) for Claude Code.",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "reflexive",
+      "description": "Repository discovery & adoption planning (/reflexive-init), idempotent playground setup (/reflexive-setup), and read-only health & drift checks (/reflexive-doctor).",
+      "version": "2.0.0",
+      "source": "./",
+      "skills": [
+        "./.agents/skills/reflexive-init",
+        "./.agents/skills/reflexive-setup",
+        "./.agents/skills/reflexive-doctor"
+      ]
+    }
+  ]
+}

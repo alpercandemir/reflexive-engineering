@@ -1,198 +1,247 @@
 export default {
   id: "skills",
-  title: "Agent Skills",
-  navTitle: "Agent Skills",
+  title: "Repository Adoption Skills",
+  navTitle: "Adoption Skills",
   href: "skills/",
   group: "Guides",
-  description: "Two lightweight, portable skills—/reflexive-init and /reflexive-execute—that turn Reflexive Engineering into an everyday workflow across Claude Code, OpenAI Codex, and Google Antigravity.",
-  lede: "Two focused skills that turn this playbook into an everyday habit: settle ambiguity before coding with /reflexive-init, then build and verify inside clear boundaries with /reflexive-execute—without locking into one coding agent.",
+  description: "Three portable Agent Skills—/reflexive-init, /reflexive-setup, and /reflexive-doctor—plus zero-dependency deterministic scripts to adopt and maintain Reflexive Engineering in any repository across Claude Code, OpenAI Codex, and Google Antigravity.",
+  lede: "Establish the Reflexive Engineering playground in any repository—greenfield app, microservice, polyglot monorepo, or legacy monolith—without forcing a rigid folder layout or overwriting your existing setup.",
   repoLinks: {
-    installGuide: "https://github.com/alpercandemir/reflexive-engineering/blob/main/docs/skills/guide.md#2-installation-one-line",
+    installGuide: "https://github.com/alpercandemir/reflexive-engineering/blob/main/docs/skills/guide.md#2-installation-one-line--no-need-to-clone-this-repo",
     fullGuide: "https://github.com/alpercandemir/reflexive-engineering/blob/main/docs/skills/guide.md",
     initSkill: "https://github.com/alpercandemir/reflexive-engineering/blob/main/.agents/skills/reflexive-init/SKILL.md",
-    executeSkill: "https://github.com/alpercandemir/reflexive-engineering/blob/main/.agents/skills/reflexive-execute/SKILL.md",
+    setupSkill: "https://github.com/alpercandemir/reflexive-engineering/blob/main/.agents/skills/reflexive-setup/SKILL.md",
+    doctorSkill: "https://github.com/alpercandemir/reflexive-engineering/blob/main/.agents/skills/reflexive-doctor/SKILL.md",
     skillsTree: "https://github.com/alpercandemir/reflexive-engineering/tree/main/.agents/skills",
     examples: "https://github.com/alpercandemir/reflexive-engineering/blob/main/docs/skills/examples/README.md",
-    evals: "https://github.com/alpercandemir/reflexive-engineering/blob/main/docs/skills/evals/behavioral-scenarios.md",
+    evals: "https://github.com/alpercandemir/reflexive-engineering/blob/main/docs/skills/evals/adoption-evals.md",
   },
   quickStrip: {
-    note: "One canonical open-standard definition under .agents/skills/ works across Claude Code (/reflexive-*), OpenAI Codex ($reflexive-*), and Google Antigravity (/reflexive-*). Prefer no skills at all? Copy the plain Markdown templates from the Starter Kit and follow the same flow manually.",
+    note: "Built strictly for repository-level adoption and maintenance—never for implementing individual features or bug fixes. One canonical open-standard definition under .agents/skills/ works across Claude Code (/reflexive-*), OpenAI Codex ($reflexive-*), and Google Antigravity (/reflexive-*), backed by zero-dependency deterministic Node.js scripts (with shell fallbacks).",
   },
   flow: {
     id: "how-they-fit",
-    title: "How the two skills fit together",
-    intro: "You do not need a heavy workflow engine or a fleet of agents. Two skills share one small folder in your repo (.reflexive/changes/<change-id>/) so intent stays clear and any session can pick up where the last one left off.",
+    title: "How the three adoption skills fit together",
+    intro: "The playground adapts to your repository instead of forcing your repository into a template tree. Three focused skills share one minimal, versionable plan (.reflexive/adoption-plan.md) so you can run a guided single-session setup or hand off cleanly across sessions and agents.",
     steps: [
       {
         num: "01",
-        name: "Clarify with /reflexive-init",
-        text: "Reads your codebase first, asks only the decisions that actually matter, classifies open gaps, and saves a concise spec.md without touching application code.",
+        name: "Discover & plan with /reflexive-init",
+        text: "Scans your repository progressively first, maps existing practices by function (regardless of naming), asks only high-impact missing questions, classifies gaps, and persists .reflexive/adoption-plan.md without touching code or CI.",
         href: "#reflexive-init",
       },
       {
         num: "02",
-        name: "Review when risk warrants it",
-        text: "Routine work moves straight ahead. High-risk or Meta-change specs pause so a human owner can review invariants and explicitly approve intent before coding starts.",
-        href: "#resumption",
+        name: "Apply safely with /reflexive-setup",
+        text: "Requires explicit human approval, checks for git drift, extends existing files non-destructively and idempotently (supporting partial progress when one area is blocked), and verifies the resulting playground.",
+        href: "#reflexive-setup",
       },
       {
         num: "03",
-        name: "Ship with /reflexive-execute",
-        text: "Validates readiness and freshness, builds inside authorized scope and a retry budget, records raw local checks in execution.md, and hands off honestly for independent verification.",
-        href: "#reflexive-execute",
+        name: "Audit & maintain with /reflexive-doctor",
+        text: "Runs read-only deterministic checks first (broken links, instruction bloat, CODEOWNERS coverage, CI tamper-resistance, git drift) followed by an explicitly separated semantic review—with zero arbitrary maturity scores.",
+        href: "#reflexive-doctor",
       },
     ],
-    fastPathNote: "Small, clear Low-risk fix (like an external doc typo)? Skip straight to /reflexive-execute—its fast path records a tiny spec and gets out of your way.",
+    guidedNote: "Want a guided single-session setup? Start with /reflexive-init, review the generated plan, and approve it in the same conversation—the agent records your approval and chains straight into /reflexive-setup and post-setup verification.",
   },
   initSkill: {
     id: "reflexive-init",
     command: "/reflexive-init",
     codexCommand: "$reflexive-init",
-    tag: "Discovery · Never edits application code",
+    tag: "Discovery & planning · Never edits app code or CI",
     title: "The /reflexive-init Skill",
-    subtitle: "Turn a fuzzy engineering request into a clear, risk-aware specification grounded in your actual codebase.",
+    subtitle: "Inspect any repository, assess Reflexive Engineering readiness, ask only consequential missing questions, and produce an actionable adoption plan.",
     paragraphs: [
-      "Coding agents are great at writing code quickly—and terrible at pausing when a requirement is half-baked. When a ticket leaves authorization, edge cases, or data ownership vague, an agent will quietly guess and build tests that agree with its own guess.",
-      "/reflexive-init slows down just enough to settle the real questions before a single line of application code is written. It inspects AGENTS.md, module boundaries, contracts, existing tests, and database permissions first—so it never asks you things it could have learned by reading the repository.",
+      "Adopting new engineering practices fails when tooling dumps a generic folder template on top of an existing codebase or asks twenty boilerplate questions the repo already answers. /reflexive-init runs its bundled zero-dependency scanner (scan-repo.mjs) first—using bounded progressive traversal on large monorepos and legacy monoliths—to separate verified facts, inferences, unknowns, and conflicting evidence.",
+      "It recognizes equivalent practices under your repo's own names (CLAUDE.md, justfile, GitLab CODEOWNERS, ArchUnit), adapts depth to your repository archetype (greenfield, early-stage, microservice, polyglot monorepo, or legacy monolith), and writes a single human-readable .reflexive/adoption-plan.md with approval_status: pending.",
     ],
     whenTitle: "When to reach for it",
     whenItems: [
-      { lead: "Ambiguous or incomplete requests", text: "Start here whenever a feature prompt leaves edge cases, error behavior, or ownership unsettled (for example, \"add an order export endpoint\")." },
-      { lead: "High-risk or cross-module changes", text: "Use it for billing, refunds, auth, tenant isolation, migrations, or anything touching protected contracts and CI." },
-      { lead: "Whenever execution hits a wall", text: "If /reflexive-execute discovers a contradiction or missing business rule mid-way, it stops cleanly and sends you back here to resolve the gap." },
+      { lead: "Starting a new greenfield repository", text: "Establishes lean day-1 foundations (short AGENTS.md, git hygiene, and optional verify command) without generating 15 empty folders." },
+      { lead: "Onboarding an existing app, monorepo, or legacy monolith", text: "Maps existing conventions and critical boundaries incrementally—never turning adoption into an uncontrolled modernization project." },
+      { lead: "Refreshing after major drift or resolving blockers", text: "Re-runs against an existing .reflexive/adoption-plan.md to resolve open blocking questions or adapt to new modules and CI changes." },
     ],
-    gapsTitle: "How it handles uncertainty",
-    gapsIntro: "Instead of hiding assumptions in chat history or blocking on trivia, every open question is recorded with a stable ID and one of three clear labels:",
+    gapsTitle: "Five-category gap classification (no hidden blockers)",
+    gapsIntro: "A missing capability—such as lacking an automated test suite—is not automatically blocking. Every gap is classified with supporting evidence and dependent steps:",
     gaps: [
-      { term: "Blocker", detail: "A missing business, security, or contract decision that makes coding unsafe. The skill refuses to guess—it lays out concrete options with a recommended default and sets readiness to BLOCKED until you decide." },
-      { term: "Warning", detail: "A minor, reversible detail (such as a deterministic sort tie-breaker) that can proceed safely under a documented assumption (READY_WITH_WARNINGS)." },
-      { term: "Info", detail: "A useful observation or future cleanup opportunity that stays out of scope and does not block execution." },
+      { term: "Blocking", detail: "A missing consequential decision or conflicting instruction (e.g., contradictory AGENTS.md vs CLAUDE.md) that prevents safe implementation of dependent steps. Sets readiness: BLOCKED while allowing independent safe steps under partial approval." },
+      { term: "Resolvable", detail: "A missing capability the agent can safely build inside approved scope during /reflexive-setup (such as a concise AGENTS.md router or unified verify wrapper)." },
+      { term: "Non-blocking", detail: "A minor deficiency or accepted reversible assumption that yields READY_WITH_WARNINGS without stalling safe adoption." },
+      { term: "Deferred", detail: "A valuable improvement requiring longer-term engineering or org effort (such as legacy characterization tests or DevOps CI migration), tracked explicitly." },
+      { term: "Not applicable", detail: "A practice that does not fit the repository (such as GitHub Actions in a GitLab repo, or multi-engineer principal separation in a solo repo—paired with honest solo compensations)." },
     ],
-    exampleLabel: "What a session looks like · Order & Payment service",
-    example: `You:   /reflexive-init Add an order export endpoint
+    exampleLabel: "What a session looks like · Adopting into an existing legacy monolith",
+    example: `You:   /reflexive-init
 
-Skill inspects AGENTS.md, internal/orders/, internal/httpapi/, and db/init/00_roles.sql first.
-It already sees orders_role is denied on payments.*, money uses int64 minor units,
-and GET /v1/orders enforces X-Tenant-ID + X-Customer-ID.
-
-Instead of asking generic questions, it surfaces only what changes the design:
-  1. [BLOCKER GAP-001] Caller scope: match GET /v1/orders (recommended), tenant-admin only, or customer only?
-  2. [BLOCKER GAP-002] Columns: orders.orders only (recommended) or include payment status across modules?
-
-Persists .reflexive/changes/order-export-endpoint/spec.md (readiness: BLOCKED) + execution.md.
-Zero application files modified.`,
+1. Runs scan-repo.mjs (bounded at 2,500 files) — verifies Java 17 Maven (pom.xml),
+   Jenkinsfile (14m full mvn test), Micrometer telemetry, and 0 root agent docs.
+2. Flags legacy-monolith archetype and candidate critical module (com.acme.billing).
+3. Asks only 2 consequential questions (via native question tool or numbered list):
+   - Which module(s) should we pilot first? (Recommended: com.acme.billing only, zero prod refactors)
+   - Who owns billing & AGENTS.md for .github/CODEOWNERS? (or reply "defer")
+4. Classifies GAP-001..GAP-003 (Resolvable), GAP-004 (Non-blocking), GAP-005..006 (Deferred).
+5. Writes .reflexive/adoption-plan.md (readiness: READY_WITH_WARNINGS, approval_status: pending).
+   Zero production files, pom.xml, or Jenkinsfile modified.`,
     workingTitle: "It's working well if…",
     workingItems: [
-      "It cites real files, contracts, and constraints from your repository before asking its first question.",
-      "Every question explains why the answer matters and offers a pragmatic recommended default.",
-      "Your application source tree stays completely untouched while discovery runs.",
-      "A teammate—or a completely different coding agent—can pick up spec.md tomorrow without ever reading this conversation.",
+      "It cites real manifests, commands, and existing docs from your repo before asking its first question.",
+      "It never asks what your repository already answers, and lets you answer \"unknown\" or \"defer\" safely.",
+      "Application code, build files, and CI workflows stay completely untouched during discovery.",
+      "Both an engineering manager and a fresh coding agent can review .reflexive/adoption-plan.md without reading the chat.",
     ],
   },
-  executeSkill: {
-    id: "reflexive-execute",
-    command: "/reflexive-execute",
-    codexCommand: "$reflexive-execute",
-    tag: "Bounded execution · Trust-boundary aware",
-    title: "The /reflexive-execute Skill",
-    subtitle: "Implement a validated specification inside strict scope, a finite retry budget, and honest verification boundaries.",
+  setupSkill: {
+    id: "reflexive-setup",
+    command: "/reflexive-setup",
+    codexCommand: "$reflexive-setup",
+    tag: "Idempotent & resumable · Approval-gated",
+    title: "The /reflexive-setup Skill",
+    subtitle: "Apply an approved adoption plan non-destructively, adapt to your native stack and CI, and verify the resulting playground.",
     paragraphs: [
-      "/reflexive-execute picks up a persisted change specification from disk, checks that it is ready, approved (when required by risk), and fresh against the current repository HEAD—and then makes ordinary engineering decisions autonomously inside the agreed boundaries.",
-      "It treats your existing verification harness (make verify, task verify, or your repo's test suite) as the source of local feedback, caps repair retries so failed drafts do not spiral into tangled patches, and separates local checks cleanly from independent verification and human sign-off.",
+      "/reflexive-setup consumes .reflexive/adoption-plan.md, verifies explicit human approval (approved or partially_approved with real approved_by and approved_at), and checks git history for drift since base_revision before touching a single file.",
+      "It reuses your existing task runners (Makefile, Taskfile, justfile, package.json, Maven/Gradle/Cargo), extends existing instruction and governance files without clobbering human-authored content, checkpoints every step on disk for clean resumption, and finishes by running your local verify command plus the deterministic doctor check.",
     ],
-    modesTitle: "Two ways to run it",
+    modesTitle: "Built for real-world adoption realities",
     modes: [
       {
-        title: "From an existing spec (Standard, High & Meta-change)",
-        text: "Point it at a <change-id> produced by /reflexive-init. It validates metadata and freshness, refuses to start if blockers or required approvals are missing, implements strictly inside authorized paths, and transitions execution.md to awaiting_independent_verification once local checks pass.",
+        title: "Partial execution when one area is blocked",
+        text: "When a repo has an open Blocking gap (such as reconciling conflicting AGENTS.md vs CLAUDE.md), /reflexive-setup can still apply independent approved steps (like wiring a verify command) while keeping blocked steps paused cleanly.",
       },
       {
-        title: "Lightweight fast path (clear Low-risk edits)",
-        text: "Invoke /reflexive-execute directly on an unambiguous, easily reversible Low-risk fix (such as an external docs typo) with no prior spec. It writes a compact spec and finishes in one pass—or immediately redirects to /reflexive-init if it spots hidden ambiguity, cross-module risk, or protected files.",
+        title: "Idempotent re-runs & cross-agent resumption",
+        text: "Interrupted mid-setup? Open a fresh session in Claude Code, Codex, or Antigravity and invoke /reflexive-setup. Completed steps are skipped with zero duplicate lines, and only remaining approved steps run.",
       },
     ],
     boundariesTitle: "Lines it will never cross",
     boundaries: [
-      { lead: "Never weakens checks to go green", text: "Will not loosen assertions, skip tests, mock away failure paths, or touch tests/protected/, contracts/, or CI scripts to force a passing exit code." },
-      { lead: "Never invents requirements or approvals", text: "If implementation uncovers a contradiction with real code or DB boundaries, it halts affected edits, records a new BLOCKER, marks prior approval stale, and routes back to /reflexive-init." },
-      { lead: "Never passes local checks off as independent review", text: "Records verbatim local command output and explicit untested gaps in execution.md, keeping local verification distinct from protected CI, fresh-context review, human approval, and rollout validation." },
-      { lead: "Stops cleanly when retries run out", text: "Tracks attempts against retry_budget (default 3), resets tangled patches cleanly, and transitions to failed_or_stopped with a clear diagnosis instead of thrashing." },
+      { lead: "Never applies changes without explicit human approval", text: "Refuses to edit files while approval_status is pending, rejected, or stale—and never fabricates approved_by or approved_at." },
+      { lead: "Never overwrites unrelated content or alters app behavior", text: "Merges additively into existing AGENTS.md, Makefile, package.json, or CODEOWNERS; leaves legacy production code and existing test assertions untouched." },
+      { lead: "Never forces a predefined directory tree or stack", text: "Adapts to GitHub, GitLab, Jenkins, monorepos, or empty greenfield repos—never drops unused .github/ workflows into a GitLab repository." },
+      { lead: "Never hides unresolved blockers behind a completed status", text: "Marks lifecycle_state: partially_completed or blocked whenever open Blocking gaps or unfinished steps remain." },
     ],
-    exampleLabel: "What a session looks like · Fresh handoff & verification handoff",
-    example: `You (new session, zero chat history):   /reflexive-execute add-money-sub
+    exampleLabel: "What a session looks like · Applying approved steps & verifying",
+    example: `You (same or new session after approving .reflexive/adoption-plan.md):   /reflexive-setup
 
-1. Reads .reflexive/changes/add-money-sub/spec.md + execution.md and runs validate-skills.mjs.
-2. Confirms readiness=READY, approval_status=approved, and zero contract drift since base_revision.
-3. Implements Money.Sub in internal/domain/types.go + unit tests in types_test.go (authorized paths only).
-4. Runs go test -race ./internal/domain/... (PASS), records raw output + explicit untested gaps.
-5. Sets lifecycle_state: awaiting_independent_verification — ready for peer/fresh verifier and CI.`,
+1. Reads .reflexive/adoption-plan.md — confirms approval_status=approved (@billing-tech-lead)
+   and zero high-signal drift since base_revision 8f91c2a01b22.
+2. STEP-01: Creates concise AGENTS.md (48 lines) + src/main/java/com/acme/billing/README.md.
+3. STEP-02: Adds scripts/verify-billing.sh wrapping ./mvnw test -Dtest=*Billing* (pom.xml untouched).
+4. STEP-03: Adds .github/CODEOWNERS + lean .github/pull_request_template.md.
+5. Runs scripts/verify-billing.sh (exit 0) and doctor-check.mjs (0 FAIL), updates plan log.`,
     workingTitle: "It's working well if…",
     workingItems: [
-      "You can plan in one agent (for example Claude Code) and execute in another (Codex or Antigravity) purely from disk.",
-      "Diffs stay small and respect every out-of-scope boundary in spec.md.",
-      "When a protected test fails against a contradictory requirement, the agent stops cleanly and leaves the test untouched.",
-      "You always know exactly what ran locally, what still needs independent verification, and what remains untested.",
+      "Re-running /reflexive-setup a second time produces zero redundant edits or duplicated sections.",
+      "Existing application tests still pass untouched and the new verify command runs cleanly.",
+      "Mid-setup blockers pause only affected steps and record an explicit Blocking gap instead of guessing.",
+      "Rollback is always a clean, isolated git revert with zero production runtime risk.",
+    ],
+  },
+  doctorSkill: {
+    id: "reflexive-doctor",
+    command: "/reflexive-doctor",
+    codexCommand: "$reflexive-doctor",
+    tag: "Read-only by default · Zero maturity scores",
+    title: "The /reflexive-doctor Skill",
+    subtitle: "Verify playground health, catch structural regressions and git drift deterministically, and surface semantic issues honestly.",
+    paragraphs: [
+      "Playgrounds decay over time: AGENTS.md accumulates stale prose rules, referenced docs move, CODEOWNERS misses a new routed file, or a CI edit weakens a baseline overlay. /reflexive-doctor keeps your setup trustworthy without modifying repository files.",
+      "It runs its bundled zero-dependency doctor-check.mjs first to establish Mechanically Verified Facts (PASS, WARN, FAIL, NOT_APPLICABLE), and then runs an explicitly separated Semantic Assessment for questions requiring engineering judgment—never emitting arbitrary 0–100 maturity scores.",
+    ],
+    checksTitle: "Mechanically verified facts vs. semantic judgment",
+    checks: [
+      {
+        title: "Mechanically verified (doctor-check.mjs)",
+        text: "Root instruction presence, line-count bloat (>150L warn / >300L fail), broken local links, unlinked multi-file conflict risk, unified verify command, CODEOWNERS coverage of routed docs & protected paths, CI tamper-resistance guardrails (pull_request_target, label bypass, clean rm -rf overlay, SHA reporting), PR template wording, adoption-plan invariants, and git drift since adoption.",
+      },
+      {
+        title: "Semantic assessment (explicitly labeled agent judgment)",
+        text: "Whether documented commands and boundaries still match live code, concrete contradictions across AGENTS.md / CLAUDE.md / .cursorrules, assumptions invalidated by recent commits, and prose rules ready for monthly pruning or promotion up the 4-rung Escalation Ladder.",
+      },
+    ],
+    exampleLabel: "What a session looks like · Read-only audit on reflexive-showcase",
+    example: `You:   /reflexive-doctor
+
+[Mechanically Verified Facts — doctor-check.mjs (exit 0)]
+  PASS  context-entry-point        AGENTS.md (33 lines)
+  PASS  context-size-discipline    <= 150 lines
+  PASS  context-broken-references  All 8 routed docs resolve on disk
+  PASS  verify-command             Makefile: verify, scripts/verify.sh
+  PASS  governance-codeowners      .github/CODEOWNERS covers CI, AGENTS.md & routed docs
+  PASS  ci-tamper-resistance       protected-verify.yml free of known regressions
+  PASS  pr-template-integrity      Non-authoritative risk-tier disclaimer present
+  UNTESTED  Full make verify       Local Postgres not running (go test ./internal/... PASS)
+
+[Semantic Assessment — Agent Judgment (zero maturity scores)]
+  - Commands and module maps align with internal/* packages; no pruning needed today.
+  - Reminder: server-side GitHub Branch Ruleset & token scopes must be verified in GitHub Settings.`,
+    workingTitle: "It's working well if…",
+    workingItems: [
+      "git status is 100% identical before and after running /reflexive-doctor.",
+      "Every finding cites concrete file paths or command exit codes instead of vague advice.",
+      "Mechanical facts, untested checks, and semantic judgments stay visually separated—never collapsed into a percentage score.",
+      "You can also wire doctor-check.mjs directly into CI for deterministic playground hygiene.",
     ],
   },
   resumption: {
     id: "resumption",
-    title: "Resuming across sessions and agents",
-    intro: "Stateless sessions stop being a problem when intent and progress live in two clean files under .reflexive/changes/<change-id>/ instead of trapped in private chat history.",
+    title: "One minimal state file across sessions and agents",
+    intro: "Adoption state lives in a single minimal, versionable Markdown file (.reflexive/adoption-plan.md) with compact YAML frontmatter—readable by an engineering manager in a PR and parseable by any coding agent without duplicating repository docs.",
     artifacts: [
       {
-        file: "spec.md",
-        role: "Approved engineering intent",
-        detail: "Holds observable outcomes, acceptance cases, invariants, scope, gaps, and orthogonal readiness, risk tier, and approval status. Stays stable during coding unless re-discovery explicitly updates it.",
+        file: ".reflexive/adoption-plan.md",
+        role: "Shared plan, decisions, gaps & step checkpoints",
+        detail: "Records verified facts, human decisions, five-category gaps, readiness, explicit human approval, ordered implementation steps with dependencies, and git revision anchors for drift detection.",
       },
       {
-        file: "execution.md",
-        role: "Mutable progress & proof",
-        detail: "Tracks lifecycle state (discovery → blocked → ready → implementing → awaiting_independent_verification → verified / failed_or_stopped), retry budget, recorded execution assumptions, and raw local verification evidence.",
+        file: "scripts/scan-repo.mjs & scripts/doctor-check.mjs",
+        role: "Bundled zero-dependency deterministic helpers",
+        detail: "Shipped directly inside the portable skill folders (standard Node.js 22+, zero npm packages, with documented read-only shell fallbacks when Node.js is absent).",
       },
     ],
-    note: "Want to see all eight realistic paths—including a fast-path doc fix, a refund rounding blocker, a mid-execution DB-role contradiction, and a retry stop without check tampering? Browse the eight worked Order & Payment scenarios in the repository.",
+    note: "Want to inspect how the toolkit handles all five core archetypes—empty greenfield, legacy Java monolith, polyglot GitLab monorepo, conflicting instructions with partial approval, and interrupted resumption? Browse the validated example plans in the repository.",
   },
   install: {
     id: "install",
-    title: "Install & compatibility",
-    intro: "Both skills follow the open Agent Skills standard (agentskills.io) and work on any repository—even without AGENTS.md, a Taskfile/Makefile, or a spec validator script. Install in one command without overwriting any of your repo's existing files.",
+    title: "Install & cross-agent compatibility",
+    intro: "Install globally once to adopt Reflexive Engineering across all your repositories, or install locally into a single repository—never cloning the playbook website and never overwriting existing repo files.",
     cardTitle: "Install in one line (Claude Code, OpenAI Codex & Google Antigravity)",
-    cardText: "Add -g to install globally across all your repos, or use your agent's native installer. Override defaults (spec folder, verify command, retry budget, or question cadence) anytime in AGENTS.md or CLAUDE.md without forking.",
-    installCmdLabel: "Install both skills (never overwrites existing repo files)",
-    installCmd: "npx skills add alpercandemir/reflexive-engineering",
-    ctaLabel: "Full installation & override guide",
+    cardText: "Use npx skills add with -g for global installation across repos, or use Claude Code's native plugin installer or OpenAI Codex's $skill-installer. Prefer no skills at all? Copy templates/adoption-plan-template.md from the Starter Kit and run the same workflow manually.",
+    installCmdLabel: "Install all 3 adoption skills globally (never overwrites existing repo files)",
+    installCmd: "npx skills add alpercandemir/reflexive-engineering -g",
+    ctaLabel: "Full installation & compatibility guide",
     harnesses: [
-      { name: "Claude Code", invoke: "/reflexive-init · /reflexive-execute", location: "-a claude-code" },
-      { name: "OpenAI Codex", invoke: "$reflexive-init · $reflexive-execute", location: "-a codex · or $skill-installer" },
-      { name: "Google Antigravity", invoke: "/reflexive-init · /reflexive-execute", location: "-a antigravity" },
+      { name: "Claude Code", invoke: "/reflexive-init · /reflexive-setup · /reflexive-doctor", location: "-a claude-code · or claude plugin install reflexive --marketplace alpercandemir/reflexive-engineering" },
+      { name: "OpenAI Codex", invoke: "$reflexive-init · $reflexive-setup · $reflexive-doctor", location: "-a codex · or $skill-installer" },
+      { name: "Google Antigravity", invoke: "/reflexive-init · /reflexive-setup · /reflexive-doctor", location: "-a antigravity" },
     ],
-    honestyTitle: "Honest boundaries & evaluation status",
+    honestyTitle: "Honest boundaries & explicit limitations",
     honestyNotes: [
-      "Skills are guidance, not a security wall. Keep real enforcement in OS/container sandboxes, scoped tokens without workflows: write, CODEOWNERS, branch rulesets, and protected CI.",
-      "Why there is no /reflexive-verify skill in v1: running a verifier inside the same builder session breaks context isolation. Use protected-verify.yml for deterministic baselines and templates/independent-verifier-prompt.md in a fresh session.",
-      "Syntactic validation (scripts/validate-skills.mjs) catches structural and metadata drift, never semantic blind spots.",
+      "Adoption skills are explicitly guarded against accidental activation during normal feature coding or bug fixes (disable-model-invocation: true in Claude adapters, allow_implicit_invocation: false in Codex openai.yaml, plus strict scope guards in SKILL.md).",
+      "Skills are guidance, not a security wall. Keep real enforcement in OS/container sandboxes, scoped tokens without workflows: write, CODEOWNERS, server-side Branch Rulesets, and protected CI.",
+      "Passing doctor-check.mjs proves structural integrity and catches drift signals; it never assigns a maturity score or guarantees semantic engineering quality.",
     ],
     compatibilityTable: {
       caption: "Observed verification status by harness (2026-12-06)",
-      headers: ["Harness", "Static check", "Live evals (E1–E8)", "Notes"],
+      headers: ["Harness", "Static check", "Live execution", "Honest notes"],
       rows: [
         [
           "Google Antigravity",
-          "PASS (.agents/skills + validator)",
-          "8/8 PASS (non-interactive isolated runs)",
-          "Native discovery; interactive prompt UI untested live; no frontmatter explicit-only flag (uses workflow guard + host permissions).",
+          "PASS (.agents/skills + scripts + validator)",
+          "PASS (5/5 E2E lifecycle + 8/8 trigger matrix + live showcase doctor)",
+          "Verified in isolated non-interactive runs; interactive ask_question UI and frontmatter explicit-only flag untested/unsupported on host.",
         ],
         [
           "OpenAI Codex",
           "PASS (.agents/skills + openai.yaml)",
-          "Pending quota (Codex CLI 0.169.0 limit)",
+          "Blocked on host (codex-cli 0.169.0 usage limit)",
           "Native discovery; implicit invocation disabled in openai.yaml; re-run live evals after quota resets.",
         ],
         [
           "Claude Code",
-          "PASS (.claude/skills + CLAUDE.md)",
-          "Pending Node 20/22 host (Node 26 CLI crash)",
-          "Native discovery; model auto-invocation disabled in project adapters; live CLI run pending compatible Node host.",
+          "PASS (.claude/skills + .claude-plugin + CLAUDE.md)",
+          "Blocked on host (Node.js v26 SlowBuffer CLI crash)",
+          "Native discovery & plugin manifest validated; disable-model-invocation: true set in adapters; re-run live CLI on Node 20/22.",
         ],
       ],
     },

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Reflexive Setup (Apply Plan)"
+  short_description: "Apply an approved .reflexive/adoption-plan.md idempotently and verify the repository playground."
+  default_prompt: "Use $reflexive-setup to validate approval and drift on .reflexive/adoption-plan.md, apply approved steps non-destructively, and verify the resulting playground."
+
+policy:
+  allow_implicit_invocation: false

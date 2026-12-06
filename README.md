@@ -20,7 +20,7 @@ Start with the concrete files that remove real friction in your repo—every tem
 | File | Purpose |
 | --- | --- |
 | [`templates/intent-templates.md`](templates/intent-templates.md) | Right-sized `Low`, `Standard`, and `High` intent notes |
-| [`templates/change-spec-template.md`](templates/change-spec-template.md) | Resumable two-file change specification (`spec.md` approved intent + `execution.md` mutable progress and verification evidence) |
+| [`templates/adoption-plan-template.md`](templates/adoption-plan-template.md) | Minimal, versionable repository adoption plan (`.reflexive/adoption-plan.md`) separating verified facts, classified gaps, human approval, and resumable setup steps |
 | [`templates/github/pull_request_template.md`](templates/github/pull_request_template.md) | Lean PR summary for intent, before/after observable behavior, trade-offs, and explicit untested gaps (risk checkboxes marked non-authoritative) |
 | [`templates/github/workflows/protected-verify.yml`](templates/github/workflows/protected-verify.yml) | Unconditionally overlays and runs `main`’s clean protected baseline (`tests/protected/`, `contracts/`) against the PR, reporting exact PR Head, Base, and Tested Merge SHAs |
 | [`templates/github/CODEOWNERS`](templates/github/CODEOWNERS) | Locks `.github/`, `tests/protected/`, `contracts/`, verify scripts, `AGENTS.md`, and agent-routed docs (`docs/architecture.md`, `domain.md`, `conventions.md`, `adr/`) to human owners |
@@ -30,18 +30,21 @@ Start with the concrete files that remove real friction in your repo—every tem
 
 > Note: A `pull_request` workflow runs from the PR branch and cannot protect itself alone. Pair `protected-verify.yml` with `CODEOWNERS`, a GitHub branch ruleset, and agent tokens without `workflows: write`—then run the 4-PR selftest.
 
-## Portable agent skills (Claude Code, Codex, Antigravity)
+## Repository adoption toolkit (Claude Code, Codex, Antigravity)
 
-Install both canonical skills (`reflexive-init` and `reflexive-execute`) in one line without overwriting any existing repo files:
+Install all three portable adoption skills (`reflexive-init`, `reflexive-setup`, `reflexive-doctor`) and their bundled zero-dependency deterministic scripts in one line—without cloning this repository or overwriting any existing files:
 
 ```bash
-npx skills add alpercandemir/reflexive-engineering
+npx skills add alpercandemir/reflexive-engineering -g
 ```
 
-- **`reflexive-init`** (`/reflexive-init` in Claude Code & Antigravity · `$reflexive-init` in Codex) — Inspects repository context first, asks targeted consequential questions, classifies unresolved gaps (`BLOCKER`, `WARNING`, `INFO`), and persists `.reflexive/changes/<change-id>/spec.md` + `execution.md` without editing application code.
-- **`reflexive-execute`** (`/reflexive-execute` in Claude Code & Antigravity · `$reflexive-execute` in Codex) — Validates readiness, approval, and freshness, executes within authorized boundaries and a retry budget, supports a fast path for unambiguous `Low`-risk edits, and records local verification evidence cleanly separated from independent verification.
+Or install into a single repository (`npx skills add alpercandemir/reflexive-engineering`), via Claude Code’s native plugin (`claude plugin install reflexive --marketplace alpercandemir/reflexive-engineering`), or via Codex’s `$skill-installer install https://github.com/alpercandemir/reflexive-engineering`.
 
-Read the [Agent Skills playbook page](https://alpercandemir.github.io/reflexive-engineering/skills/), the [Installation & Usage Guide](docs/skills/guide.md), the [eight worked Order & Payment scenarios](docs/skills/examples/README.md), or the [behavioral evaluation scenarios](docs/skills/evals/behavioral-scenarios.md). The workflow remains usable with plain Markdown templates even without installing any skills.
+- **`reflexive-init`** (`/reflexive-init` in Claude Code & Antigravity · `$reflexive-init` in Codex) — Progressively scans any repository (greenfield, microservice, polyglot monorepo, or legacy monolith), asks only high-impact missing questions, classifies gaps (`Blocking`, `Resolvable`, `Non-blocking`, `Deferred`, `Not applicable`), and writes `.reflexive/adoption-plan.md` without touching app code or CI.
+- **`reflexive-setup`** (`/reflexive-setup` · `$reflexive-setup`) — Enforces explicit human approval and git drift checks, applies approved steps idempotently and non-destructively (supporting partial execution of independent safe steps), adapts to native stack/VCS/CI conventions, and verifies the resulting playground.
+- **`reflexive-doctor`** (`/reflexive-doctor` · `$reflexive-doctor`) — Runs a strictly read-only health and drift audit separating mechanically verified facts (`doctor-check.mjs`) from semantic assessment—with zero arbitrary maturity scores.
+
+Read the [Repository Adoption Skills playbook page](https://alpercandemir.github.io/reflexive-engineering/skills/), the [Installation & Compatibility Guide](docs/skills/guide.md), the [five worked adoption plan examples](docs/skills/examples/README.md), or the [nine-scenario evaluation matrix](docs/skills/evals/adoption-evals.md). The workflow remains fully usable with plain Markdown templates even without installing any skills.
 
 ## Illustrative example: what a green build can miss
 

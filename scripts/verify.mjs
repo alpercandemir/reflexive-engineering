@@ -23,7 +23,7 @@ const expectedPages = [
 const expectedTemplates = [
   "templates/README.md",
   "templates/intent-templates.md",
-  "templates/change-spec-template.md",
+  "templates/adoption-plan-template.md",
   "templates/github/pull_request_template.md",
   "templates/github/workflows/protected-verify.yml",
   "templates/github/CODEOWNERS",
