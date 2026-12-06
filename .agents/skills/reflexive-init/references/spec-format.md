@@ -86,6 +86,9 @@ Match detail to risk—avoid ceremony bloat:
 - **Standard:** Concise problem, 2–4 acceptance criteria (including at least one failure/edge case), key invariants, authorized modules, local + independent check expectations.
 - **High / Meta-change:** Full contract boundaries, competing transitions/races, explicit invariants, protected path boundaries, separate merge vs. rollout plan, pause/reconciliation criteria, and explicit human approval before execution.
 
+- **Freshness & missing files:** Both skills work on any repository—even one without `AGENTS.md`, `Makefile`/`Taskfile`, `tests/protected/`, or `scripts/validate-skills.mjs`. Create `.reflexive/changes/<change-id>/` on demand and never overwrite unrelated existing files (`AGENTS.md`, `CLAUDE.md`, `.gitignore`, or other specs).
+- **Project-level overrides:** A repository may customize defaults (spec folder path, local verify command, retry budget, repo-specific risk tiers, or question cadence such as *"ask one question at a time"*) in `AGENTS.md` or `CLAUDE.md` without forking the skills. Hard safety rules (no silent check weakening, no fabricated approvals, no treating local checks as independent verification) are never overridable.
+
 ## 5. Freshness & Revalidation Rules
 
 Before starting or resuming execution, `reflexive-execute` must check whether `base_revision` is stale relative to current `HEAD`:

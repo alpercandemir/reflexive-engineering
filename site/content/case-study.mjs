@@ -6,7 +6,7 @@ export default {
   group: "Guides",
   description: "Real measurements, bugs caught on green builds, live GitHub Actions red-team proofs, and honest friction points from building alpercandemir/reflexive-showcase.",
   lede: "To test whether Reflexive Engineering works outside a fictional walkthrough, we built a real Go 1.24 + PostgreSQL 17 Order & Payment Lifecycle Service across six incremental iterations, 13 fresh independent verifier passes, a live 4-PR GitHub Actions red-team selftest, two simulated 20-order pilots, and a stateless fresh coding session.",
-  disclaimer: "Scope & honesty note: all code, commits, database role isolation checks, fresh-verifier defect catches, and live GitHub Actions red-team runs come directly from github.com/alpercandemir/reflexive-showcase (evaluated against forge-relay@3106d42). Operational pilots ran against a deterministic fault-injecting provider simulator and controllable clock rather than live customer traffic, and multi-engineer human review dynamics remain unproven in a solo-owner repository.",
+  disclaimer: "Scope & honesty note: all code, commits, database role isolation checks, fresh-verifier defect catches, and live GitHub Actions red-team runs come directly from github.com/alpercandemir/reflexive-showcase (evaluated against reflexive-engineering@3106d42, formerly forge-relay). Operational pilots ran against a deterministic fault-injecting provider simulator and controllable clock rather than live customer traffic, and multi-engineer human review dynamics remain unproven in a solo-owner repository.",
   repoUrl: "https://github.com/alpercandemir/reflexive-showcase",
   rulesetUrl: "https://github.com/alpercandemir/reflexive-showcase/rules/28753612",
   summaryMetrics: [

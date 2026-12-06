@@ -2,7 +2,7 @@
 
 **A practical engineering playbook for teams shipping software with AI coding agents.** Keep critical baseline checks out of the builder’s reach, scale review ceremony to blast radius, and encode recurring or high-impact failures back into the repo so stateless agents stop repeating them.
 
-**[Read the playbook](https://alpercandemir.github.io/forge-relay/)** · [Drop-in starter kit](#drop-in-starter-kit) · [Why agents break workflows](#why-standard-workflows-break-with-ai-agents) · [What this is not](#what-this-is-not)
+**[Read the playbook](https://alpercandemir.github.io/reflexive-engineering/)** · [Drop-in starter kit](#drop-in-starter-kit) · [Why agents break workflows](#why-standard-workflows-break-with-ai-agents) · [What this is not](#what-this-is-not)
 
 ## Why standard workflows break with AI agents
 
@@ -15,7 +15,7 @@ CI/CD, code review, and postmortems were built for human writing speed and human
 
 ## Drop-in starter kit
 
-Start with the concrete files that remove real friction in your repo—every template in [`templates/`](templates/README.md) is also rendered with one-click copy on the [Starter Kit page](https://alpercandemir.github.io/forge-relay/starter-kit/):
+Start with the concrete files that remove real friction in your repo—every template in [`templates/`](templates/README.md) is also rendered with one-click copy on the [Starter Kit page](https://alpercandemir.github.io/reflexive-engineering/starter-kit/):
 
 | File | Purpose |
 | --- | --- |
@@ -32,18 +32,22 @@ Start with the concrete files that remove real friction in your repo—every tem
 
 ## Portable agent skills (Claude Code, Codex, Antigravity)
 
-Use the repository-native skills under [`.agents/skills/`](.agents/skills/reflexive-init/SKILL.md) to move from uncertain requests to bounded, verified implementation without maintaining separate per-agent workflows:
+Install both canonical skills (`reflexive-init` and `reflexive-execute`) in one line without overwriting any existing repo files:
+
+```bash
+npx skills add alpercandemir/reflexive-engineering
+```
 
 - **`reflexive-init`** (`/reflexive-init` in Claude Code & Antigravity · `$reflexive-init` in Codex) — Inspects repository context first, asks targeted consequential questions, classifies unresolved gaps (`BLOCKER`, `WARNING`, `INFO`), and persists `.reflexive/changes/<change-id>/spec.md` + `execution.md` without editing application code.
 - **`reflexive-execute`** (`/reflexive-execute` in Claude Code & Antigravity · `$reflexive-execute` in Codex) — Validates readiness, approval, and freshness, executes within authorized boundaries and a retry budget, supports a fast path for unambiguous `Low`-risk edits, and records local verification evidence cleanly separated from independent verification.
 
-Read the [Agent Skills playbook page](https://alpercandemir.github.io/forge-relay/skills/), the [Installation & Usage Guide](docs/skills/guide.md), the [eight worked Order & Payment scenarios](docs/skills/examples/README.md), or the [behavioral evaluation scenarios](docs/skills/evals/behavioral-scenarios.md). The workflow remains usable with plain Markdown templates even without installing any skills.
+Read the [Agent Skills playbook page](https://alpercandemir.github.io/reflexive-engineering/skills/), the [Installation & Usage Guide](docs/skills/guide.md), the [eight worked Order & Payment scenarios](docs/skills/examples/README.md), or the [behavioral evaluation scenarios](docs/skills/evals/behavioral-scenarios.md). The workflow remains usable with plain Markdown templates even without installing any skills.
 
 ## Illustrative example: what a green build can miss
 
 > *Fictional walkthrough used throughout the playbook to make failure modes concrete—not a measured production case study.*
 
-[![Order cancellation trace. Cancellation reads the order as eligible, dispatch commits, and cancellation still issues a refund instruction.](docs/images/cancellation-race.svg)](https://alpercandemir.github.io/forge-relay/walkthrough/#step-verify)
+[![Order cancellation trace. Cancellation reads the order as eligible, dispatch commits, and cancellation still issues a refund instruction.](docs/images/cancellation-race.svg)](https://alpercandemir.github.io/reflexive-engineering/walkthrough/#step-verify)
 
 Suppose customers can cancel a paid order until dispatch is committed:
 
@@ -51,7 +55,7 @@ Suppose customers can cancel a paid order until dispatch is committed:
 - **Green infrastructure still misses the user promise.** After the fix merges behind a feature flag, a small staged rollout shows zero HTTP errors while a subset of refunds miss the confirmation deadline and a late provider webhook opens redundant manual review work.
 - **The next session inherits the fix.** The dispatch race, deadline lookup, and late-webhook regression checks are promoted into executable tests and contracts—so future agent sessions inherit them automatically.
 
-[Inspect the full illustrative walkthrough (low, standard, and high-risk paths)](https://alpercandemir.github.io/forge-relay/walkthrough/) · [Read the empirical Go + PostgreSQL 17 case study](https://alpercandemir.github.io/forge-relay/case-study/) · [Browse the runnable reference repository (`alpercandemir/reflexive-showcase`)](https://github.com/alpercandemir/reflexive-showcase)
+[Inspect the full illustrative walkthrough (low, standard, and high-risk paths)](https://alpercandemir.github.io/reflexive-engineering/walkthrough/) · [Read the empirical Go + PostgreSQL 17 case study](https://alpercandemir.github.io/reflexive-engineering/case-study/) · [Browse the runnable reference repository (`alpercandemir/reflexive-showcase`)](https://github.com/alpercandemir/reflexive-showcase)
 
 ## Conceptual model: four active stages over an evolving foundation
 
@@ -59,17 +63,17 @@ Suppose customers can cancel a paid order until dispatch is committed:
 
 | Layer / Stage | What the team does |
 | --- | --- |
-| **[01. Foundation & Harness](https://alpercandemir.github.io/forge-relay/stages/foundation/)** *(evolving repo foundation)* | Keep repo context routed and short, expose one repeatable local verify command, and enforce critical boundaries in tooling. |
-| [02. Intent & Specification](https://alpercandemir.github.io/forge-relay/stages/intent/) | State the observable outcome, critical invariants, non-goals, and owner—five lines for routine work, explicit contracts for risky work. Update intent explicitly when discovery proves an early assumption wrong. |
-| [03. Bounded Execution](https://alpercandemir.github.io/forge-relay/stages/execute/) | Keep diffs small inside enforced permissions and stopping limits (attempts, time, cost, or stalled progress); reset cleanly when retries start tangling. |
-| [04. Verification & Risk](https://alpercandemir.github.io/forge-relay/stages/verify/) | Verify the exact commit SHA with protected checks on critical invariants and contracts; match independent verification and review depth to blast radius and reversibility. |
-| [05. Production & Evolution](https://alpercandemir.github.io/forge-relay/stages/evolve/) | Watch real customer outcomes on user-facing or risky rollouts, and convert repeated PR feedback, agent failures, or production bugs into permanent repo checks—while pruning stale prose rules. |
+| **[01. Foundation & Harness](https://alpercandemir.github.io/reflexive-engineering/stages/foundation/)** *(evolving repo foundation)* | Keep repo context routed and short, expose one repeatable local verify command, and enforce critical boundaries in tooling. |
+| [02. Intent & Specification](https://alpercandemir.github.io/reflexive-engineering/stages/intent/) | State the observable outcome, critical invariants, non-goals, and owner—five lines for routine work, explicit contracts for risky work. Update intent explicitly when discovery proves an early assumption wrong. |
+| [03. Bounded Execution](https://alpercandemir.github.io/reflexive-engineering/stages/execute/) | Keep diffs small inside enforced permissions and stopping limits (attempts, time, cost, or stalled progress); reset cleanly when retries start tangling. |
+| [04. Verification & Risk](https://alpercandemir.github.io/reflexive-engineering/stages/verify/) | Verify the exact commit SHA with protected checks on critical invariants and contracts; match independent verification and review depth to blast radius and reversibility. |
+| [05. Production & Evolution](https://alpercandemir.github.io/reflexive-engineering/stages/evolve/) | Watch real customer outcomes on user-facing or risky rollouts, and convert repeated PR feedback, agent failures, or production bugs into permanent repo checks—while pruning stale prose rules. |
 
 - **Inner loop.** Fast local checks drive the next attempt or a clean reset.
 - **Verification loop.** Independent checks reject broken candidates and surface gaps or flawed assumptions in the original intent.
 - **Outer loop.** Production surprises and recurring review comments upgrade tests, linters, fixtures, or routed context so stateless agents do not repeat the same mistake.
 
-[Explore the interactive lifecycle map](https://alpercandemir.github.io/forge-relay/#lifecycle-map)
+[Explore the interactive lifecycle map](https://alpercandemir.github.io/reflexive-engineering/#lifecycle-map)
 
 ## Try it on one change
 
@@ -80,7 +84,7 @@ Pick an upcoming change and answer four short questions right inside the issue o
 3. **What happened in real use?** On user-facing or risky changes, name who checks the outcome after release and what makes them pause.
 4. **What should the next change inherit?** Follow the Twice Rule: if a mistake repeats twice (or causes real impact), promote the fix into a test, linter, fixture, or short routed doc—never just a PR comment.
 
-[Seven-habit quick start](https://alpercandemir.github.io/forge-relay/#quick-start) · [Six failure modes](https://alpercandemir.github.io/forge-relay/adoption/#antipatterns) · [Bootstrapping greenfield & existing repos](https://alpercandemir.github.io/forge-relay/adoption/#bootstrapping)
+[Seven-habit quick start](https://alpercandemir.github.io/reflexive-engineering/#quick-start) · [Six failure modes](https://alpercandemir.github.io/reflexive-engineering/adoption/#antipatterns) · [Bootstrapping greenfield & existing repos](https://alpercandemir.github.io/reflexive-engineering/adoption/#bootstrapping)
 
 ## What this is not
 

@@ -7,7 +7,7 @@ Store active changes under `.reflexive/changes/<change-id>/`:
 - `spec.md` — **Approved engineering intent.** Keep stable during execution; update only through explicit re-discovery (`reflexive-init`) and re-approval when required.
 - `execution.md` — **Mutable execution state and verification evidence.** Updated as work progresses so any fresh agent or engineer can resume without chat history.
 
-> For routine changes that do not need a persistent change folder, keep using the 3-to-8-line issue notes in the [Reflexive Engineering Intent Templates](https://alpercandemir.github.io/forge-relay/starter-kit/#intent-templates). Match specification depth to risk and reversibility.
+> For routine changes that do not need a persistent change folder, keep using the 3-to-8-line issue notes in the [Reflexive Engineering Intent Templates](https://alpercandemir.github.io/reflexive-engineering/starter-kit/#intent-templates). Match specification depth to risk and reversibility.
 
 ---
 

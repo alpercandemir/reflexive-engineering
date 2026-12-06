@@ -15,7 +15,7 @@ import { searchMarkup, searchStyles } from "./search.mjs";
 
 const BRAND = overview.title;
 const CONTEXT = "Engineering Playbook";
-const SITE_URL = "https://alpercandemir.github.io/forge-relay/";
+const SITE_URL = "https://alpercandemir.github.io/reflexive-engineering/";
 const THEME_KEY = "reflexive-theme";
 const LEGACY_THEME_KEY = "closed-loop-theme";
 
@@ -1346,6 +1346,9 @@ function skillsBody(base) {
     <div class="skill-install-banner">
       <h3>${escape(sk.install.cardTitle)}</h3>
       <p>${escape(sk.install.cardText)}</p>
+      <div style="margin-top:16px">
+        ${specimen(sk.install.installCmd, sk.install.installCmdLabel)}
+      </div>
       <ul class="skill-harness-list">
         ${sk.install.harnesses.map((h) => `<li><strong>${escape(h.name)}</strong><code>${escape(h.invoke)}</code><span>${escape(h.location)}</span></li>`).join("")}
       </ul>
