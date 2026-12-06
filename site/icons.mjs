@@ -9,6 +9,7 @@ const shapes = {
   walkthrough: '<path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/><rect x="8" y="2.5" width="12" height="14.5" rx="2"/><path d="M11 7.5h6M11 11.5h4"/>',
   adoption: '<circle cx="12" cy="5" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M12 7.5v2a2 2 0 0 1-2 2H7.5a2 2 0 0 0-2 2v2M12 9.5a2 2 0 0 0 2 2h2.5a2 2 0 0 1 2 2v2"/>',
   "case-study": '<path d="M9 3h6M10 3v5.2L4.8 18.5A2 2 0 0 0 6.6 21h10.8a2 2 0 0 0 1.8-2.5L14 8.2V3"/><path d="M7.5 14.5h9"/>',
+  skills: '<path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/>',
   "starter-kit": '<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/><path d="M14 3.5v5h5M9 13h6M9 16.5h4"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.8 4.8"/>',
   sun: '<circle cx="12" cy="12" r="3.8"/><path d="M12 2v2.2M12 19.8V22M22 12h-2.2M4.2 12H2M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5M19.1 19.1l-1.5-1.5M6.4 6.4 4.9 4.9"/>',

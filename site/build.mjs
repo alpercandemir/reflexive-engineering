@@ -6,6 +6,7 @@ import { stages as rawStages } from "./content/stages/index.mjs";
 import walkthrough from "./content/walkthrough.mjs";
 import adoption from "./content/adoption.mjs";
 import caseStudy from "./content/case-study.mjs";
+import skills from "./content/skills.mjs";
 import starterKitMeta from "./content/starter-kit.mjs";
 import { renderSystemMap, systemMapStyles } from "./diagrams/system-map.mjs";
 import { stageFigures, stageFigureStyles } from "./diagrams/stage-figures.mjs";
@@ -48,7 +49,7 @@ const stages = rawStages.map((stage, index) => ({
   index,
 }));
 
-const pages = [overview, ...stages, walkthrough, adoption, caseStudy, starterKit];
+const pages = [overview, ...stages, walkthrough, adoption, caseStudy, skills, starterKit];
 
 const stageShortNames = {
   foundation: "Foundation",
@@ -312,6 +313,41 @@ const searchIndex = [
     keywords: "verdict friction limitations false-green concurrency tests stateful database overlays unproven",
   },
   {
+    title: skills.title,
+    section: "Practical guides",
+    excerpt: skills.description,
+    href: skills.href,
+    keywords: "agent skills reflexive-init reflexive-execute claude code openai codex google antigravity agentskills.io",
+  },
+  {
+    title: skills.initSkill.title,
+    section: "Agent Skills",
+    excerpt: skills.initSkill.subtitle,
+    href: `${skills.href}#${skills.initSkill.id}`,
+    keywords: "reflexive-init discovery blocker warning info spec.md readiness repo-grounded questions",
+  },
+  {
+    title: skills.executeSkill.title,
+    section: "Agent Skills",
+    excerpt: skills.executeSkill.subtitle,
+    href: `${skills.href}#${skills.executeSkill.id}`,
+    keywords: "reflexive-execute fast path bounded execution retry budget check tampering execution.md independent verification",
+  },
+  {
+    title: skills.resumption.title,
+    section: "Agent Skills",
+    excerpt: skills.resumption.intro,
+    href: `${skills.href}#${skills.resumption.id}`,
+    keywords: "resumption cross-agent spec.md execution.md lifecycle state handoff",
+  },
+  {
+    title: skills.install.title,
+    section: "Agent Skills",
+    excerpt: skills.install.intro,
+    href: `${skills.href}#${skills.install.id}`,
+    keywords: "install claude code codex antigravity compatibility reflexive-verify behavioral evals",
+  },
+  {
     title: starterKit.title,
     section: "Practical guides",
     excerpt: starterKit.description,
@@ -371,6 +407,7 @@ function sidebar(current, base) {
       ${navLink(walkthrough, current, base)}
       ${navLink(adoption, current, base)}
       ${navLink(caseStudy, current, base)}
+      ${navLink(skills, current, base)}
       ${navLink(starterKit, current, base)}
     </div>
   </nav></aside>`;
@@ -643,8 +680,8 @@ function overviewBody(base) {
     <p class="lede">${escape(overview.lede)}</p>
     <div class="hero-actions">
       <a class="btn-primary" href="${base}starter-kit/">Copy starter templates</a>
+      <a class="btn-secondary" href="${base}skills/">Explore agent skills</a>
       <a class="btn-secondary" href="${base}case-study/">Read empirical case study</a>
-      <a class="btn-secondary" href="#quick-start">Start with seven habits</a>
     </div>
   </header>
 
@@ -781,7 +818,7 @@ function overviewBody(base) {
     <div class="pillar-grid">
       ${overview.pillars.map((p) => `<div class="pillar-card"><h3>${escape(p.label)}</h3><p>${escape(p.text)}</p></div>`).join("")}
     </div>
-    <p class="next-cta">Ready to put this in your repo today? Copy the drop-in files from the <a href="${base}starter-kit/">Starter Kit</a>, review <a href="${base}adoption/#bootstrapping">Project Bootstrapping</a>, or compare low, standard, and high-risk paths in the <a href="${base}walkthrough/">End-to-End Walkthrough</a>.</p>
+    <p class="next-cta">Ready to put this in your repo today? Install the <a href="${base}skills/">Portable Agent Skills</a> (Claude Code, Codex, Antigravity), copy the drop-in files from the <a href="${base}starter-kit/">Starter Kit</a>, or compare low, standard, and high-risk paths in the <a href="${base}walkthrough/">End-to-End Walkthrough</a>.</p>
   </section>
 
   <section class="prose-section" id="${overview.nonGoals.id}">
@@ -1154,7 +1191,187 @@ function caseStudyBody(base) {
     </div>
   </section>
 
-  ${pager(adoption, starterKit, base)}`;
+  ${pager(adoption, skills, base)}`;
+}
+
+function skillsBody(base) {
+  const sk = skills;
+  const init = sk.initSkill;
+  const exec = sk.executeSkill;
+
+  return `<header class="article-heading">
+    <div class="stage-kicker">Portable Agent Skills <span>·</span> <em>Claude Code · OpenAI Codex · Google Antigravity</em></div>
+    <h1>${escape(sk.title)}</h1>
+    <p class="lede">${escape(sk.lede)}</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#${init.id}">Explore /reflexive-init</a>
+      <a class="btn-secondary" href="#${exec.id}">Explore /reflexive-execute</a>
+      <a class="btn-secondary" href="${escape(sk.repoLinks.installGuide)}">Installation guide ↗</a>
+    </div>
+  </header>
+
+  <nav class="local-contents" aria-label="On this page">
+    <span>On this page</span>
+    <a href="#${sk.flow.id}">How they fit</a>
+    <a href="#${init.id}">/reflexive-init</a>
+    <a href="#${exec.id}">/reflexive-execute</a>
+    <a href="#${sk.resumption.id}">Across sessions</a>
+    <a href="#${sk.install.id}">Install &amp; status</a>
+  </nav>
+
+  <p class="callout-note">${escape(sk.quickStrip.note)}</p>
+
+  <section class="prose-section" id="${sk.flow.id}">
+    <h2>${escape(sk.flow.title)}</h2>
+    <p class="section-intro">${escape(sk.flow.intro)}</p>
+    <ol class="skill-flow">
+      ${sk.flow.steps.map((st) => `<li class="skill-flow-step">
+        <span class="skill-flow-num">${escape(st.num)}</span>
+        <h3><a href="${st.href}">${escape(st.name)}</a></h3>
+        <p>${escape(st.text)}</p>
+      </li>`).join("")}
+    </ol>
+    <p class="skill-side-note">${escape(sk.flow.fastPathNote)}</p>
+  </section>
+
+  <section class="skill-chapter" id="${init.id}" aria-labelledby="${init.id}-heading">
+    <div class="skill-chapter-head">
+      <div class="skill-cmd-row">
+        <code class="skill-cmd-pill">${escape(init.command)}</code>
+        <code class="skill-cmd-pill skill-cmd-alt">${escape(init.codexCommand)}</code>
+        <span class="skill-chapter-tag">${escape(init.tag)}</span>
+      </div>
+      <h2 id="${init.id}-heading">${escape(init.title)}</h2>
+      <p class="skill-subtitle">${escape(init.subtitle)}</p>
+      <div class="inline-link-row" style="margin-top:10px">
+        <a href="${escape(sk.repoLinks.initSkill)}">Read canonical SKILL.md on GitHub ${icon("chevron", 16)}</a>
+      </div>
+    </div>
+
+    <div class="skill-prose">
+      ${init.paragraphs.map((p) => `<p>${escape(p)}</p>`).join("")}
+    </div>
+
+    <div class="skill-sub">
+      <h3>${escape(init.whenTitle)}</h3>
+      <ul class="skill-bullets">
+        ${init.whenItems.map((item) => `<li><strong>${escape(item.lead)}:</strong> ${escape(item.text)}</li>`).join("")}
+      </ul>
+    </div>
+
+    <div class="skill-sub">
+      <h3>${escape(init.gapsTitle)}</h3>
+      <p class="skill-sub-intro">${escape(init.gapsIntro)}</p>
+      <dl class="decision-list">
+        ${init.gaps.map((g) => `<div><dt>${escape(g.term)}</dt><dd>${escape(g.detail)}</dd></div>`).join("")}
+      </dl>
+    </div>
+
+    <div class="skill-sub">
+      ${specimen(init.example, init.exampleLabel)}
+    </div>
+
+    <div class="skill-sub">
+      <h3>${escape(init.workingTitle)}</h3>
+      <ul class="skill-check-list">
+        ${init.workingItems.map((item) => `<li>${icon("check", 16)}<span>${escape(item)}</span></li>`).join("")}
+      </ul>
+    </div>
+  </section>
+
+  <section class="skill-chapter" id="${exec.id}" aria-labelledby="${exec.id}-heading">
+    <div class="skill-chapter-head">
+      <div class="skill-cmd-row">
+        <code class="skill-cmd-pill">${escape(exec.command)}</code>
+        <code class="skill-cmd-pill skill-cmd-alt">${escape(exec.codexCommand)}</code>
+        <span class="skill-chapter-tag">${escape(exec.tag)}</span>
+      </div>
+      <h2 id="${exec.id}-heading">${escape(exec.title)}</h2>
+      <p class="skill-subtitle">${escape(exec.subtitle)}</p>
+      <div class="inline-link-row" style="margin-top:10px">
+        <a href="${escape(sk.repoLinks.executeSkill)}">Read canonical SKILL.md on GitHub ${icon("chevron", 16)}</a>
+      </div>
+    </div>
+
+    <div class="skill-prose">
+      ${exec.paragraphs.map((p) => `<p>${escape(p)}</p>`).join("")}
+    </div>
+
+    <div class="skill-sub">
+      <h3>${escape(exec.modesTitle)}</h3>
+      <div class="skill-modes">
+        ${exec.modes.map((m) => `<div class="skill-mode-col">
+          <h4>${escape(m.title)}</h4>
+          <p>${escape(m.text)}</p>
+        </div>`).join("")}
+      </div>
+    </div>
+
+    <div class="skill-sub">
+      <h3>${escape(exec.boundariesTitle)}</h3>
+      <ul class="skill-bullets">
+        ${exec.boundaries.map((b) => `<li><strong>${escape(b.lead)}:</strong> ${escape(b.text)}</li>`).join("")}
+      </ul>
+    </div>
+
+    <div class="skill-sub">
+      ${specimen(exec.example, exec.exampleLabel)}
+    </div>
+
+    <div class="skill-sub">
+      <h3>${escape(exec.workingTitle)}</h3>
+      <ul class="skill-check-list">
+        ${exec.workingItems.map((item) => `<li>${icon("check", 16)}<span>${escape(item)}</span></li>`).join("")}
+      </ul>
+    </div>
+  </section>
+
+  <section class="prose-section" id="${sk.resumption.id}">
+    <h2>${escape(sk.resumption.title)}</h2>
+    <p class="section-intro">${escape(sk.resumption.intro)}</p>
+    <dl class="decision-list">
+      ${sk.resumption.artifacts.map((a) => `<div><dt><code>${escape(a.file)}</code> · ${escape(a.role)}</dt><dd>${escape(a.detail)}</dd></div>`).join("")}
+    </dl>
+    <p class="skill-side-note">${escape(sk.resumption.note)}</p>
+    <div class="inline-link-row">
+      <a href="${escape(sk.repoLinks.examples)}">Browse 8 worked Order &amp; Payment examples ${icon("chevron", 16)}</a>
+      <a href="${base}starter-kit/#change-spec-template">Copy Change Spec template in Starter Kit ${icon("chevron", 16)}</a>
+    </div>
+  </section>
+
+  <section class="prose-section" id="${sk.install.id}">
+    <h2>${escape(sk.install.title)}</h2>
+    <p class="section-intro">${escape(sk.install.intro)}</p>
+
+    <div class="skill-install-banner">
+      <h3>${escape(sk.install.cardTitle)}</h3>
+      <p>${escape(sk.install.cardText)}</p>
+      <ul class="skill-harness-list">
+        ${sk.install.harnesses.map((h) => `<li><strong>${escape(h.name)}</strong><code>${escape(h.invoke)}</code><span>${escape(h.location)}</span></li>`).join("")}
+      </ul>
+      <div class="hero-actions" style="margin-top:20px">
+        <a class="btn-primary" href="${escape(sk.repoLinks.installGuide)}">${escape(sk.install.ctaLabel)}</a>
+        <a class="btn-secondary" href="${escape(sk.repoLinks.skillsTree)}">Browse .agents/skills/</a>
+        <a class="btn-secondary" href="${escape(sk.repoLinks.fullGuide)}">Read full skill guide</a>
+      </div>
+    </div>
+
+    <div class="skill-sub">
+      <h3>${escape(sk.install.honestyTitle)}</h3>
+      <ul class="compact-list">
+        ${sk.install.honestyNotes.map((n) => `<li>${escape(n)}</li>`).join("")}
+      </ul>
+    </div>
+
+    ${renderTable(sk.install.compatibilityTable)}
+
+    <div class="inline-link-row">
+      <a href="${escape(sk.repoLinks.evals)}">Inspect behavioral evaluation scenarios (E1–E8) ${icon("chevron", 16)}</a>
+      <a href="${base}stages/verify/">Review Stage 04: Verification &amp; Risk ${icon("chevron", 16)}</a>
+    </div>
+  </section>
+
+  ${pager(caseStudy, starterKit, base)}`;
 }
 
 function starterKitBody(base) {
@@ -1185,7 +1402,7 @@ function starterKitBody(base) {
     </section>`).join("")}
   </div>
 
-  ${pager(caseStudy, null, base)}`;
+  ${pager(skills, null, base)}`;
 }
 
 function pageHTML(page) {
@@ -1200,9 +1417,11 @@ function pageHTML(page) {
           ? adoptionBody(base)
           : page.id === "case-study"
             ? caseStudyBody(base)
-            : page.id === "starter-kit"
-              ? starterKitBody(base)
-              : stageBody(page, base);
+            : page.id === "skills"
+              ? skillsBody(base)
+              : page.id === "starter-kit"
+                ? starterKitBody(base)
+                : stageBody(page, base);
   const title = page.id === "overview" ? `${BRAND} · ${CONTEXT}` : `${page.title} · ${BRAND}`;
   const canonicalUrl = `${SITE_URL}${page.href}`;
   return `<!doctype html>

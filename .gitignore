@@ -3,3 +3,4 @@
 .vscode/
 *.log
 /site/dist/
+/.reflexive/scratch/
