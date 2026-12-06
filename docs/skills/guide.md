@@ -15,40 +15,50 @@ This repository ships two portable, open-standard Agent Skills—`reflexive-init
 
 ---
 
-## 2. Installation Guidelines (By Harness)
+## 2. Installation (One Line)
 
-For an overview of what each skill does and how they work together, see the [Agent Skills page in the playbook](https://alpercandemir.github.io/forge-relay/skills/).
+For an overview of what each skill does and how they work together, see the [Agent Skills page in the playbook](https://alpercandemir.github.io/reflexive-engineering/skills/).
 
-### Option A · Project-Scoped Install (Recommended — All Three Harnesses)
+### Quick Install (Claude Code, OpenAI Codex & Google Antigravity)
 
-Install once at your repository root so teammates and stateless agents share the exact same versioned workflow:
+Install both skills (`reflexive-init` and `reflexive-execute`) straight from GitHub using the open [`skills`](https://skills.sh) CLI:
 
 ```bash
-TMP_DIR="$(mktemp -d)"
-git clone --depth 1 https://github.com/alpercandemir/forge-relay.git "$TMP_DIR"
-
-mkdir -p .agents/skills .claude/skills scripts templates
-cp -R "$TMP_DIR/.agents/skills/reflexive-init" .agents/skills/
-cp -R "$TMP_DIR/.agents/skills/reflexive-execute" .agents/skills/
-cp -R "$TMP_DIR/.claude/skills/reflexive-init" .claude/skills/
-cp -R "$TMP_DIR/.claude/skills/reflexive-execute" .claude/skills/
-cp "$TMP_DIR/templates/change-spec-template.md" templates/
-cp "$TMP_DIR/scripts/sync-skill-adapters.mjs" "$TMP_DIR/scripts/validate-skills.mjs" scripts/
-
-test -f CLAUDE.md || printf '@AGENTS.md\n' > CLAUDE.md
-grep -qxF '/.reflexive/scratch/' .gitignore 2>/dev/null || printf '\n/.reflexive/scratch/\n' >> .gitignore
-rm -rf "$TMP_DIR"
-
-node scripts/validate-skills.mjs
+npx skills add alpercandemir/reflexive-engineering
 ```
 
-> Protect `.agents/skills/`, `.claude/skills/`, `CLAUDE.md`, `scripts/sync-skill-adapters.mjs`, and `scripts/validate-skills.mjs` in `.github/CODEOWNERS` as Meta-changes.
+Useful flags:
+- Install globally across all your repos: `npx skills add alpercandemir/reflexive-engineering -g`
+- Target one harness explicitly: `-a claude-code`, `-a codex`, or `-a antigravity`
+- Install a single skill: `--skill reflexive-init` or `--skill reflexive-execute`
+- **OpenAI Codex native installer:** `$skill-installer install https://github.com/alpercandemir/reflexive-engineering`
 
-### Option B · Personal / Global Install (Per Harness)
+> **Safe on existing repos:** `npx skills add` installs only the skill folders (`reflexive-init/`, `reflexive-execute/`). It never overwrites your existing `AGENTS.md`, `CLAUDE.md`, `.gitignore`, or `Makefile`. If you already use `CLAUDE.md` and want Claude Code to share `AGENTS.md`, add `@AGENTS.md` on its own line rather than replacing your file.
 
-- **Claude Code:** Copy `.agents/skills/reflexive-{init,execute}` into `~/.claude/skills/`. Note that canonical `SKILL.md` omits `disable-model-invocation: true`, so add that key to the copied frontmatter if you want manual-only invocation globally (project-scoped `.claude/skills/` adapters include it automatically). Invoke via `/reflexive-init` and `/reflexive-execute`.
-- **OpenAI Codex:** Copy `.agents/skills/reflexive-{init,execute}` into `~/.agents/skills/` (retains `agents/openai.yaml` with `allow_implicit_invocation: false`). Invoke via `$reflexive-init` and `$reflexive-execute`.
-- **Google Antigravity:** Copy `.agents/skills/reflexive-{init,execute}` into `~/.gemini/config/skills/`. Invoke via `/reflexive-init` and `/reflexive-execute`.
+### Works Without Repo Scaffolding (Missing Files Are Never Blockers)
+
+You do **not** need `AGENTS.md`, a `Taskfile`/`Makefile`, `tests/protected/`, or `scripts/validate-skills.mjs` to start using these skills:
+- Both skills inspect whichever context and build manifests already exist (`README.md`, `package.json`, `go.mod`, `pyproject.toml`, `Cargo.toml`, `Makefile`, `.github/workflows/`) and adapt to your repo's native test command.
+- `.reflexive/changes/<change-id>/` is created on demand when you save a spec.
+- When `scripts/validate-skills.mjs` is absent, the skills self-check frontmatter and gap/readiness consistency directly.
+
+### Customizing Behavior Without Forking (Project Overrides)
+
+Override defaults in your repo's `AGENTS.md` or `CLAUDE.md`—no need to edit installed skill files:
+
+```markdown
+## Reflexive skill overrides
+- Spec directory: `docs/changes/` (default: `.reflexive/changes/`)
+- Local verify command: `pnpm check`
+- Retry budget: 2
+- Discovery style: ask one question at a time
+```
+
+Hard safety lines—never silently weakening checks, never fabricating human approval, and never presenting local verification as independent verification—are never overridable.
+
+### Optional: Deterministic Spec Validation in CI
+
+If you want mechanical CI validation of `.reflexive/changes/*/spec.md` and Claude Code adapter sync in your own repository, copy `scripts/validate-skills.mjs`, `scripts/sync-skill-adapters.mjs`, and `templates/change-spec-template.md` from `alpercandemir/reflexive-engineering`, run `node scripts/validate-skills.mjs`, and protect `.agents/skills/`, `.claude/skills/`, and `CLAUDE.md` in `.github/CODEOWNERS` as Meta-changes.
 
 ---
 
