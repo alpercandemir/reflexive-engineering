@@ -4,7 +4,7 @@ export default {
   navTitle: "Starter Kit",
   href: "starter-kit/",
   group: "Guides",
-  description: "Seven drop-in templates to put Reflexive Engineering into daily work: risk-tiered intent notes, PR template, unconditional main-baseline GitHub Actions gate, CODEOWNERS, branch ruleset & red-team selftest, independent verifier checklist, and weekly reflexive cadence.",
+  description: "Eight drop-in templates to put Reflexive Engineering into daily work: risk-tiered intent notes, resumable change specification, PR template, unconditional main-baseline GitHub Actions gate, CODEOWNERS, branch ruleset & red-team selftest, independent verifier checklist, and weekly reflexive cadence.",
   lede: "Copy only the files that remove real friction in your repo. Every template below is rendered directly from the repository’s templates/ directory so you can copy it here or pull it straight from git.",
   introNote: "Important security note: a pull_request GitHub Actions workflow runs from the PR branch and cannot protect itself alone. Pair protected-verify.yml with CODEOWNERS, a GitHub branch ruleset, and agent tokens without workflows: write—then prove it with the 4-PR red-team selftest below.",
   items: [
@@ -84,6 +84,17 @@ export default {
       summary: "Makes the reflexive loop concrete: the Twice Rule trigger, a 15-minute weekly triage, the 4-rung Escalation Ladder (types/permissions → linter/test → fixture → scoped docs), and a 10-minute monthly AGENTS.md pruning check.",
       stageHref: "stages/evolve/#organizational-learning",
       stageLinkText: "See Stage 05: Repo memory & reflexive loop",
+    },
+    {
+      id: "change-spec-template",
+      num: "08",
+      stage: "Stages 02–04 · Skills & Resumability",
+      title: "Resumable change specification & execution record",
+      repoPath: "templates/change-spec-template.md",
+      dropTarget: ".reflexive/changes/<change-id>/ (spec.md + execution.md)",
+      summary: "Separates approved engineering intent (spec.md with orthogonal readiness, risk tier, approval status, and classified gaps) from mutable execution state and SHA-bound verification evidence (execution.md) so any agent or engineer can resume cleanly without chat history.",
+      stageHref: "stages/intent/#intent-contract",
+      stageLinkText: "See Stage 02: Lightweight intent & spec",
     },
   ],
 };

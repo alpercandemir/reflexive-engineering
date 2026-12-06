@@ -1,4 +1,4 @@
-import { access, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,12 +16,14 @@ const expectedPages = [
   "walkthrough/index.html",
   "adoption/index.html",
   "case-study/index.html",
+  "skills/index.html",
   "starter-kit/index.html",
 ];
 
 const expectedTemplates = [
   "templates/README.md",
   "templates/intent-templates.md",
+  "templates/change-spec-template.md",
   "templates/github/pull_request_template.md",
   "templates/github/workflows/protected-verify.yml",
   "templates/github/CODEOWNERS",
@@ -62,6 +64,21 @@ async function exists(filePath) {
   } catch {
     return false;
   }
+}
+
+async function collectMarkdownFiles(dirPath) {
+  const results = [];
+  if (!(await exists(dirPath))) return results;
+  const entries = await readdir(dirPath, { withFileTypes: true });
+  for (const entry of entries) {
+    const full = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...(await collectMarkdownFiles(full)));
+    } else if (entry.isFile() && entry.name.endsWith(".md")) {
+      results.push(full);
+    }
+  }
+  return results.sort();
 }
 
 // 1. Build site cleanly
@@ -282,6 +299,66 @@ for (const match of readme.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
   }
 }
 
+// 7. Verify markdown links and copy guardrails across docs/skills/, .agents/skills/, and .claude/skills/
+const skillDocDirs = ["docs/skills", ".agents/skills", ".claude/skills"];
+let checkedSkillDocs = 0;
+let checkedSkillDocLinks = 0;
+
+for (const relDir of skillDocDirs) {
+  const mdFiles = await collectMarkdownFiles(path.join(root, relDir));
+  for (const fullPath of mdFiles) {
+    checkedSkillDocs += 1;
+    const relPath = path.relative(root, fullPath);
+    const content = await readFile(fullPath, "utf8");
+    const withoutFences = content.replace(/```[\s\S]*?```/g, "");
+
+    for (const { pattern, reason } of disallowedCopyPatterns) {
+      if (pattern.test(withoutFences)) {
+        fail("skill-docs", `${relPath} matched ${pattern} (${reason})`);
+      }
+    }
+
+    for (const match of withoutFences.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+      const target = match[1].trim();
+      if (
+        target.startsWith("http://") ||
+        target.startsWith("https://") ||
+        target.startsWith("#") ||
+        target.startsWith("mailto:")
+      ) {
+        continue;
+      }
+      checkedSkillDocLinks += 1;
+      const cleanTarget = target.split("#")[0];
+      const resolved = path.resolve(path.dirname(fullPath), cleanTarget);
+      if (!(await exists(resolved))) {
+        fail("skill-docs", `Broken local link in ${relPath}: ${target}`);
+      }
+    }
+  }
+}
+
+// 8. Verify portable agent skills, adapters, change specs, and automated skill tests
+try {
+  execFileSync(process.execPath, [path.join(root, "scripts/validate-skills.mjs")], {
+    cwd: root,
+    stdio: "pipe",
+  });
+} catch (error) {
+  const stderr = error.stderr ? String(error.stderr) : error.message;
+  fail("skills", `scripts/validate-skills.mjs failed:\n${stderr}`);
+}
+
+try {
+  execFileSync(process.execPath, ["--test", path.join(root, "tests/skills.test.mjs")], {
+    cwd: root,
+    stdio: "pipe",
+  });
+} catch (error) {
+  const output = [error.stdout, error.stderr].filter(Boolean).map(String).join("\n") || error.message;
+  fail("tests", `tests/skills.test.mjs failed:\n${output}`);
+}
+
 if (failures.length > 0) {
   console.error(`Verification failed with ${failures.length} issue(s):`);
   for (const item of failures) {
@@ -291,5 +368,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `Verified ${pageHtml.size} pages, ${expectedTemplates.length} templates, ${checkedLinks} internal links/anchors, and ${checkedSearchEntries} search entries.`,
+  `Verified ${pageHtml.size} pages, ${expectedTemplates.length} templates, ${checkedLinks} internal links/anchors, ${checkedSearchEntries} search entries, and ${checkedSkillDocs} skill docs (${checkedSkillDocLinks} local links).`,
 );

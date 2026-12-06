@@ -17,6 +17,14 @@
 /docs/conventions.md @your-org/maintainers
 /docs/adr/ @your-org/maintainers
 
+# Optional: if your repository uses the portable Reflexive Agent Skills, also protect the skill
+# instruction surface and validator/sync scripts as Meta-changes:
+# /CLAUDE.md @your-org/maintainers
+# /.agents/skills/ @your-org/maintainers
+# /.claude/skills/ @your-org/maintainers
+# /scripts/sync-skill-adapters.mjs @your-org/maintainers
+# /scripts/validate-skills.mjs @your-org/maintainers
+
 # Optional: if your repository enforces database role isolation or strict dependency allowlists,
 # also protect privileged migrations, role init scripts, and dependency lockfiles:
 # /db/init/ @your-org/maintainers

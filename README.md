@@ -20,6 +20,7 @@ Start with the concrete files that remove real friction in your repo—every tem
 | File | Purpose |
 | --- | --- |
 | [`templates/intent-templates.md`](templates/intent-templates.md) | Right-sized `Low`, `Standard`, and `High` intent notes |
+| [`templates/change-spec-template.md`](templates/change-spec-template.md) | Resumable two-file change specification (`spec.md` approved intent + `execution.md` mutable progress and verification evidence) |
 | [`templates/github/pull_request_template.md`](templates/github/pull_request_template.md) | Lean PR summary for intent, before/after observable behavior, trade-offs, and explicit untested gaps (risk checkboxes marked non-authoritative) |
 | [`templates/github/workflows/protected-verify.yml`](templates/github/workflows/protected-verify.yml) | Unconditionally overlays and runs `main`’s clean protected baseline (`tests/protected/`, `contracts/`) against the PR, reporting exact PR Head, Base, and Tested Merge SHAs |
 | [`templates/github/CODEOWNERS`](templates/github/CODEOWNERS) | Locks `.github/`, `tests/protected/`, `contracts/`, verify scripts, `AGENTS.md`, and agent-routed docs (`docs/architecture.md`, `domain.md`, `conventions.md`, `adr/`) to human owners |
@@ -28,6 +29,15 @@ Start with the concrete files that remove real friction in your repo—every tem
 | [`templates/reflexive-loop-cadence.md`](templates/reflexive-loop-cadence.md) | Weekly 15-minute review triage ("Twice Rule"), 4-rung escalation ladder, and monthly `AGENTS.md` pruning |
 
 > Note: A `pull_request` workflow runs from the PR branch and cannot protect itself alone. Pair `protected-verify.yml` with `CODEOWNERS`, a GitHub branch ruleset, and agent tokens without `workflows: write`—then run the 4-PR selftest.
+
+## Portable agent skills (Claude Code, Codex, Antigravity)
+
+Use the repository-native skills under [`.agents/skills/`](.agents/skills/reflexive-init/SKILL.md) to move from uncertain requests to bounded, verified implementation without maintaining separate per-agent workflows:
+
+- **`reflexive-init`** (`/reflexive-init` in Claude Code & Antigravity · `$reflexive-init` in Codex) — Inspects repository context first, asks targeted consequential questions, classifies unresolved gaps (`BLOCKER`, `WARNING`, `INFO`), and persists `.reflexive/changes/<change-id>/spec.md` + `execution.md` without editing application code.
+- **`reflexive-execute`** (`/reflexive-execute` in Claude Code & Antigravity · `$reflexive-execute` in Codex) — Validates readiness, approval, and freshness, executes within authorized boundaries and a retry budget, supports a fast path for unambiguous `Low`-risk edits, and records local verification evidence cleanly separated from independent verification.
+
+Read the [Agent Skills playbook page](https://alpercandemir.github.io/forge-relay/skills/), the [Installation & Usage Guide](docs/skills/guide.md), the [eight worked Order & Payment scenarios](docs/skills/examples/README.md), or the [behavioral evaluation scenarios](docs/skills/evals/behavioral-scenarios.md). The workflow remains usable with plain Markdown templates even without installing any skills.
 
 ## Illustrative example: what a green build can miss
 
