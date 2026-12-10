@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="482" viewBox="0 0 760 482" role="img" aria-labelledby="t d">
+  <title id="t">Sessions reset. Repositories remember.</title>
+  <desc id="d">Editorial comparison between a conventional AI coding workflow and Reflexive Engineering. In the conventional loop, a fresh session writes code and its own tests, PR checks and review share blind spots in one queue, and PR comments fix only today's diff so lessons stay in the thread and the next session repeats them. In the reflexive loop, a fresh session submits a bounded change across a check boundary outside the builder's reach to protected main-baseline checks and risk-matched review; human triage promotes recurring lessons into the repository's types, database roles, protected tests, and local fixtures so future sessions inherit them on commit 1.</desc>
+  <style>
+    .paper { fill: #f9f8f4; }
+    .rule-strong { stroke: #181715; stroke-width: 1.5; }
+    .rule { stroke: #d8d5cc; stroke-width: 1; }
+    .f-serif { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
+    .f-sans { font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+
+    .title { font-size: 27px; font-weight: 400; fill: #181715; letter-spacing: -0.01em; }
+    .kicker { font-size: 12px; font-weight: 600; fill: #5e5a52; letter-spacing: 0.06em; }
+    .meta { font-size: 12px; fill: #6b675e; }
+
+    .track-bad { font-size: 12px; font-weight: 700; fill: #a63228; letter-spacing: 0.06em; }
+    .track-good { font-size: 12px; font-weight: 700; fill: #1d4ed8; letter-spacing: 0.06em; }
+    .track-note { font-size: 13px; fill: #6b675e; }
+
+    .node-title { font-size: 15.5px; font-weight: 600; fill: #181715; }
+    .node-sub { font-size: 13.5px; fill: #4d4a43; }
+
+    .wire-muted { fill: none; stroke: #8f8a80; stroke-width: 1.5; }
+    .wire-bad { fill: none; stroke: #b84439; stroke-width: 1.5; stroke-dasharray: 4.5 4; }
+    .wire-good { fill: none; stroke: #1d4ed8; stroke-width: 1.6; }
+    .wire-teal { fill: none; stroke: #0f6b63; stroke-width: 1.7; }
+
+    .dot-bad { fill: #f9f8f4; stroke: #a63228; stroke-width: 2; }
+    .dot-cobalt { fill: #1d4ed8; stroke: #1d4ed8; stroke-width: 2; }
+    .dot-cobalt-open { fill: #f9f8f4; stroke: #1d4ed8; stroke-width: 2; }
+    .dot-teal { fill: #0f6b63; stroke: #0f6b63; stroke-width: 2; }
+
+    .leak-txt { font-size: 13px; font-weight: 500; fill: #a63228; }
+    .wall-line { stroke: #181715; stroke-width: 2.2; }
+    .wall-ghost { stroke: #181715; stroke-width: 1; opacity: 0.35; }
+    .wall-head { font-size: 12px; font-weight: 700; fill: #181715; letter-spacing: 0.05em; }
+    .wall-sub { font-size: 12px; fill: #5e5a52; }
+
+    .bedrock { fill: #edf5f3; stroke: #c0dcd6; stroke-width: 1; }
+    .bedrock-bar { fill: #0f6b63; }
+    .repo-kicker { font-size: 12px; font-weight: 700; fill: #0f6b63; letter-spacing: 0.06em; }
+    .repo-items { font-size: 14.5px; font-weight: 600; fill: #181715; }
+    .repo-sub { font-size: 13.5px; fill: #3f4b48; }
+    .inherit-txt { font-size: 12px; font-weight: 600; fill: #0f6b63; }
+  </style>
+
+  <defs>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="#8f8a80" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="#b84439" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="#0f6b63" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Editorial paper plate -->
+  <rect class="paper" x="0" y="0" width="760" height="482"/>
+  <line class="rule-strong" x1="0" y1="1" x2="760" y2="1"/>
+  <line class="rule" x1="0" y1="481.5" x2="760" y2="481.5"/>
+
+  <!-- Header -->
+  <text class="f-mono kicker" x="32" y="30">CONVENTIONAL VS. REFLEXIVE</text>
+  <text class="f-mono meta" x="728" y="30" text-anchor="end">Same agents · different repository boundaries</text>
+  <text class="f-serif title" x="32" y="67">Sessions reset. Repositories remember.</text>
+  <line class="rule" x1="32" y1="84" x2="728" y2="84"/>
+
+  <!-- ==================== 01 · CONVENTIONAL ==================== -->
+  <text class="f-mono track-bad" x="32" y="108">01 · CONVENTIONAL</text>
+  <text class="f-sans track-note" x="728" y="108" text-anchor="end">Lessons stay in chat &amp; PR threads</text>
+
+  <!-- Step flow line -->
+  <line class="wire-muted" x1="48" y1="138" x2="262" y2="138" marker-end="url(#arr-m)"/>
+  <line class="wire-muted" x1="286" y1="138" x2="520" y2="138" marker-end="url(#arr-m)"/>
+
+  <!-- Step 1 -->
+  <circle class="dot-bad" cx="40" cy="138" r="5.5"/>
+  <text class="f-sans node-title" x="32" y="162">Fresh session</text>
+  <text class="f-sans node-sub" x="32" y="181">Writes code + own tests</text>
+
+  <!-- Step 2 -->
+  <circle class="dot-bad" cx="276" cy="138" r="5.5"/>
+  <text class="f-sans node-title" x="268" y="162">PR checks &amp; review</text>
+  <text class="f-sans node-sub" x="268" y="181">Shared blind spot · one queue</text>
+
+  <!-- Step 3 -->
+  <circle class="dot-bad" cx="534" cy="138" r="5.5"/>
+  <text class="f-sans node-title" x="526" y="162">PR comment</text>
+  <text class="f-sans node-sub" x="526" y="181">Fixes today’s diff only</text>
+
+  <!-- Leaky return path -->
+  <path class="wire-bad" d="M 596 191 V 208 Q 596 215 589 215 H 47 Q 40 215 40 208 V 193" marker-end="url(#arr-b)"/>
+  <rect class="paper" x="150" y="203" width="336" height="22"/>
+  <text class="f-sans leak-txt" x="318" y="219" text-anchor="middle">Lesson stays in the thread — next session repeats it</text>
+
+  <!-- Divider -->
+  <line class="rule" x1="32" y1="242" x2="728" y2="242"/>
+
+  <!-- ==================== 02 · REFLEXIVE ==================== -->
+  <text class="f-mono track-good" x="32" y="266">02 · REFLEXIVE</text>
+  <text class="f-sans track-note" x="728" y="266" text-anchor="end">Checks stay protected · constraints compound</text>
+
+  <!-- Check boundary (stacked header cleanly above architectural double seam) -->
+  <text class="f-mono wall-head" x="228" y="289" text-anchor="middle">CHECK BOUNDARY</text>
+  <text class="f-sans wall-sub" x="228" y="304" text-anchor="middle">Outside builder reach</text>
+  <line class="wall-line" x1="226" y1="312" x2="226" y2="365"/>
+  <line class="wall-ghost" x1="231" y1="312" x2="231" y2="365"/>
+
+  <!-- Flow lines -->
+  <line class="wire-good" x1="48" y1="325" x2="219" y2="325"/>
+  <line class="wire-good" x1="237" y1="325" x2="310" y2="325" marker-end="url(#arr-c)"/>
+  <line class="wire-good" x1="334" y1="325" x2="548" y2="325" marker-end="url(#arr-c)"/>
+
+  <!-- Step 1 -->
+  <circle class="dot-cobalt-open" cx="40" cy="325" r="5.5"/>
+  <text class="f-sans node-title" x="32" y="349">Fresh session</text>
+  <text class="f-sans node-sub" x="32" y="368">Bounded change</text>
+
+  <!-- Step 2 -->
+  <circle class="dot-cobalt" cx="324" cy="325" r="5.5"/>
+  <text class="f-sans node-title" x="316" y="349">Protected checks</text>
+  <text class="f-sans node-sub" x="316" y="368">Main baseline · risk-matched</text>
+
+  <!-- Step 3 -->
+  <circle class="dot-teal" cx="562" cy="325" r="5.5"/>
+  <text class="f-sans node-title" x="554" y="349">Human triage</text>
+  <text class="f-sans node-sub" x="554" y="368">Promotes recurring lessons</text>
+
+  <!-- Outer loop connections into & out of Repository -->
+  <line class="wire-teal" x1="620" y1="376" x2="620" y2="402" marker-end="url(#arr-t)"/>
+  <text class="f-mono inherit-txt" x="608" y="395" text-anchor="end">promote to repo</text>
+
+  <line class="wire-teal" x1="40" y1="406" x2="40" y2="380" marker-end="url(#arr-t)"/>
+  <text class="f-mono inherit-txt" x="52" y="395">inherits on commit 1</text>
+
+  <!-- Repository foundation bedrock -->
+  <rect class="bedrock" x="32" y="406" width="696" height="58"/>
+  <rect class="bedrock-bar" x="32" y="406" width="4" height="58"/>
+  <text class="f-mono repo-kicker" x="48" y="429">THE REPOSITORY</text>
+  <text class="f-sans repo-items" x="176" y="429">Types · DB roles · Protected tests · Local fixtures</text>
+  <text class="f-sans repo-sub" x="48" y="450">Shared, inspectable, and enforced on every commit — for any future session or teammate.</text>
+</svg>

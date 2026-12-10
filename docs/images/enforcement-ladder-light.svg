@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" role="img" aria-labelledby="t d">
+  <title id="t">Where a lesson lives decides whether it sticks</title>
+  <desc id="d">Four-rung escalation ladder showing where recurring engineering lessons should be encoded, ordered from strongest enforcement at top to weakest advisory prose at bottom: 01 Types, schemas, and database roles (compiler or DB blocks); 02 Protected tests and architecture linters (protected CI blocks); 03 Local verify command and fixtures (local check catches); 04 Module-local doc or one-line AGENTS.md route (advisory, can drift, prune monthly). Below a divider line, PR comments and chat threads fix today's diff but fade when the session ends.</desc>
+  <style>
+    .paper { fill: #f9f8f4; }
+    .rule-strong { stroke: #181715; stroke-width: 1.5; }
+    .rule { stroke: #d8d5cc; stroke-width: 1; }
+    .rule-soft { stroke: #e8e5dd; stroke-width: 1; }
+    .f-serif { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
+    .f-sans { font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+
+    .title { font-size: 24px; font-weight: 400; fill: #181715; letter-spacing: -0.01em; }
+    .kicker { font-size: 12px; font-weight: 600; fill: #5e5a52; letter-spacing: 0.06em; }
+    .meta { font-size: 12px; fill: #6b675e; }
+
+    .num-1 { font-size: 13px; font-weight: 700; fill: #0f6b63; }
+    .num-2 { font-size: 13px; font-weight: 700; fill: #1d4ed8; }
+    .num-3 { font-size: 13px; font-weight: 700; fill: #4d4a43; }
+    .num-4 { font-size: 13px; font-weight: 700; fill: #91470c; }
+    .num-x { font-size: 13px; font-weight: 700; fill: #a63228; }
+
+    .row-title { font-size: 15px; font-weight: 600; fill: #181715; }
+    .row-sub { font-size: 13px; fill: #5c5850; }
+    .row-faded { font-size: 14.5px; font-weight: 600; fill: #6b675e; }
+
+    .track-bg { fill: #eae7df; }
+    .bar-1 { fill: #0f6b63; }
+    .bar-2 { fill: #1d4ed8; }
+    .bar-3 { fill: #646057; }
+    .bar-4 { fill: none; stroke: #91470c; stroke-width: 2; stroke-dasharray: 4 3; }
+
+    .lbl-1 { font-size: 12px; font-weight: 600; fill: #0f6b63; }
+    .lbl-2 { font-size: 12px; font-weight: 600; fill: #1d4ed8; }
+    .lbl-3 { font-size: 12px; font-weight: 600; fill: #4d4a43; }
+    .lbl-4 { font-size: 12px; font-weight: 600; fill: #91470c; }
+    .lbl-x { font-size: 13px; font-weight: 500; fill: #a63228; }
+  </style>
+
+  <rect class="paper" x="0" y="0" width="760" height="350"/>
+  <line class="rule-strong" x1="0" y1="1" x2="760" y2="1"/>
+  <line class="rule" x1="0" y1="349.5" x2="760" y2="349.5"/>
+
+  <!-- Header -->
+  <text class="f-mono kicker" x="32" y="29">ESCALATION LADDER</text>
+  <text class="f-mono meta" x="728" y="29" text-anchor="end">Prefer top · prune prose monthly</text>
+  <text class="f-serif title" x="32" y="63">Where a lesson lives decides whether it sticks</text>
+  <line class="rule" x1="32" y1="79" x2="728" y2="79"/>
+
+  <!-- Rung 01 -->
+  <text class="f-mono num-1" x="32" y="109">01</text>
+  <text class="f-sans row-title" x="64" y="109">Types, schemas &amp; DB roles</text>
+  <text class="f-mono row-sub" x="64" y="128">int64 money · SQLSTATE 42501</text>
+  <rect class="track-bg" x="430" y="101" width="136" height="7" rx="1"/>
+  <rect class="bar-1" x="430" y="101" width="136" height="7" rx="1"/>
+  <text class="f-mono lbl-1" x="728" y="109" text-anchor="end">Compiler / DB blocks</text>
+  <line class="rule-soft" x1="32" y1="142" x2="728" y2="142"/>
+
+  <!-- Rung 02 -->
+  <text class="f-mono num-2" x="32" y="165">02</text>
+  <text class="f-sans row-title" x="64" y="165">Protected tests &amp; arch linters</text>
+  <text class="f-mono row-sub" x="64" y="184">AST import rule · race regression</text>
+  <rect class="track-bg" x="430" y="157" width="136" height="7" rx="1"/>
+  <rect class="bar-2" x="430" y="157" width="106" height="7" rx="1"/>
+  <text class="f-mono lbl-2" x="728" y="165" text-anchor="end">Protected CI blocks</text>
+  <line class="rule-soft" x1="32" y1="198" x2="728" y2="198"/>
+
+  <!-- Rung 03 -->
+  <text class="f-mono num-3" x="32" y="221">03</text>
+  <text class="f-sans row-title" x="64" y="221">Local verify &amp; fault fixtures</text>
+  <text class="f-mono row-sub" x="64" y="240">dropped-reply check in make verify</text>
+  <rect class="track-bg" x="430" y="213" width="136" height="7" rx="1"/>
+  <rect class="bar-3" x="430" y="213" width="76" height="7" rx="1"/>
+  <text class="f-mono lbl-3" x="728" y="221" text-anchor="end">Local suite catches</text>
+  <line class="rule-soft" x1="32" y1="254" x2="728" y2="254"/>
+
+  <!-- Rung 04 -->
+  <text class="f-mono num-4" x="32" y="277">04</text>
+  <text class="f-sans row-title" x="64" y="277">Local doc or 1-line AGENTS.md</text>
+  <text class="f-sans row-sub" x="64" y="295">Last resort · prune when obsolete</text>
+  <rect class="track-bg" x="430" y="269" width="136" height="7" rx="1"/>
+  <line class="bar-4" x1="430" y1="272.5" x2="478" y2="272.5"/>
+  <text class="f-mono lbl-4" x="728" y="277" text-anchor="end">Advisory · can drift</text>
+
+  <!-- Below the line: Ephemeral -->
+  <line class="rule" x1="32" y1="308" x2="728" y2="308"/>
+  <text class="f-mono num-x" x="35" y="331">✕</text>
+  <text class="f-sans row-faded" x="64" y="331">PR comments &amp; chat threads</text>
+  <text class="f-sans lbl-x" x="728" y="331" text-anchor="end">Fixes today’s diff · fades when the session ends</text>
+</svg>
