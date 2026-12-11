@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="486" viewBox="0 0 960 486" role="img" aria-labelledby="t d">
+  <!-- green-is-not-correct: light/dark pair. The two files differ only in the <style> palette; keep the drawing identical in both. -->
+  <title id="t">Green means consistent. It doesn’t mean correct.</title>
+  <desc id="d">Two derivation trees for the same order-cancellation handler. In panel A, the same session writes the handler and its tests; both are derived from the builder's assumption that cancel and dispatch never overlap, so the tests pass because they share one source. In panel B, a race test is written directly from the intent (cancel works until dispatch commits), bypassing the builder's assumption; it runs dispatch first, then cancel, and fails because a refund is issued on a dispatched order. Agreement shows a shared source; it shows correctness only when that source is the intent.</desc>
+  <style>
+    .paper { fill: #fbfaf7; stroke: #e4e1d8; stroke-width: 1; }
+    .serif { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
+    .sans { font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+    .title { font-size: 26px; fill: #181715; letter-spacing: -0.01em; }
+    .kicker { font-size: 12px; font-weight: 700; fill: #6b675e; letter-spacing: 0.08em; }
+    .meta { font-size: 12px; fill: #6b675e; }
+    .head { font-size: 13px; font-weight: 700; fill: #181715; letter-spacing: 0.06em; }
+    .h { font-size: 15px; font-weight: 600; fill: #181715; }
+    .s { font-size: 13.5px; fill: #3f3d38; }
+    .ev { font-size: 14px; font-weight: 600; fill: #181715; }
+    .ev-red { font-size: 14px; font-weight: 600; fill: #a63228; }
+    .ev-teal { font-size: 14px; font-weight: 600; fill: #0f6b63; }
+    .ev-sub { font-size: 12.5px; fill: #6b675e; }
+    .k-red { font-size: 11.5px; font-weight: 700; fill: #a63228; letter-spacing: 0.08em; }
+    .k-teal { font-size: 12px; font-weight: 700; fill: #0f6b63; letter-spacing: 0.08em; }
+    .k-cobalt { font-size: 11.5px; font-weight: 700; fill: #1d4ed8; letter-spacing: 0.08em; }
+    .k-ink { font-size: 12px; font-weight: 700; fill: #181715; letter-spacing: 0.08em; }
+    .slice { font-size: 12px; font-weight: 600; fill: #0f6b63; }
+    .layer-txt { font-size: 13.5px; fill: #181715; }
+    .legend { font-size: 12.5px; fill: #6b675e; }
+    .verdict-ok { font-size: 14.5px; font-weight: 600; fill: #181715; }
+    .verdict-bad { font-size: 14.5px; font-weight: 600; fill: #a63228; }
+    .caption { font-size: 14px; fill: #3f3d38; }
+    .caption-em { font-size: 14px; font-weight: 600; fill: #181715; }
+    .rule { stroke: #d9d6cd; stroke-width: 1; fill: none; }
+    .rule-strong { stroke: #181715; stroke-width: 1.5; fill: none; }
+    .wall { stroke: #181715; stroke-width: 2.4; fill: none; }
+    .wall-ghost { stroke: #181715; stroke-width: 1; opacity: 0.35; fill: none; }
+    .spine { stroke: #c9c5bb; stroke-width: 1.2; fill: none; }
+    .spine-dash { stroke: #c9c5bb; stroke-width: 1.2; stroke-dasharray: 2 4; fill: none; }
+    .wire { stroke: #6b675e; stroke-width: 1.4; fill: none; }
+    .wire-red { stroke: #a63228; stroke-width: 1.5; fill: none; }
+    .wire-teal { stroke: #0f6b63; stroke-width: 1.7; fill: none; }
+    .wire-cobalt { stroke: #1d4ed8; stroke-width: 1.5; fill: none; }
+    .dot-open { fill: #fbfaf7; stroke: #181715; stroke-width: 1.6; }
+    .dot-muted { fill: #6b675e; }
+    .dot-ink { fill: #181715; }
+    .dot-red { fill: #a63228; }
+    .dot-cobalt { fill: #1d4ed8; }
+    .sq-teal { fill: #0f6b63; }
+    .x-red { stroke: #a63228; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+    .tick-ink { stroke: #181715; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .badge { fill: #fbfaf7; stroke: #0f6b63; stroke-width: 1.6; }
+    .badge-txt { font-size: 11.5px; font-weight: 700; fill: #0f6b63; }
+    .l0 { fill: #ecebe5; stroke: #d9d6cd; stroke-width: 1; }
+    .l1 { fill: #dcebe7; stroke: #a9cdc4; stroke-width: 1; }
+    .l2 { fill: #c6dfd8; stroke: #a9cdc4; stroke-width: 1; }
+    .l-edge { fill: #0f6b63; }
+    .mask { fill: #fbfaf7; }
+    .ah-muted { fill: #6b675e; }
+    .ah-teal { fill: #0f6b63; }
+    .ah-red { fill: #a63228; }
+    .ah-cobalt { fill: #1d4ed8; }
+  </style>
+  <defs>
+    <marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-muted" d="M0 1L10 5L0 9z"/></marker>
+    <marker id="a-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-teal" d="M0 1L10 5L0 9z"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-red" d="M0 1L10 5L0 9z"/></marker>
+    <marker id="a-cobalt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-cobalt" d="M0 1L10 5L0 9z"/></marker>
+  </defs>
+  <rect class="paper" x="0.5" y="0.5" width="959" height="485"/>
+  <line class="rule-strong" x1="0.5" y1="1" x2="959.5" y2="1"/>
+  <text class="mono kicker" x="32" y="34">FIG. 2 · WHERE A CHECK COMES FROM</text>
+  <text class="mono meta" x="928" y="34" text-anchor="end">illustrative · same handler, two checks</text>
+  <text class="serif title" x="32" y="74">Green means consistent. It doesn’t mean correct.</text>
+  <line class="rule" x1="32" y1="96" x2="928" y2="96"/>
+  <line class="rule" x1="480" y1="116" x2="480" y2="410"/>
+  <text class="mono k-red" x="32" y="128">A · SAME SESSION WRITES CODE AND TESTS</text>
+  <text class="mono kicker" x="247" y="160" text-anchor="middle">INTENT</text>
+  <text class="sans h" x="247" y="181" text-anchor="middle">Cancel works until dispatch commits</text>
+  <circle class="dot-ink" cx="247" cy="196" r="3.5"/>
+  <line class="wire" x1="247" y1="199" x2="247" y2="216"/>
+  <text class="mono k-red" x="247" y="234" text-anchor="middle">BUILDER’S ASSUMPTION</text>
+  <text class="sans h" x="247" y="254" text-anchor="middle">Cancel and dispatch</text>
+  <text class="sans h" x="247" y="273" text-anchor="middle">never overlap</text>
+  <circle class="dot-red" cx="247" cy="287" r="3.5"/>
+  <path class="wire-red" d="M247 290 V298 H140 V316" marker-end="url(#a-red)"/>
+  <path class="wire-red" d="M247 298 H354 V316" marker-end="url(#a-red)"/>
+  <text class="sans h" x="140" y="338" text-anchor="middle">The handler</text>
+  <text class="sans ev-sub" x="140" y="357" text-anchor="middle">built on the assumption</text>
+  <text class="sans h" x="354" y="338" text-anchor="middle">Its tests</text>
+  <text class="sans ev-sub" x="354" y="357" text-anchor="middle">built on the assumption</text>
+  <path class="rule" d="M140 368 V376 H354 V368 M247 376 V386"/>
+  <path class="tick-ink" d="M212 405L215.5 409L222.5 400.5"/><text class="sans verdict-ok" x="231" y="410">Pass</text>
+  <text class="sans s" x="247" y="429" text-anchor="middle">they agree because they share a source</text>
+  <text class="mono k-cobalt" x="498" y="128">B · CHECK WRITTEN FROM THE INTENT</text>
+  <text class="mono kicker" x="713" y="160" text-anchor="middle">INTENT</text>
+  <text class="sans h" x="713" y="181" text-anchor="middle">Cancel works until dispatch commits</text>
+  <circle class="dot-ink" cx="713" cy="196" r="3.5"/>
+  <path class="wire" d="M713 199 V208 H606 V216"/>
+  <path class="wire-cobalt" d="M713 208 H820 V316" marker-end="url(#a-cobalt)"/>
+  <text class="mono k-red" x="606" y="234" text-anchor="middle">BUILDER’S ASSUMPTION</text>
+  <text class="sans h" x="606" y="254" text-anchor="middle">Cancel and dispatch</text>
+  <text class="sans h" x="606" y="273" text-anchor="middle">never overlap</text>
+  <circle class="dot-red" cx="606" cy="287" r="3.5"/>
+  <path class="wire-red" d="M606 290 V316" marker-end="url(#a-red)"/>
+  <text class="sans h" x="606" y="338" text-anchor="middle">The handler</text>
+  <text class="sans ev-sub" x="606" y="357" text-anchor="middle">built on the assumption</text>
+  <text class="sans h" x="820" y="338" text-anchor="middle">Race test</text>
+  <text class="sans ev-sub" x="820" y="357" text-anchor="middle">dispatch commits first, then cancel</text>
+  <path class="rule" d="M606 368 V376 H820 V368 M713 376 V386"/>
+  <path class="x-red" d="M682.5 400.5L691.5 409.5M691.5 400.5L682.5 409.5"/><text class="sans verdict-bad" x="699" y="410">Fail</text>
+  <text class="sans s" x="713" y="429" text-anchor="middle">refund issued on a dispatched order</text>
+  <line class="rule" x1="32" y1="446" x2="928" y2="446"/>
+  <text class="sans caption" x="32" y="470"><tspan class="caption-em">Agreement shows a shared source.</tspan> It shows correctness only when that source is the intent, not the builder’s reading of it.</text>
+</svg>

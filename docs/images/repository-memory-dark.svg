@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="554" viewBox="0 0 960 554" role="img" aria-labelledby="t d">
+  <!-- repository-memory: light/dark pair. The two files differ only in the <style> palette; keep the drawing identical in both. -->
+  <title id="t">Each session starts blank. The repository it starts from doesn’t.</title>
+  <desc id="d">Three coding sessions over time, each starting with an empty context, above a check boundary; below it, the repository grows a layer each time a person promotes a lesson. Session 1 implements order cancellation and its own tests; they pass and CI is green, but an independent race check fails because dispatch can commit first and a refund is still issued. A person promotes that lesson into a protected test. Session 2 implements partial refunds with the same race assumption; the inherited race test fails locally and the mistake is fixed before review. Review flags a missing tenant filter for the second time, and a person promotes it into a required, typed tenantId argument. Session 3 starts with the base plus both lessons, so repeating either mistake fails a check before review, and review goes to what is new. The builder may propose changes below the boundary; others approve them.</desc>
+  <style>
+    .paper { fill: #16181b; stroke: #2a2d32; stroke-width: 1; }
+    .serif { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
+    .sans { font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+    .title { font-size: 26px; fill: #eceae4; letter-spacing: -0.01em; }
+    .kicker { font-size: 12px; font-weight: 700; fill: #8f8b83; letter-spacing: 0.08em; }
+    .meta { font-size: 12px; fill: #8f8b83; }
+    .head { font-size: 13px; font-weight: 700; fill: #eceae4; letter-spacing: 0.06em; }
+    .h { font-size: 15px; font-weight: 600; fill: #eceae4; }
+    .s { font-size: 13.5px; fill: #c2bfb7; }
+    .ev { font-size: 14px; font-weight: 600; fill: #eceae4; }
+    .ev-red { font-size: 14px; font-weight: 600; fill: #f08b80; }
+    .ev-teal { font-size: 14px; font-weight: 600; fill: #5cc6b3; }
+    .ev-sub { font-size: 12.5px; fill: #8f8b83; }
+    .k-red { font-size: 11.5px; font-weight: 700; fill: #f08b80; letter-spacing: 0.08em; }
+    .k-teal { font-size: 12px; font-weight: 700; fill: #5cc6b3; letter-spacing: 0.08em; }
+    .k-cobalt { font-size: 11.5px; font-weight: 700; fill: #86aef8; letter-spacing: 0.08em; }
+    .k-ink { font-size: 12px; font-weight: 700; fill: #eceae4; letter-spacing: 0.08em; }
+    .slice { font-size: 12px; font-weight: 600; fill: #5cc6b3; }
+    .layer-txt { font-size: 13.5px; fill: #eceae4; }
+    .legend { font-size: 12.5px; fill: #8f8b83; }
+    .verdict-ok { font-size: 14.5px; font-weight: 600; fill: #eceae4; }
+    .verdict-bad { font-size: 14.5px; font-weight: 600; fill: #f08b80; }
+    .caption { font-size: 14px; fill: #c2bfb7; }
+    .caption-em { font-size: 14px; font-weight: 600; fill: #eceae4; }
+    .rule { stroke: #34373c; stroke-width: 1; fill: none; }
+    .rule-strong { stroke: #eceae4; stroke-width: 1.5; fill: none; }
+    .wall { stroke: #eceae4; stroke-width: 2.4; fill: none; }
+    .wall-ghost { stroke: #eceae4; stroke-width: 1; opacity: 0.35; fill: none; }
+    .spine { stroke: #4a4d53; stroke-width: 1.2; fill: none; }
+    .spine-dash { stroke: #4a4d53; stroke-width: 1.2; stroke-dasharray: 2 4; fill: none; }
+    .wire { stroke: #8f8b83; stroke-width: 1.4; fill: none; }
+    .wire-red { stroke: #f08b80; stroke-width: 1.5; fill: none; }
+    .wire-teal { stroke: #5cc6b3; stroke-width: 1.7; fill: none; }
+    .wire-cobalt { stroke: #86aef8; stroke-width: 1.5; fill: none; }
+    .dot-open { fill: #16181b; stroke: #eceae4; stroke-width: 1.6; }
+    .dot-muted { fill: #8f8b83; }
+    .dot-ink { fill: #eceae4; }
+    .dot-red { fill: #f08b80; }
+    .dot-cobalt { fill: #86aef8; }
+    .sq-teal { fill: #5cc6b3; }
+    .x-red { stroke: #f08b80; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+    .tick-ink { stroke: #eceae4; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .badge { fill: #16181b; stroke: #5cc6b3; stroke-width: 1.6; }
+    .badge-txt { font-size: 11.5px; font-weight: 700; fill: #5cc6b3; }
+    .l0 { fill: #222428; stroke: #34373c; stroke-width: 1; }
+    .l1 { fill: #17312d; stroke: #2f655b; stroke-width: 1; }
+    .l2 { fill: #1e463f; stroke: #2f655b; stroke-width: 1; }
+    .l-edge { fill: #5cc6b3; }
+    .mask { fill: #16181b; }
+    .ah-muted { fill: #8f8b83; }
+    .ah-teal { fill: #5cc6b3; }
+    .ah-red { fill: #f08b80; }
+    .ah-cobalt { fill: #86aef8; }
+  </style>
+  <defs>
+    <marker id="a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-muted" d="M0 1L10 5L0 9z"/></marker>
+    <marker id="a-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-teal" d="M0 1L10 5L0 9z"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-red" d="M0 1L10 5L0 9z"/></marker>
+    <marker id="a-cobalt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah-cobalt" d="M0 1L10 5L0 9z"/></marker>
+  </defs>
+  <rect class="paper" x="0.5" y="0.5" width="959" height="553"/>
+  <line class="rule-strong" x1="0.5" y1="1" x2="959.5" y2="1"/>
+  <text class="mono kicker" x="32" y="34">FIG. 1 · WHERE LESSONS ACCUMULATE</text>
+  <text class="mono meta" x="928" y="34" text-anchor="end">illustrative · order-cancellation example</text>
+  <text class="serif title" x="32" y="74">Each session starts blank. The repository it starts from doesn’t.</text>
+  <line class="rule" x1="32" y1="96" x2="928" y2="96"/>
+  <text class="mono kicker" x="32" y="124">SESSIONS</text>
+  <text class="mono meta" x="928" y="124" text-anchor="end">time →</text>
+  <g>
+    <text class="mono head" x="32" y="152">SESSION 1</text>
+    <text class="mono meta" x="296" y="152" text-anchor="end">context: empty</text>
+    <line class="rule" x1="32" y1="162" x2="296" y2="162"/>
+    <line class="spine" x1="37" y1="190" x2="37" y2="298"/>
+    <line class="spine-dash" x1="37" y1="304" x2="37" y2="474"/>
+    <circle class="dot-open" cx="37" cy="190" r="5"/>
+    <text class="sans h" x="54" y="195">Implements order cancellation</text>
+    <text class="sans s" x="54" y="214">and writes the tests for it</text>
+    <circle class="dot-muted" cx="37" cy="239" r="4.5"/>
+    <text class="sans ev" x="54" y="244">Its own tests pass · CI green</text>
+    <text class="sans ev-sub" x="54" y="262">tests share the code’s assumption</text>
+    <path class="x-red" d="M32.5 280.5L41.5 289.5M41.5 280.5L32.5 289.5"/>
+    <text class="sans ev-red" x="54" y="290">Independent race check fails</text>
+    <text class="sans ev-sub" x="54" y="308">dispatch first → refund still issued</text>
+  </g>
+  <g>
+    <text class="mono head" x="348" y="152">SESSION 2</text>
+    <text class="mono meta" x="612" y="152" text-anchor="end">context: empty</text>
+    <line class="rule" x1="348" y1="162" x2="612" y2="162"/>
+    <line class="spine" x1="353" y1="190" x2="353" y2="298"/>
+    <line class="spine-dash" x1="353" y1="304" x2="353" y2="474"/>
+    <circle class="dot-open" cx="353" cy="190" r="5"/>
+    <text class="sans h" x="370" y="195">Implements partial refunds</text>
+    <text class="sans s" x="370" y="214">same race assumption, no memory of it</text>
+    <rect class="sq-teal" x="348" y="234" width="10" height="10"/>
+    <text class="sans ev-teal" x="370" y="244">Inherited race test fails</text>
+    <text class="sans ev-sub" x="370" y="262">fixed locally, before review</text>
+    <path class="x-red" d="M348.5 280.5L357.5 289.5M357.5 280.5L348.5 289.5"/>
+    <text class="sans ev-red" x="370" y="290">Review flags tenant filter, again</text>
+    <text class="sans ev-sub" x="370" y="308">second time it was missed</text>
+  </g>
+  <g>
+    <text class="mono head" x="664" y="152">SESSION 3</text>
+    <text class="mono meta" x="928" y="152" text-anchor="end">context: empty</text>
+    <line class="rule" x1="664" y1="162" x2="928" y2="162"/>
+    <line class="spine" x1="669" y1="190" x2="669" y2="298"/>
+    <line class="spine-dash" x1="669" y1="304" x2="669" y2="474"/>
+    <circle class="dot-open" cx="669" cy="190" r="5"/>
+    <text class="sans h" x="686" y="195">Any later change</text>
+    <text class="sans s" x="686" y="214">fresh context, no memory of 1 or 2</text>
+    <rect class="sq-teal" x="664" y="234" width="10" height="10"/>
+    <text class="sans ev-teal" x="686" y="244">Both mistakes now fail a check</text>
+    <text class="sans ev-sub" x="686" y="262">before a reviewer sees the diff</text>
+    <circle class="dot-muted" cx="669" cy="285" r="4.5"/>
+    <text class="sans ev" x="686" y="290">Review goes to what is new</text>
+    <text class="sans ev-sub" x="686" y="308">not to what was already learned</text>
+  </g>
+  <rect class="l0" x="32" y="438" width="896" height="30"/>
+  <rect class="l1" x="322" y="404" width="606" height="30"/>
+  <rect class="l2" x="638" y="370" width="290" height="30"/>
+  <rect class="l-edge" x="322" y="404" width="3" height="30"/>
+  <rect class="l-edge" x="638" y="370" width="3" height="30"/>
+  <text class="sans layer-txt" x="48" y="458">Base: types · DB roles · protected tests · one verify command</text>
+  <text class="sans layer-txt" x="356" y="424">Protected test: dispatch commits first → cancel refused</text>
+  <text class="sans layer-txt" x="672" y="390">Required, typed tenantId argument</text>
+  <circle class="badge" cx="340" cy="419" r="8.5"/><text class="mono badge-txt" x="340" y="423" text-anchor="middle">1</text>
+  <circle class="badge" cx="656" cy="385" r="8.5"/><text class="mono badge-txt" x="656" y="389" text-anchor="middle">2</text>
+  <text class="mono k-teal" x="32" y="386">REPOSITORY</text>
+  <text class="sans s" x="32" y="406">persists between sessions;</text>
+  <text class="sans s" x="32" y="424">protected checks run from main</text>
+  <line class="wall" x1="170" y1="344" x2="928" y2="344"/>
+  <line class="wall-ghost" x1="170" y1="348" x2="928" y2="348"/>
+  <text class="mono k-ink" x="32" y="348">CHECK BOUNDARY</text>
+  <rect class="mask" x="356" y="334" width="248" height="20"/>
+  <text class="sans legend" x="480" y="349" text-anchor="middle">builder may propose; others approve</text>
+  <path class="wire-teal" d="M276 285 H314 Q322 285 322 293 V402" marker-end="url(#a-teal)"/>
+  <path class="wire-teal" d="M626 285 H630 Q638 285 638 293 V368" marker-end="url(#a-teal)"/>
+  <circle class="dot-ink" cx="37" cy="474" r="2.5"/>
+  <text class="mono slice" x="32" y="494">inherits: base</text>
+  <circle class="dot-ink" cx="353" cy="474" r="2.5"/>
+  <text class="mono slice" x="348" y="494">inherits: base + 1</text>
+  <circle class="dot-ink" cx="669" cy="474" r="2.5"/>
+  <text class="mono slice" x="664" y="494">inherits: base + 1 + 2</text>
+  <line class="rule" x1="32" y1="510" x2="928" y2="510"/>
+  <rect class="sq-teal" x="33" y="525" width="10" height="10"/><text class="sans legend" x="52" y="534">caught by a check the session inherited</text>
+  <path class="x-red" d="M335.5 525.5L344.5 534.5M344.5 525.5L335.5 534.5"/><text class="sans legend" x="354" y="534">caught late, by review or an independent check</text>
+  <circle class="badge" cx="672" cy="530" r="8"/><text class="mono badge-txt" x="672" y="534" text-anchor="middle">1</text><text class="sans legend" x="688" y="534">promoted by a person, not automatically</text>
+</svg>
