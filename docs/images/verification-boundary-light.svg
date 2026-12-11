@@ -1,151 +1,132 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="468" viewBox="0 0 880 468" role="img" aria-labelledby="f2-title f2-desc">
-  <title id="f2-title">Green means consistent. It doesn’t mean correct.</title>
-  <desc id="f2-desc">Two verification paths for the same order-cancellation intent: cancel works until dispatch commits. In Panel A, one coding session derives both the handler and PR tests from the same flawed assumption that cancel and dispatch never overlap, and can edit tests on retry, producing a passing Verify PR check because both share one source. In Panel B, a trust wall separates the untrusted PR branch from checks derived directly from the upstream intent, overlaid cleanly from main with builder summaries withheld; running dispatch before cancel fails Verify against main and exposes a refund issued on a dispatched order.</desc>
-  <!-- verification-boundary: light/dark pair. Keep drawing geometry identical; change only CSS color tokens. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="404" viewBox="0 0 800 404" role="img" aria-labelledby="f2-title f2-desc">
+  <title id="f2-title">Green means consistent, not correct</title>
+  <desc id="f2-desc">Two verification paths for the same order-cancellation intent: cancel works until dispatch commits. On the left, one branch derives both the handler and PR tests from the builder's assumption that cancel and dispatch never overlap, so Verify PR passes because they share a source. On the right, a protected race test on main is derived directly from the intent with the builder's summary withheld; running dispatch before cancel fails Verify against main and exposes a refund issued on a dispatched order.</desc>
+  <!-- verification-boundary: light/dark pair. Geometry is identical; only CSS color tokens differ. -->
   <style>
     svg {
       --plate: #faf9f6;
-      --plate-border: #dcd9d0;
-      --ink: #181715;
-      --text: #3f3d38;
-      --muted: #5c584f;
-      --rule: #dfddd5;
-      --wire: #736e64;
-      --cobalt: #1d4ed8;
-      --cobalt-tint: #edf3fc;
-      --crimson: #b42318;
-      --pass: #15803d;
-      --wall: #1e2430;
+      --plate-border: #e5e2da;
+      --ink: #1f1d1a;
+      --secondary: #57534c;
+      --muted: #767168;
+      --hairline: #e5e2da;
+      --wire: #9a948a;
+      --accent: #1d4ed8;
+      --accent-tint: #eef3fc;
+      --accent-border: #bfd2f6;
+      --positive: #1f845a;
+      --negative: #c4382c;
     }
     .plate { fill: var(--plate); stroke: var(--plate-border); stroke-width: 1; }
     .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
-    .kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; fill: var(--muted); }
-    .meta { font-size: 11.5px; fill: var(--muted); }
-    .title { font-size: 22px; font-weight: 700; letter-spacing: -0.015em; fill: var(--ink); }
-    .k-red { font-size: 11.5px; font-weight: 700; letter-spacing: 0.065em; fill: var(--crimson); }
-    .k-cobalt { font-size: 11.5px; font-weight: 700; letter-spacing: 0.065em; fill: var(--cobalt); }
-    .k-sub { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; fill: var(--muted); }
-    .h { font-size: 14px; font-weight: 600; fill: var(--ink); }
-    .h-cobalt { font-size: 14px; font-weight: 600; fill: var(--cobalt); }
-    .s { font-size: 12.5px; fill: var(--text); }
-    .s-muted { font-size: 12px; fill: var(--muted); }
-    .s-red { font-size: 12px; font-weight: 600; fill: var(--crimson); }
-    .verdict-pass { font-size: 14px; font-weight: 700; fill: var(--ink); }
-    .verdict-fail { font-size: 14px; font-weight: 700; fill: var(--crimson); }
-    .foot { font-size: 13px; fill: var(--text); }
-    .foot-em { font-size: 13px; font-weight: 700; fill: var(--ink); }
-    .rule-top { stroke: var(--ink); stroke-width: 2; }
-    .rule { stroke: var(--rule); stroke-width: 1; fill: none; }
-    .wire { stroke: var(--wire); stroke-width: 1.5; fill: none; }
-    .wire-red { stroke: var(--crimson); stroke-width: 1.6; fill: none; }
-    .wire-cobalt { stroke: var(--cobalt); stroke-width: 1.7; fill: none; }
-    .wall-line { stroke: var(--wall); stroke-width: 1.5; fill: none; }
-    .wall-ghost { stroke: var(--wall); stroke-width: 1; opacity: 0.32; fill: none; }
-    .protected-bg { fill: var(--cobalt-tint); opacity: 0.65; }
+    .eyebrow { font-size: 12px; font-weight: 400; fill: var(--muted); }
+    .title { font-size: 20px; font-weight: 500; letter-spacing: -0.015em; fill: var(--ink); }
+    .sec { font-size: 13px; font-weight: 500; fill: var(--secondary); }
+    .sec-acc { font-size: 13px; font-weight: 500; fill: var(--accent); }
+    .k-muted { font-size: 12px; font-weight: 400; fill: var(--muted); }
+    .k-neg { font-size: 12px; font-weight: 500; fill: var(--negative); }
+    .k-acc { font-size: 12px; font-weight: 500; fill: var(--accent); }
+    .h { font-size: 14px; font-weight: 500; fill: var(--ink); }
+    .h-acc { font-size: 14px; font-weight: 500; fill: var(--accent); }
+    .s { font-size: 12.5px; font-weight: 400; fill: var(--secondary); }
+    .m { font-size: 12px; font-weight: 400; fill: var(--muted); }
+    .verdict { font-size: 13.5px; font-weight: 500; fill: var(--ink); }
+    .verdict-neg { font-size: 13.5px; font-weight: 500; fill: var(--negative); }
+    .neg-sub { font-size: 12.5px; font-weight: 400; fill: var(--negative); }
+    .hair { stroke: var(--hairline); stroke-width: 1; fill: none; }
+    .wire { stroke: var(--wire); stroke-width: 1.4; fill: none; }
+    .wire-neg { stroke: var(--negative); stroke-width: 1.4; fill: none; }
+    .wire-acc { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+    .wall { stroke: var(--secondary); stroke-width: 1.5; fill: none; }
+    .protected-card { fill: var(--accent-tint); stroke: var(--accent-border); stroke-width: 1; }
     .dot-ink { fill: var(--ink); }
-    .dot-red { fill: var(--crimson); }
-    .dot-cobalt { fill: var(--cobalt); }
-    .tick { stroke: var(--pass); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-    .x-red { stroke: var(--crimson); stroke-width: 2.2; stroke-linecap: round; fill: none; }
-    .ah-red { fill: var(--crimson); }
-    .ah-cobalt { fill: var(--cobalt); }
+    .dot-neg { fill: var(--negative); }
+    .dot-acc { fill: var(--accent); }
+    .tick { stroke: var(--positive); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .cross { stroke: var(--negative); stroke-width: 2; stroke-linecap: round; fill: none; }
+    .ah-neg { fill: var(--negative); }
+    .ah-acc { fill: var(--accent); }
   </style>
   <defs>
-    <marker id="f2-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path class="ah-red" d="M0 1.5L9 5L0 8.5z"/>
+    <marker id="f2-arr-neg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ah-neg" d="M0 1.5L9 5L0 8.5z"/>
     </marker>
-    <marker id="f2-arr-cobalt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path class="ah-cobalt" d="M0 1.5L9 5L0 8.5z"/>
+    <marker id="f2-arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ah-acc" d="M0 1.5L9 5L0 8.5z"/>
     </marker>
   </defs>
 
-  <!-- Outer plate -->
-  <rect class="plate" x="0.5" y="0.5" width="879" height="467" rx="6"/>
-  <line class="rule-top" x1="0.5" y1="1.5" x2="879.5" y2="1.5"/>
+  <rect class="plate" x="0.5" y="0.5" width="799" height="403" rx="12"/>
 
   <!-- Header -->
-  <text class="mono kicker" x="28" y="31">FIG. 2 · VERIFICATION AUTHORITY</text>
-  <text class="mono meta" x="852" y="31" text-anchor="end">illustrative · order-cancellation race</text>
-  <text class="sans title" x="28" y="65">Green means consistent. It doesn’t mean correct.</text>
-  <line class="rule" x1="28" y1="82" x2="852" y2="82"/>
+  <text class="sans eyebrow" x="32" y="32">Verification authority · illustrative order race</text>
+  <text class="sans title" x="32" y="60">Green means consistent, not correct</text>
+  <line class="hair" x1="32" y1="80" x2="768" y2="80"/>
 
-  <!-- Panel divider -->
-  <line class="rule" x1="440" y1="98" x2="440" y2="414"/>
+  <!-- Center panel divider -->
+  <line class="hair" x1="400" y1="96" x2="400" y2="376"/>
 
-  <!-- PANEL A: Same session & branch -->
-  <text class="mono k-red" x="28" y="112">A · SAME BRANCH WRITES CODE &amp; TESTS</text>
+  <!-- Left panel: Same branch -->
+  <text class="sans sec" x="32" y="108">Same branch writes code and tests</text>
 
-  <text class="mono k-sub" x="226" y="143" text-anchor="middle">UPSTREAM INTENT</text>
-  <text class="sans h" x="226" y="164" text-anchor="middle">Cancel works until dispatch commits</text>
-  <circle class="dot-ink" cx="226" cy="177" r="3.5"/>
-  <line class="wire" x1="226" y1="181" x2="226" y2="198"/>
+  <text class="sans k-muted" x="208" y="136" text-anchor="middle">Intent</text>
+  <text class="sans h" x="208" y="156" text-anchor="middle">Cancel works until dispatch commits</text>
+  <circle class="dot-ink" cx="208" cy="168" r="3"/>
+  <line class="wire" x1="208" y1="172" x2="208" y2="188"/>
 
-  <text class="mono k-red" x="226" y="214" text-anchor="middle">BUILDER’S ASSUMPTION</text>
-  <text class="sans h" x="226" y="234" text-anchor="middle">Cancel and dispatch never overlap</text>
-  <circle class="dot-red" cx="226" cy="248" r="3.5"/>
+  <text class="sans k-neg" x="208" y="204" text-anchor="middle">Builder’s assumption</text>
+  <text class="sans h" x="208" y="224" text-anchor="middle">Cancel and dispatch never overlap</text>
+  <circle class="dot-neg" cx="208" cy="236" r="3"/>
 
-  <!-- Red derivation fork -->
-  <path class="wire-red" d="M226 252 V261 H122 V282" marker-end="url(#f2-arr-red)"/>
-  <path class="wire-red" d="M226 261 H330 V282" marker-end="url(#f2-arr-red)"/>
+  <path class="wire-neg" d="M208 240 V248 H116 V268" marker-end="url(#f2-arr-neg)"/>
+  <path class="wire-neg" d="M208 248 H300 V268" marker-end="url(#f2-arr-neg)"/>
 
-  <text class="sans h" x="122" y="303" text-anchor="middle">Handler</text>
-  <text class="sans s-muted" x="122" y="321" text-anchor="middle">built on assumption</text>
+  <text class="sans h" x="116" y="288" text-anchor="middle">Handler</text>
+  <text class="sans m" x="116" y="306" text-anchor="middle">Same assumption</text>
 
-  <text class="sans h" x="330" y="303" text-anchor="middle">PR tests</text>
-  <text class="sans s-muted" x="330" y="321" text-anchor="middle">built on same assumption</text>
-  <text class="sans s-red" x="330" y="338" text-anchor="middle">editable on retry</text>
+  <text class="sans h" x="300" y="288" text-anchor="middle">PR tests</text>
+  <text class="sans m" x="300" y="306" text-anchor="middle">Same assumption</text>
 
-  <!-- Converging bracket A -->
-  <path class="rule" d="M122 348 V358 H330 V348 M226 358 V370"/>
-  <path class="tick" d="M159 385l4 4.5 7.5-9"/>
-  <text class="sans verdict-pass" x="179" y="390">Verify PR: PASS</text>
-  <text class="sans s" x="226" y="409" text-anchor="middle">They agree because they share a source</text>
+  <path class="hair" d="M116 320 V328 H300 V320 M208 328 V340"/>
+  <path class="tick" d="M148 356l3.5 4 7-8"/>
+  <text class="sans verdict" x="166" y="360">Verify PR passes</text>
+  <text class="sans m" x="208" y="380" text-anchor="middle">Agreement shows a shared source, not proof</text>
 
-  <!-- PANEL B: Protected authority boundary -->
-  <text class="mono k-cobalt" x="458" y="112">B · INTENT-DERIVED CHECK ACROSS TRUST WALL</text>
+  <!-- Right panel: Protected boundary -->
+  <text class="sans sec-acc" x="424" y="108">Intent-derived check on main</text>
 
-  <!-- Subtle protected zone tint on right half of Panel B -->
-  <rect class="protected-bg" x="664" y="196" width="188" height="150" rx="4"/>
+  <!-- One bright moment: Protected column -->
+  <rect class="protected-card" x="604" y="188" width="164" height="128" rx="8"/>
 
-  <text class="mono k-sub" x="654" y="143" text-anchor="middle">UPSTREAM INTENT</text>
-  <text class="sans h" x="654" y="164" text-anchor="middle">Cancel works until dispatch commits</text>
-  <circle class="dot-ink" cx="654" cy="177" r="3.5"/>
+  <text class="sans k-muted" x="592" y="136" text-anchor="middle">Intent</text>
+  <text class="sans h" x="592" y="156" text-anchor="middle">Cancel works until dispatch commits</text>
+  <circle class="dot-ink" cx="592" cy="168" r="3"/>
 
-  <!-- Immediate split from Intent above the wall -->
-  <path class="wire" d="M654 181 V189 H546 V198"/>
-  <path class="wire-cobalt" d="M654 189 H758 V198"/>
+  <!-- Immediate fork above boundary -->
+  <path class="wire" d="M592 172 V178 H504 V188"/>
+  <path class="wire-acc" d="M592 178 H686 V188"/>
 
-  <!-- Vertical Authority Wall (double architectural rule) -->
-  <line class="wall-line" x1="652" y1="198" x2="652" y2="344"/>
-  <line class="wall-ghost" x1="656" y1="198" x2="656" y2="344"/>
+  <!-- Signature vertical protection line -->
+  <line class="wall" x1="592" y1="188" x2="592" y2="316"/>
 
-  <!-- Left of wall: untrusted PR branch -->
-  <text class="mono k-red" x="546" y="214" text-anchor="middle">BUILDER’S ASSUMPTION</text>
-  <text class="sans h" x="546" y="234" text-anchor="middle">Cancel &amp; dispatch</text>
-  <text class="sans h" x="546" y="251" text-anchor="middle">never overlap</text>
-  <circle class="dot-red" cx="546" cy="264" r="3.5"/>
-  <line class="wire-red" x1="546" y1="268" x2="546" y2="283" marker-end="url(#f2-arr-red)"/>
-  <text class="sans h" x="546" y="303" text-anchor="middle">Handler (PR SHA)</text>
-  <text class="sans s-muted" x="546" y="321" text-anchor="middle">untrusted branch</text>
+  <!-- Left of boundary: untrusted branch -->
+  <text class="sans k-neg" x="504" y="208" text-anchor="middle">Builder’s assumption</text>
+  <text class="sans h" x="504" y="228" text-anchor="middle">Never overlap</text>
+  <circle class="dot-neg" cx="504" cy="240" r="3"/>
+  <line class="wire-neg" x1="504" y1="244" x2="504" y2="268" marker-end="url(#f2-arr-neg)"/>
+  <text class="sans h" x="504" y="288" text-anchor="middle">Handler (PR)</text>
+  <text class="sans m" x="504" y="306" text-anchor="middle">Untrusted branch</text>
 
-  <!-- Right of wall: protected on main / fresh context -->
-  <text class="mono k-cobalt" x="758" y="214" text-anchor="middle">PROTECTED · MAIN</text>
-  <text class="sans s" x="758" y="234" text-anchor="middle">Overlaid from main</text>
-  <text class="sans s-muted" x="758" y="251" text-anchor="middle">Summary withheld</text>
-  <circle class="dot-cobalt" cx="758" cy="264" r="3.5"/>
-  <line class="wire-cobalt" x1="758" y1="268" x2="758" y2="283" marker-end="url(#f2-arr-cobalt)"/>
-  <text class="sans h-cobalt" x="758" y="303" text-anchor="middle">Race check</text>
-  <text class="sans s-muted" x="758" y="321" text-anchor="middle">dispatch commits first,</text>
-  <text class="sans s-muted" x="758" y="338" text-anchor="middle">then cancel runs</text>
+  <!-- Right of boundary: protected on main -->
+  <text class="sans k-acc" x="686" y="208" text-anchor="middle">Protected on main</text>
+  <text class="sans s" x="686" y="228" text-anchor="middle">Summary withheld</text>
+  <circle class="dot-acc" cx="686" cy="240" r="3"/>
+  <line class="wire-acc" x1="686" y1="244" x2="686" y2="268" marker-end="url(#f2-arr-acc)"/>
+  <text class="sans h-acc" x="686" y="288" text-anchor="middle">Race test</text>
+  <text class="sans s" x="686" y="306" text-anchor="middle">Dispatch, then cancel</text>
 
-  <!-- Converging bracket B -->
-  <path class="rule" d="M546 348 V358 H758 V348 M652 358 V370"/>
-  <path class="x-red" d="M555 381l9 9m0-9l-9 9"/>
-  <text class="sans verdict-fail" x="572" y="390">Verify against main: FAIL</text>
-  <text class="sans s-red" x="654" y="409" text-anchor="middle">Refund issued on a dispatched order</text>
-
-  <!-- Footer -->
-  <line class="rule" x1="28" y1="426" x2="852" y2="426"/>
-  <text class="sans foot" x="28" y="450"><tspan class="foot-em">Agreement proves a shared source.</tspan> Trust comes from checking the commit against the intent, outside the builder’s branch.</text>
+  <path class="hair" d="M504 320 V328 H686 V320 M592 328 V340"/>
+  <path class="cross" d="M506 351l8 8m0-8l-8 8"/>
+  <text class="sans verdict-neg" x="522" y="360">Verify against main fails</text>
+  <text class="sans neg-sub" x="592" y="380" text-anchor="middle">Refund issued on a dispatched order</text>
 </svg>

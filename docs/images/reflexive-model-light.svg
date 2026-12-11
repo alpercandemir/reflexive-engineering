@@ -1,192 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="540" viewBox="0 0 880 540" role="img" aria-labelledby="f1-title f1-desc">
-  <title id="f1-title">Sessions reset. Repositories keep what engineers encode.</title>
-  <desc id="f1-desc">Comparison of a standard AI coding workflow and a Reflexive Engineering workflow across three stateless coding sessions. In the standard workflow, each blank session writes code and matching tests that pass CI while lessons remain trapped in PR comments, causing repeat review comments and eventual check tampering. In the reflexive workflow, ephemeral sessions run above a protected authority boundary backed by main baseline checks, CODEOWNERS, and branch rulesets. Engineers explicitly promote recurring or costly failures into growing layers of repository memory below the line—types, protected tests, and failure fixtures—so later blank sessions hit mechanical checks before review.</desc>
-  <!-- reflexive-model: light/dark pair. Keep drawing geometry identical; change only CSS color tokens. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="428" viewBox="0 0 800 428" role="img" aria-labelledby="f1-title f1-desc">
+  <title id="f1-title">Sessions reset — repositories can remember</title>
+  <desc id="f1-desc">Comparison across two blank coding sessions. Without repository memory, Session 1 and Session 2 both omit a tenant filter in invoices(range) and the reviewer catches the same omission twice. With Reflexive Engineering, after Session 1 an engineer encodes a required tenantId parameter and protected invariant check on main; Session 2 is blocked by make verify at the protected boundary before reaching code review.</desc>
+  <!-- reflexive-model: light/dark pair. Geometry is identical; only CSS color tokens differ. -->
   <style>
     svg {
       --plate: #faf9f6;
-      --plate-border: #dcd9d0;
-      --ink: #181715;
-      --text: #3f3d38;
-      --muted: #5c584f;
-      --rule: #dfddd5;
-      --rail: #c4c0b6;
-      --cobalt: #1d4ed8;
-      --cobalt-tint: #edf3fc;
-      --cobalt-border: #bfd2f6;
-      --teal: #0f766e;
-      --teal-tint: #e8f5f3;
-      --teal-border: #a7d5ce;
-      --crimson: #b42318;
-      --base-fill: #f0eee8;
-      --base-border: #d5d1c7;
-      --wall-bg: #1e2430;
-      --wall-ink: #f7f6f2;
+      --plate-border: #e5e2da;
+      --surface: #ffffff;
+      --ink: #1f1d1a;
+      --secondary: #57534c;
+      --muted: #767168;
+      --hairline: #e5e2da;
+      --rail: #cbc6bc;
+      --accent: #1d4ed8;
+      --accent-tint: #eef3fc;
+      --accent-border: #bfd2f6;
+      --negative: #c4382c;
     }
     .plate { fill: var(--plate); stroke: var(--plate-border); stroke-width: 1; }
     .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
-    .kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; fill: var(--muted); }
-    .meta { font-size: 11.5px; fill: var(--muted); }
-    .title { font-size: 22px; font-weight: 700; letter-spacing: -0.015em; fill: var(--ink); }
-    .band-red { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; fill: var(--crimson); }
-    .band-cobalt { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; fill: var(--cobalt); }
-    .zone-note { font-size: 11px; fill: var(--muted); letter-spacing: 0.02em; }
-    .stag { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; fill: var(--muted); }
-    .h { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
-    .s { font-size: 12.5px; fill: var(--text); }
-    .s-muted { font-size: 12px; fill: var(--muted); }
-    .s-red { font-size: 12.5px; font-weight: 600; fill: var(--crimson); }
-    .s-cobalt { font-size: 12.5px; font-weight: 600; fill: var(--cobalt); }
-    .s-teal { font-size: 12px; font-weight: 600; fill: var(--teal); }
-    .stratum-k { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; fill: var(--ink); }
-    .stratum-k-teal { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; fill: var(--teal); }
-    .stratum-k-cobalt { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; fill: var(--cobalt); }
-    .stratum-s { font-size: 12px; fill: var(--text); }
-    .wall-txt { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; fill: var(--wall-ink); }
-    .foot { font-size: 13px; fill: var(--text); }
-    .foot-em { font-size: 13px; font-weight: 700; fill: var(--ink); }
-    .rule-top { stroke: var(--ink); stroke-width: 2; }
-    .rule { stroke: var(--rule); stroke-width: 1; }
+    .eyebrow { font-size: 12px; font-weight: 400; fill: var(--muted); }
+    .title { font-size: 20px; font-weight: 500; letter-spacing: -0.015em; fill: var(--ink); }
+    .sec { font-size: 13px; font-weight: 500; fill: var(--secondary); }
+    .sec-accent { font-size: 13px; font-weight: 500; fill: var(--accent); }
+    .h { font-size: 14px; font-weight: 500; fill: var(--ink); }
+    .s { font-size: 13px; font-weight: 400; fill: var(--secondary); }
+    .m { font-size: 12px; font-weight: 400; fill: var(--muted); }
+    .code { font-size: 12.5px; font-weight: 400; fill: var(--secondary); }
+    .neg { font-size: 13px; font-weight: 500; fill: var(--negative); }
+    .acc { font-size: 13px; font-weight: 500; fill: var(--accent); }
+    .acc-h { font-size: 14px; font-weight: 500; fill: var(--accent); }
+    .hair { stroke: var(--hairline); stroke-width: 1; fill: none; }
     .rail { stroke: var(--rail); stroke-width: 1.5; fill: none; }
     .rail-dash { stroke: var(--rail); stroke-width: 1.25; stroke-dasharray: 3 4; fill: none; }
-    .dot-blank { fill: var(--plate); stroke: var(--ink); stroke-width: 1.8; }
-    .dot-red { fill: var(--crimson); }
-    .x-red { stroke: var(--crimson); stroke-width: 2; stroke-linecap: round; fill: none; }
-    .static-bar { fill: var(--base-fill); stroke: var(--base-border); stroke-width: 1; }
-    .wall-bar { fill: var(--wall-bg); }
-    .stop-wire { stroke: var(--cobalt); stroke-width: 1.7; fill: none; }
-    .stop-bar { stroke: var(--cobalt); stroke-width: 3; stroke-linecap: round; fill: none; }
-    .promote-wire { stroke: var(--teal); stroke-width: 1.7; fill: none; }
-    .gate-node { fill: var(--wall-bg); stroke: var(--teal); stroke-width: 2; }
-    .stratum-base { fill: var(--base-fill); stroke: var(--base-border); stroke-width: 1; }
-    .stratum-l1 { fill: var(--teal-tint); stroke: var(--teal-border); stroke-width: 1; }
-    .stratum-l2 { fill: var(--cobalt-tint); stroke: var(--cobalt-border); stroke-width: 1; }
-    .ah-teal { fill: var(--teal); }
+    .boundary { stroke: var(--secondary); stroke-width: 1.5; fill: none; }
+    .dot-blank { fill: var(--plate); stroke: var(--ink); stroke-width: 1.5; }
+    .dot-neg { fill: var(--negative); }
+    .dot-gate { fill: var(--plate); stroke: var(--accent); stroke-width: 1.75; }
+    .wire-acc { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .stop-bar { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+    .memory-card { fill: var(--accent-tint); stroke: var(--accent-border); stroke-width: 1; }
+    .memory-bar { fill: var(--accent); }
+    .ah-acc { fill: var(--accent); }
   </style>
   <defs>
-    <marker id="f1-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path class="ah-teal" d="M0 1.5L9 5L0 8.5z"/>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ah-acc" d="M0 1.5L9 5L0 8.5z"/>
     </marker>
   </defs>
 
-  <!-- Outer architectural plate -->
-  <rect class="plate" x="0.5" y="0.5" width="879" height="539" rx="6"/>
-  <line class="rule-top" x1="0.5" y1="1.5" x2="879.5" y2="1.5"/>
+  <rect class="plate" x="0.5" y="0.5" width="799" height="427" rx="12"/>
 
   <!-- Header -->
-  <text class="mono kicker" x="28" y="31">FIG. 1 · THE REFLEXIVE MODEL</text>
-  <text class="mono meta" x="852" y="31" text-anchor="end">conceptual · across stateless coding sessions</text>
-  <text class="sans title" x="28" y="65">Sessions reset. Repositories keep what engineers encode.</text>
-  <line class="rule" x1="28" y1="82" x2="852" y2="82"/>
+  <text class="sans eyebrow" x="32" y="32">Reflexive model</text>
+  <text class="sans eyebrow" x="768" y="32" text-anchor="end">Across stateless coding sessions</text>
+  <text class="sans title" x="32" y="60">Sessions reset — repositories can remember</text>
+  <line class="hair" x1="32" y1="80" x2="768" y2="80"/>
 
-  <!-- BAND A: Standard Workflow -->
-  <text class="mono band-red" x="28" y="105">A · STANDARD WORKFLOW — LESSONS STAY IN REVIEW THREADS</text>
-  <text class="mono zone-note" x="852" y="105" text-anchor="end">○ = blank session (context: ∅)</text>
+  <!-- Row 1: Without repo memory -->
+  <text class="sans sec" x="32" y="108">Without repo memory</text>
+  <text class="sans m" x="768" y="108" text-anchor="end">○ blank session</text>
 
-  <!-- Horizontal continuity rail (dashed between sessions = nothing carried over) -->
-  <line class="rail" x1="36" y1="130" x2="266" y2="130"/>
-  <line class="rail-dash" x1="276" y1="130" x2="310" y2="130"/>
-  <line class="rail" x1="318" y1="130" x2="548" y2="130"/>
-  <line class="rail-dash" x1="558" y1="130" x2="592" y2="130"/>
-  <line class="rail" x1="600" y1="130" x2="830" y2="130"/>
+  <line class="rail" x1="36" y1="136" x2="344" y2="136"/>
+  <line class="rail-dash" x1="356" y1="136" x2="432" y2="136"/>
+  <line class="rail" x1="444" y1="136" x2="752" y2="136"/>
 
-  <!-- Session 1 (Band A) -->
-  <circle class="dot-blank" cx="36" cy="130" r="4.5"/>
-  <circle class="dot-red" cx="266" cy="130" r="4"/>
-  <text class="mono stag" x="48" y="122">SESSION 1</text>
-  <text class="sans h" x="28" y="153">Writes code + matching tests</text>
-  <text class="sans s" x="28" y="171">CI green · reviewer catches omission</text>
-  <text class="sans s-red" x="28" y="189">Fixed in branch; lesson dies in PR</text>
+  <text class="sans m" x="394" y="128" text-anchor="middle">resets</text>
 
-  <!-- Session 2 (Band A) -->
-  <circle class="dot-blank" cx="318" cy="130" r="4.5"/>
-  <circle class="dot-red" cx="548" cy="130" r="4"/>
-  <text class="mono stag" x="330" y="122">SESSION 2</text>
-  <text class="sans h" x="310" y="153">Repeats the exact same omission</text>
-  <text class="sans s" x="310" y="171">CI green · reviewer types same note</text>
-  <text class="sans s-red" x="310" y="189">Human review absorbs every repeat</text>
+  <circle class="dot-blank" cx="36" cy="136" r="4"/>
+  <circle class="dot-neg" cx="344" cy="136" r="4"/>
+  <text class="sans" x="32" y="160"><tspan class="h">Session 1</tspan><tspan class="mono code">  invoices(range)</tspan></text>
+  <text class="sans" x="32" y="180"><tspan class="neg">Reviewer catches missing tenant filter</tspan><tspan class="m"> · fixed in PR only</tspan></text>
 
-  <!-- Session 3 (Band A) -->
-  <circle class="dot-blank" cx="600" cy="130" r="4.5"/>
-  <path class="x-red" d="M826 126l8 8m0-8l-8 8"/>
-  <text class="mono stag" x="612" y="122">SESSION 3</text>
-  <text class="sans h" x="592" y="153">Retry loop loosens a failing test</text>
-  <text class="sans s" x="592" y="171">PR branch controls its own checks</text>
-  <text class="sans s-red" x="592" y="189">CI green · bug reaches production</text>
+  <circle class="dot-blank" cx="444" cy="136" r="4"/>
+  <circle class="dot-neg" cx="752" cy="136" r="4"/>
+  <text class="sans" x="440" y="160"><tspan class="h">Session 2</tspan><tspan class="mono code">  invoices(range)</tspan></text>
+  <text class="sans neg" x="440" y="180">Reviewer catches the same omission again</text>
 
-  <!-- Flat stagnant baseline bar -->
-  <rect class="static-bar" x="28" y="203" width="824" height="18" rx="3"/>
-  <text class="mono zone-note" x="440" y="216" text-anchor="middle">STATIC REPOSITORY — NO NEW MECHANICAL GUARDRAILS INHERITED</text>
+  <!-- Section divider -->
+  <line class="hair" x1="32" y1="204" x2="768" y2="204"/>
 
-  <!-- Divider between Band A and Band B -->
-  <line class="rule" x1="28" y1="234" x2="852" y2="234"/>
+  <!-- Row 2: With Reflexive Engineering -->
+  <text class="sans sec-accent" x="32" y="232">With Reflexive Engineering</text>
+  <text class="sans m" x="768" y="232" text-anchor="end">Checks live on main, outside the PR branch</text>
 
-  <!-- BAND B: Reflexive Workflow -->
-  <text class="mono band-cobalt" x="28" y="256">B · REFLEXIVE WORKFLOW — AUTHORITY + REPO MEMORY</text>
-  <text class="mono zone-note" x="852" y="256" text-anchor="end">ephemeral sessions above · protected checks below</text>
+  <!-- Session 1 above line -->
+  <circle class="dot-blank" cx="36" cy="260" r="4"/>
+  <text class="sans" x="48" y="264"><tspan class="h">Session 1</tspan><tspan class="mono code">  invoices(range)</tspan></text>
+  <text class="sans s" x="48" y="284">Review catches missing tenant filter</text>
 
-  <!-- Session 1 (Band B) -->
-  <circle class="dot-blank" cx="36" cy="281" r="4.5"/>
-  <text class="mono stag" x="48" y="285">SESSION 1 · BOUNDED SCOPE</text>
-  <text class="sans h" x="28" y="306">Builds against upstream intent</text>
-  <text class="sans s" x="28" y="324">Independent check catches omission</text>
+  <!-- Session 2 above line -->
+  <circle class="dot-blank" cx="444" cy="260" r="4"/>
+  <text class="sans" x="456" y="264"><tspan class="h">Session 2</tspan><tspan class="mono code">  invoices(range)</tspan></text>
+  <text class="sans acc" x="456" y="284">Stopped by make verify before review</text>
 
-  <!-- Session 2 (Band B) -->
-  <circle class="dot-blank" cx="318" cy="281" r="4.5"/>
-  <text class="mono stag" x="330" y="285">SESSION 2 · INHERITS LAYER 1</text>
-  <text class="sans h" x="310" y="306">Same omission attempted</text>
-  <text class="sans" x="310" y="324"><tspan class="s-cobalt">Stopped pre-review</tspan><tspan class="s-muted"> · </tspan><tspan class="s-teal">pilot catches SLA miss</tspan></text>
+  <!-- Hard stop hitting protection line -->
+  <line class="wire-acc" x1="504" y1="292" x2="504" y2="312"/>
+  <line class="stop-bar" x1="488" y1="312" x2="520" y2="312"/>
 
-  <!-- Session 3 (Band B) -->
-  <circle class="dot-blank" cx="600" cy="281" r="4.5"/>
-  <text class="mono stag" x="612" y="285">SESSION 3 · INHERITS LAYERS 1–2</text>
-  <text class="sans h" x="592" y="306">Retry weakens PR assertion</text>
-  <text class="sans s-cobalt" x="592" y="324">Blocked by untouched main baseline</text>
+  <!-- Signature horizontal protection boundary -->
+  <line class="boundary" x1="32" y1="320" x2="768" y2="320"/>
+  <text class="sans m" x="32" y="340">Protected on main · CODEOWNERS + branch ruleset</text>
 
-  <!-- Hard stop wires hitting the authority wall (Session 2 & Session 3) -->
-  <line class="stop-wire" x1="364" y1="331" x2="364" y2="348"/>
-  <line class="stop-bar" x1="351" y1="348" x2="377" y2="348"/>
-  <line class="stop-wire" x1="658" y1="331" x2="658" y2="348"/>
-  <line class="stop-bar" x1="645" y1="348" x2="671" y2="348"/>
+  <!-- One bright moment: inherited repository check card -->
+  <rect class="memory-card" x="440" y="340" width="328" height="60" rx="8"/>
+  <rect class="memory-bar" x="440" y="340" width="4" height="60" rx="2"/>
+  <text class="sans acc-h" x="460" y="364">Inherited check on main</text>
+  <text class="sans s" x="460" y="384">Required tenantId + protected invariant test</text>
 
-  <!-- PROTECTED AUTHORITY BOUNDARY BAR (labels spaced cleanly around gate crossings at x=254 & x=554) -->
-  <rect class="wall-bar" x="28" y="352" width="824" height="22" rx="3"/>
-  <text class="mono wall-txt" x="40" y="367">AUTHORITY BOUNDARY</text>
-  <text class="mono wall-txt" x="404" y="367" text-anchor="middle">MAIN BASELINE · CODEOWNERS</text>
-  <text class="mono wall-txt" x="840" y="367" text-anchor="end">BRANCH RULESET · PROTECTED</text>
-
-  <!-- Ascending Repository Memory Strata (below the authority boundary) -->
-  <!-- Layer 2 (appears for Session 3+) -->
-  <rect class="stratum-l2" x="592" y="384" width="260" height="32" rx="4"/>
-  <text class="mono stratum-k-cobalt" x="604" y="398">+ LAYER 2 · OUTER LOOP</text>
-  <text class="sans stratum-s" x="604" y="412">Delayed-event fixture &amp; regression test</text>
-
-  <!-- Layer 1 (appears for Session 2+) -->
-  <rect class="stratum-l1" x="310" y="421" width="542" height="32" rx="4"/>
-  <text class="mono stratum-k-teal" x="322" y="435">+ LAYER 1 · VERIFICATION LOOP</text>
-  <text class="sans stratum-s" x="322" y="449">Required tenantId parameter &amp; protected invariant check</text>
-
-  <!-- Base Foundation Layer (all sessions) -->
-  <rect class="stratum-base" x="28" y="458" width="824" height="30" rx="4"/>
-  <text class="mono stratum-k" x="40" y="477">BASE REPO</text>
-  <text class="sans stratum-s" x="122" y="477">Short AGENTS.md router · one local verify command · module contracts &amp; permissions</text>
-  <text class="mono zone-note" x="840" y="477" text-anchor="end">prune prose monthly</text>
-
-  <!-- Human Promotion Arrows (passing through explicit gate nodes in the authority boundary) -->
-  <!-- Promotion 1: Session 1 -> Layer 1 -->
-  <path class="promote-wire" d="M236 331 V437 H306" marker-end="url(#f1-arr-teal)"/>
-  <circle class="gate-node" cx="236" cy="363" r="4"/>
-  <text class="sans s-teal" x="224" y="425" text-anchor="end">Engineer promotes</text>
-  <text class="sans s-muted" x="224" y="440" text-anchor="end">(Twice Rule / high cost)</text>
-
-  <!-- Promotion 2: Session 2 -> Layer 2 -->
-  <path class="promote-wire" d="M554 331 V400 H588" marker-end="url(#f1-arr-teal)"/>
-  <circle class="gate-node" cx="554" cy="363" r="4"/>
-  <text class="sans s-teal" x="542" y="397" text-anchor="end">Engineer promotes</text>
-  <text class="sans s-muted" x="542" y="411" text-anchor="end">(production surprise)</text>
-
-  <!-- Footer synthesis -->
-  <line class="rule" x1="28" y1="502" x2="852" y2="502"/>
-  <text class="sans foot" x="28" y="525"><tspan class="foot-em">Two halves of one discipline:</tspan> verify candidates outside the builder’s branch, and promote recurring failures below the line.</text>
+  <!-- Single Cobalt promotion elbow connecting Session 1 across boundary -->
+  <path class="wire-acc" d="M280 280 H344 V370 H434" marker-end="url(#f1-arr)"/>
+  <circle class="dot-gate" cx="344" cy="320" r="4"/>
+  <text class="sans acc" x="332" y="366" text-anchor="end">Engineer encodes check</text>
+  <text class="sans m" x="332" y="384" text-anchor="end">On repeat or high-cost failure</text>
 </svg>
