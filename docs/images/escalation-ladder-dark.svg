@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="432" viewBox="0 0 880 432" role="img" aria-labelledby="f3-title f3-desc">
+  <title id="f3-title">Where a lesson belongs — before touching AGENTS.md</title>
+  <desc id="f3-desc">Three feedback loops—Inner loop (seconds to minutes), Verification loop (minutes to hours), and Outer loop (hours to days)—surface recurring or costly failures. An engineer decides whether a mistake repeats twice or carries high cost, then encodes the permanent fix as high as possible on a four-rung escalation ladder: 1. Types, schema, and database roles (best, impossible to bypass); 2. Linters, architecture tests, and protected tests (blocked in CI); 3. Local harness, fixtures, and verify command (caught before PR); 4. Short module docs and AGENTS.md routing as a last resort, pruned monthly.</desc>
+  <!-- escalation-ladder: light/dark pair. Keep drawing geometry identical; change only CSS color tokens. -->
+  <style>
+    svg {
+      --plate: #15181e;
+      --plate-border: #2c313c;
+      --surface: #1d2129;
+      --ink: #efece6;
+      --text: #c7c3ba;
+      --muted: #98938a;
+      --rule: #2a2f39;
+      --wire: #757b88;
+      --cobalt: #7ab3ff;
+      --cobalt-tint: #16243a;
+      --cobalt-border: #2a4670;
+      --teal: #4ad8c5;
+      --teal-tint: #132c2a;
+      --teal-border: #255a54;
+      --amber: #f5b041;
+    }
+    .plate { fill: var(--plate); stroke: var(--plate-border); stroke-width: 1; }
+    .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.07em; fill: var(--muted); }
+    .meta { font-size: 11.5px; fill: var(--muted); }
+    .title { font-size: 22px; font-weight: 700; letter-spacing: -0.015em; fill: var(--ink); }
+    .col-head { font-size: 11px; font-weight: 700; letter-spacing: 0.065em; fill: var(--muted); }
+    .loop-amber { font-size: 11px; font-weight: 700; letter-spacing: 0.055em; fill: var(--amber); }
+    .loop-cobalt { font-size: 11px; font-weight: 700; letter-spacing: 0.055em; fill: var(--cobalt); }
+    .loop-teal { font-size: 11px; font-weight: 700; letter-spacing: 0.055em; fill: var(--teal); }
+    .h { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+    .s { font-size: 12px; fill: var(--muted); }
+    .rung-num-c { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; fill: var(--cobalt); }
+    .rung-num-t { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; fill: var(--teal); }
+    .rung-num-a { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; fill: var(--amber); }
+    .rung-num-m { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; fill: var(--muted); }
+    .tag-c { font-size: 11px; font-weight: 600; fill: var(--cobalt); }
+    .tag-t { font-size: 11px; font-weight: 600; fill: var(--teal); }
+    .tag-a { font-size: 11px; font-weight: 600; fill: var(--amber); }
+    .tag-m { font-size: 11px; font-weight: 600; fill: var(--muted); }
+    .gate-k { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; fill: var(--ink); }
+    .gate-s { font-size: 11.5px; fill: var(--muted); }
+    .foot { font-size: 13px; fill: var(--text); }
+    .foot-em { font-size: 13px; font-weight: 700; fill: var(--ink); }
+    .rule-top { stroke: var(--ink); stroke-width: 2; }
+    .rule { stroke: var(--rule); stroke-width: 1; fill: none; }
+    .wire { stroke: var(--wire); stroke-width: 1.4; fill: none; }
+    .wire-strong { stroke: var(--cobalt); stroke-width: 1.8; fill: none; }
+    .wire-teal { stroke: var(--teal); stroke-width: 1.6; fill: none; }
+    .wire-dash { stroke: var(--wire); stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+    .bar-amber { fill: var(--amber); }
+    .bar-cobalt { fill: var(--cobalt); }
+    .bar-teal { fill: var(--teal); }
+    .gate-box { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; }
+    .rung-1 { fill: var(--cobalt-tint); stroke: var(--cobalt-border); stroke-width: 1; }
+    .rung-2 { fill: var(--teal-tint); stroke: var(--teal-border); stroke-width: 1; }
+    .rung-3 { fill: var(--surface); stroke: var(--plate-border); stroke-width: 1; }
+    .rung-4 { fill: var(--plate); stroke: var(--wire); stroke-width: 1; stroke-dasharray: 4 3; }
+    .ah-wire { fill: var(--wire); }
+    .ah-cobalt { fill: var(--cobalt); }
+    .ah-teal { fill: var(--teal); }
+  </style>
+  <defs>
+    <marker id="f3-arr-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ah-wire" d="M0 1.5L9 5L0 8.5z"/>
+    </marker>
+    <marker id="f3-arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ah-cobalt" d="M0 1.5L9 5L0 8.5z"/>
+    </marker>
+    <marker id="f3-arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ah-teal" d="M0 1.5L9 5L0 8.5z"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect class="plate" x="0.5" y="0.5" width="879" height="431" rx="6"/>
+  <line class="rule-top" x1="0.5" y1="1.5" x2="879.5" y2="1.5"/>
+
+  <!-- Header -->
+  <text class="mono kicker" x="28" y="31">FIG. 3 · REPOSITORY MEMORY &amp; ANTI-BLOAT</text>
+  <text class="mono meta" x="852" y="31" text-anchor="end">three feedback loops · four rungs</text>
+  <text class="sans title" x="28" y="65">Where a lesson belongs — before touching AGENTS.md</text>
+  <line class="rule" x1="28" y1="82" x2="852" y2="82"/>
+
+  <!-- Column headers -->
+  <text class="mono col-head" x="28" y="108">1 · WHERE SURPRISES SURFACE</text>
+  <text class="mono col-head" x="402" y="108">2 · ESCALATION LADDER (PREFER TOP)</text>
+  <text class="mono meta" x="852" y="108" text-anchor="end">mechanical ↑  ·  prose ↓</text>
+
+  <!-- LEFT COLUMN: Three Feedback Loops -->
+  <rect class="bar-amber" x="28" y="132" width="3.5" height="54" rx="1"/>
+  <text class="mono loop-amber" x="42" y="146">INNER LOOP · SEC–MIN</text>
+  <text class="sans h" x="42" y="165">Local harness &amp; retries</text>
+  <text class="sans s" x="42" y="182">Bounded edits, disposable state</text>
+
+  <rect class="bar-cobalt" x="28" y="216" width="3.5" height="54" rx="1"/>
+  <text class="mono loop-cobalt" x="42" y="230">VERIFICATION · MIN–HR</text>
+  <text class="sans h" x="42" y="249">Protected CI &amp; review</text>
+  <text class="sans s" x="42" y="266">Repeated PR notes, caught races</text>
+
+  <rect class="bar-teal" x="28" y="300" width="3.5" height="54" rx="1"/>
+  <text class="mono loop-teal" x="42" y="314">OUTER LOOP · HR–DAYS</text>
+  <text class="sans h" x="42" y="333">Production &amp; pilots</text>
+  <text class="sans s" x="42" y="350">Customer SLA drift, late events</text>
+
+  <!-- Converging bus into Human Decision Gate -->
+  <path class="wire" d="M236 159 H252 V327 H236 M236 243 H265" marker-end="url(#f3-arr-w)"/>
+
+  <!-- CENTER: Human Decision Gate -->
+  <rect class="gate-box" x="270" y="198" width="96" height="90" rx="3"/>
+  <text class="mono gate-k" x="318" y="221" text-anchor="middle">ENGINEER</text>
+  <text class="mono gate-k" x="318" y="236" text-anchor="middle">DECIDES</text>
+  <line class="rule" x1="286" y1="246" x2="350" y2="246"/>
+  <text class="sans gate-s" x="318" y="263" text-anchor="middle">Repeats 2×</text>
+  <text class="sans gate-s" x="318" y="278" text-anchor="middle">or high cost</text>
+
+  <!-- Fan-out bus from Human Decision Gate to 4 rungs (weighted by preference) -->
+  <line class="wire" x1="366" y1="243" x2="383" y2="243"/>
+  <line class="wire" x1="383" y1="150" x2="383" y2="336"/>
+  <line class="wire-strong" x1="383" y1="150" x2="398" y2="150" marker-end="url(#f3-arr-c)"/>
+  <line class="wire-teal" x1="383" y1="212" x2="398" y2="212" marker-end="url(#f3-arr-t)"/>
+  <line class="wire" x1="383" y1="274" x2="398" y2="274" marker-end="url(#f3-arr-w)"/>
+  <line class="wire-dash" x1="383" y1="336" x2="398" y2="336" marker-end="url(#f3-arr-w)"/>
+
+  <!-- RIGHT COLUMN: Four-Rung Escalation Ladder (aligned column edges) -->
+  <!-- Rung 1 -->
+  <rect class="rung-1" x="402" y="124" width="450" height="52" rx="4"/>
+  <rect class="bar-cobalt" x="402" y="124" width="5" height="52" rx="2"/>
+  <text class="mono rung-num-c" x="418" y="144">01</text>
+  <text class="sans h" x="446" y="144">Types, schema &amp; DB roles</text>
+  <text class="mono tag-c" x="840" y="144" text-anchor="end">Best · impossible to bypass</text>
+  <text class="sans s" x="446" y="164">e.g. required tenantId arg; orders_role denied payments.*</text>
+
+  <!-- Rung 2 -->
+  <rect class="rung-2" x="402" y="186" width="450" height="52" rx="4"/>
+  <rect class="bar-teal" x="402" y="186" width="4" height="52" rx="2"/>
+  <text class="mono rung-num-t" x="418" y="206">02</text>
+  <text class="sans h" x="446" y="206">Linters, arch &amp; protected tests</text>
+  <text class="mono tag-t" x="840" y="206" text-anchor="end">Blocked in CI</text>
+  <text class="sans s" x="446" y="226">e.g. AST no-float check; tests/protected/ race suite</text>
+
+  <!-- Rung 3 -->
+  <rect class="rung-3" x="402" y="248" width="450" height="52" rx="4"/>
+  <rect class="bar-amber" x="402" y="248" width="3" height="52" rx="1.5"/>
+  <text class="mono rung-num-a" x="418" y="268">03</text>
+  <text class="sans h" x="446" y="268">Local harness, fixtures &amp; verify</text>
+  <text class="mono tag-m" x="840" y="268" text-anchor="end">Caught before PR</text>
+  <text class="sans s" x="446" y="288">e.g. dropped-reply simulator; disposable local DB reset</text>
+
+  <!-- Rung 4 -->
+  <rect class="rung-4" x="402" y="310" width="450" height="52" rx="4"/>
+  <text class="mono rung-num-m" x="418" y="330">04</text>
+  <text class="sans h" x="446" y="330">Module docs &amp; AGENTS.md</text>
+  <text class="mono tag-a" x="840" y="330" text-anchor="end">Last resort · prune monthly</text>
+  <text class="sans s" x="446" y="350">e.g. 1-line route to payments/README.md; delete when promoted</text>
+
+  <!-- Footer -->
+  <line class="rule" x1="28" y1="384" x2="852" y2="384"/>
+  <text class="sans foot" x="28" y="409"><tspan class="foot-em">Promote upward; prune downward.</tspan> Once a prose rule becomes a type or test, delete the prose from AGENTS.md.</text>
+</svg>
