@@ -4,7 +4,7 @@ Use English for all project content, including code identifiers, comments, messa
 
 ## Repository map
 
-- `README.md` — Project overview, core failure modes, quick start, and local commands.
+- `README.md` — Project overview, central idea and figures, quick start, adoption paths, and measured case-study results.
 - `.agents/skills/` — Canonical portable Repository Adoption Toolkit skills (`reflexive-init`, `reflexive-setup`, `reflexive-doctor`) following the open Agent Skills standard, with bundled deterministic scripts (`scan-repo.mjs`, `doctor-check.mjs`) and Codex sidecars (`agents/openai.yaml`).
 - `.claude/skills/` & `CLAUDE.md` — Generated thin Claude Code skill adapters (synced via `scripts/sync-skill-adapters.mjs`) and minimal `@AGENTS.md` router.
 - `.claude-plugin/` — Claude Code native plugin and marketplace manifests (`plugin.json`, `marketplace.json`) enabling `claude plugin install reflexive --marketplace alpercandemir/reflexive-engineering`.

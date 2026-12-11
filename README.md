@@ -127,12 +127,3 @@ The handbook groups the practices into five stages (Foundation & Harness, Intent
 A lesson from any of the three loops can be promoted into the repository.
 
 [Lifecycle map](https://alpercandemir.github.io/reflexive-engineering/#lifecycle-map) · [Six failure modes and fixes](https://alpercandemir.github.io/reflexive-engineering/adoption/#antipatterns) · [Where lessons belong](https://alpercandemir.github.io/reflexive-engineering/stages/evolve/#organizational-learning) · [Adoption skills](https://alpercandemir.github.io/reflexive-engineering/skills/)
-
-## Working on this repository
-
-The handbook is a zero-dependency static site that requires Node.js 22 or later.
-
-```bash
-make dev      # build and serve at http://127.0.0.1:8000/
-make verify   # build, link and guardrail checks, skill validation, tests
-```
