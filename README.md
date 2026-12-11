@@ -9,7 +9,7 @@ Reflexive Engineering is a [practical playbook](https://alpercandemir.github.io/
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/repository-memory-dark.svg">
-  <img src="docs/images/repository-memory-light.svg" alt="In the first session, invoices(range) compiles and a reviewer asks which tenant. The team makes tenantId mandatory. In the next session the same call fails at compile time, before review.">
+  <img src="docs/images/repository-memory-light.svg" alt="The first invoices(range) call compiles, and the reviewer asks which tenant. The team changes the signature to invoices(tenantId, range). In the next session, the compiler rejects the same one-argument call before review.">
 </picture>
 </p>
 

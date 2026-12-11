@@ -1,62 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="380" viewBox="0 0 640 304" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="352" viewBox="0 0 560 308" role="img" aria-labelledby="title desc">
   <title id="title">The same omission moves from code review to the compiler</title>
-  <desc id="desc">In the first session, invoices(range) builds and a reviewer spots the missing tenant. The team makes tenantId a required parameter. In the next session the compiler stops the same call before review.</desc>
+  <desc id="desc">The first call to invoices(range) builds, and the reviewer asks which tenant. Making tenantId a required parameter means the compiler stops the same call in the next session, before review.</desc>
   <!-- Keep the drawing identical in both themes. Only the palette changes. -->
   <style>
-    svg { --paper: #f7f6f2; --ink: #181715; --muted: #57554e; --line: #aaa79f;
-          --blue: #1d4ed8; --wash: #e3ebfc; --stop: #a33221; --pass: #0f6b63; }
+    svg {
+      --paper: #f5f4f1;
+      --ink: #181715;
+      --muted: #58554e;
+      --line: #b5b2aa;
+      --accent: #1d4ed8;
+    }
     text { font: 20px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
-    .label { font-weight: 650; }
+    .label { font-size: 22px; font-weight: 600; }
     .note { fill: var(--muted); }
-    .code { font: 20px ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; }
-    .change { fill: var(--blue); font-weight: bold; }
+    .code { font: 22px ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; }
+    .change { fill: var(--accent); font-weight: 600; }
     .rail { fill: none; stroke: var(--line); stroke-width: 2; }
-    .return { fill: none; stroke: var(--blue); stroke-width: 2.5; }
-    .symbol { fill: none; stroke: var(--paper); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .point { fill: var(--ink); }
   </style>
-  <defs>
-    <g id="caught">
-      <circle r="12" fill="var(--stop)"/>
-      <path class="symbol" d="M-4-4 4 4M-4 4 4-4"/>
-    </g>
-  </defs>
-  <rect width="640" height="304" fill="var(--paper)"/>
 
-  <!-- The same call follows the same path until the signature changes. -->
-  <path class="rail" d="M32 59H513M32 245H304"/>
-  <path class="rail" stroke-dasharray="4 6" d="M318 245H513"/>
-  <circle cx="32" cy="59" r="6" fill="var(--ink)"/>
-  <circle cx="32" cy="245" r="6" fill="var(--ink)"/>
-  <text class="label" x="26" y="35">First session</text>
-  <text class="code" x="26" y="96">invoices(range)</text>
-  <text class="label" x="26" y="221">Next session</text>
-  <text class="code" x="26" y="282">invoices(range)</text>
-
+  <path class="rail" d="M28 28H456"/>
+  <circle class="point" cx="28" cy="28" r="4"/>
+  <circle class="point" cx="300" cy="28" r="4"/>
+  <circle class="point" cx="456" cy="28" r="4"/>
+  <text class="label" x="24" y="60">First session</text>
+  <text class="code" x="24" y="88">invoices(range)</text>
   <g text-anchor="middle">
-    <text class="label" x="304" y="35">Compiler</text>
-    <circle cx="304" cy="59" r="12" fill="var(--pass)"/>
-    <path class="symbol" d="M299 59l3.5 3.5 7-8"/>
-    <text class="note" x="304" y="96">Passes</text>
-    <text class="label" x="513" y="35">Reviewer</text>
-    <use href="#caught" x="513" y="59"/>
-    <text x="513" y="96">“Which tenant?”</text>
+    <text class="label" x="300" y="60">Compiler</text>
+    <text class="note" x="300" y="88">Build passes</text>
+    <text class="label" x="456" y="60">Reviewer</text>
+    <text x="456" y="88">“Which tenant?”</text>
   </g>
 
-  <!-- A reviewed change to the helper moves detection earlier. -->
-  <path class="return" d="M529 59H597Q614 59 614 76V135Q614 152 597 152H566"/>
-  <path class="return" d="M220 152H202Q185 152 185 169V228Q185 245 202 245H284"/>
-  <path fill="var(--blue)" d="M287 245l-11-6v12z"/>
-  <text class="label" x="26" y="145">Team requires</text>
-  <text class="label" x="26" y="168">a tenant ID</text>
-  <rect x="210" y="125" width="366" height="54" fill="var(--wash)"/>
-  <text class="code" x="393" y="158" text-anchor="middle">invoices(<tspan class="change">tenantId</tspan>, range)</text>
+  <rect x="24" y="112" width="512" height="72" rx="8" fill="var(--paper)"/>
+  <text class="note" x="44" y="140">Signature change</text>
+  <text class="code" x="44" y="168">invoices(<tspan class="change">tenantId</tspan>, range)</text>
+  <path d="M300 184V208m-4-4 4 4 4-4" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
+  <path class="rail" d="M28 220H300"/>
+  <path class="rail" stroke-dasharray="4 4" d="M308 220H448"/>
+  <circle class="point" cx="28" cy="220" r="4"/>
+  <path d="M300 214V226" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="456" cy="220" r="4" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <text class="label" x="24" y="252">Next session</text>
+  <text class="code" x="24" y="280">invoices(range)</text>
   <g text-anchor="middle">
-    <text class="label" x="304" y="221">Compiler</text>
-    <use href="#caught" x="304" y="245"/>
-    <text x="304" y="282" style="fill:var(--stop)">Missing tenantId</text>
-    <circle cx="513" cy="245" r="6" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
-    <text class="note" x="513" y="221">Review</text>
-    <text class="note" x="513" y="282">On hold</text>
+    <text class="label" x="300" y="252">Compiler</text>
+    <text x="300" y="280">Build fails</text>
+    <text class="label note" x="456" y="252">Reviewer</text>
+    <text class="note" x="456" y="280">On hold</text>
   </g>
 </svg>
