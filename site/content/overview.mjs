@@ -5,7 +5,7 @@ export default {
   href: "",
   group: "Playbook",
   description: "A practical engineering playbook for teams shipping software with AI coding agents.",
-  lede: "AI coding agents write plausible code faster than teams can review it—and forget every review lesson on the next session. Build repos where critical checks stay out of the builder’s reach, risk sets the review bar, and recurring or high-impact failures upgrade the codebase for the next change.",
+  lede: "AI coding agents can write code faster than teams can review it. A fresh session may never see last week’s review. Protect critical checks from unilateral edits, match review depth to risk, and turn recurring or costly mistakes into checks the next session inherits.",
   agentFailures: {
     id: "why-agents-break",
     title: "Four ways standard workflows break with AI agents",
@@ -149,7 +149,7 @@ export default {
       num: "02",
       title: "Turn stateless sessions into repo memory",
       from: "Human teams relied on tribal knowledge and PR comment history to avoid repeating the same mistake twice.",
-      to: "Stateless agents forget every chat and review thread between runs. Run three connected feedback loops so local failures, review patterns, and production bugs upgrade the repo automatically.",
+      to: "The three feedback loops surface local failures, recurring review comments, and production bugs. Engineers decide which lessons to keep and encode them in types, permissions, tests, fixtures, or short instructions.",
     },
     {
       num: "03",
@@ -186,7 +186,7 @@ export default {
     { label: "Bounded execution", text: "Agents work inside enforced permissions, cohesive module seams, finite retry budgets, and fast local harnesses." },
     { label: "Protected checks", text: "Independent verification—deterministic, human, or fresh AI review—challenges each commit against original intent without letting the builder weaken baselines." },
     { label: "Risk-based review", text: "Human attention stays on intent, high-blast-radius invariants, policy edits, and rollout decisions instead of uniform diff queues." },
-    { label: "Compounding repo memory", text: "Production bugs, repeated review comments, and agent friction upgrade tests, linters, fixtures, and routed context so mistakes do not repeat." },
+    { label: "Compounding repo memory", text: "When a mistake repeats or carries high risk, the team updates a check, fixture, or instruction that future sessions will use." },
   ],
   nonGoals: {
     id: "non-goals",

@@ -760,11 +760,11 @@ const evolveFigure = {
 
 const orgLearningFigure = {
   title: "Repo memory for stateless agents: turning recurring feedback into repo upgrades",
-  caption: "Stateless agents forget PR feedback on the next session. Route agent failures, recurring review comments, production bugs, and developer friction into permanent repo upgrades so future runs inherit the fix.",
+  caption: "Engineers review recurring or costly failures, identify what was missing, and choose a change that will help future sessions catch the problem earlier.",
   scrollable: true,
   html: `<svg class="dg-svg" viewBox="0 0 860 296" role="img" aria-labelledby="dg-ol-t dg-ol-d">
     <title id="dg-ol-t">Organizational learning from four feedback inputs into durable environment improvements</title>
-    <desc id="dg-ol-d">Four sources of feedback—agent failures, PR feedback, production issues, and developer friction—converge to diagnose missing knowledge or controls, then update context, contracts or tests, the harness, or policies and permissions so future work inherits the improvement.</desc>
+    <desc id="dg-ol-d">Engineers use agent failures, review feedback, production issues, and developer friction to identify missing knowledge or controls. They decide whether to update instructions, contracts or tests, the harness, or policies and permissions.</desc>
     <defs>
       <marker id="dg-ol-fwd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M1.5 2L8 5L1.5 8" fill="none" stroke="var(--diag-arrow)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>

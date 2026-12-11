@@ -768,7 +768,7 @@ function overviewBody(base) {
     <dl class="decision-list">
       ${overview.agreement.questions.map(({ question, answer }) => `<div><dt>${escape(question)}</dt><dd>${escape(answer)}</dd></div>`).join("")}
     </dl>
-    <p class="next-cta">The loop is reflexive because recurring failures permanently upgrade the repo for stateless agents. In the illustrative cancellation walkthrough, a late provider webhook turned into a regression check inherited by every future session. <a href="${base}walkthrough/#step-evolve">See the production decision</a> or <a href="${base}case-study/">read the empirical Go + PostgreSQL case study</a>.</p>
+    <p class="next-cta">The loop is reflexive when the team changes how it will catch the same mistake next time. In the illustrative cancellation walkthrough, engineers add regression tests for late provider webhooks. CI then runs those tests on future changes. <a href="${base}walkthrough/#step-evolve">See the production decision</a> or <a href="${base}case-study/">read the empirical Go + PostgreSQL case study</a>.</p>
   </section>
 
   <section class="prose-section" id="inversions">

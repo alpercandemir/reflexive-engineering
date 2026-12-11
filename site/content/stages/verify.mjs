@@ -41,10 +41,10 @@ export default {
             "Required baseline on Standard, High, and Meta-change PRs",
           ],
           [
-            "Context isolation (fresh AI session or cold peer)",
+            "Context isolation (a peer or a fresh AI session)",
             "Withholds builder chat history and self-summary; checks raw diff and CI logs directly against Stage 02 intent",
             "Does not eliminate correlated model blind spots or replace human merge authority",
-            "Recommended challenge pass on Standard and High before human sign-off",
+            "Required on Standard. Recommended on High, where an independent adversarial check is required.",
           ],
           [
             "Model or tool diversity (different model family, linter, fuzzer, or property check)",
@@ -64,7 +64,8 @@ export default {
         id: "solo-independence-note",
         title: "Minimum bar by tier—and what changes for solo developers",
         paragraphs: [
-          "Low risk relies on deterministic path allowlists and automated checks. Standard requires protected baselines, a fresh-context check, and one accountable engineer. High requires protected baselines, an independent human domain owner (cannot self-approve), an adversarial edge-case check, and separate rollout sign-off where side effects are hard to undo. Meta-change always requires separate human policy-owner approval.",
+          "Low risk relies on deterministic path allowlists and automated checks. Standard requires protected baselines, a fresh-context check, and approval by an accountable engineer. The reviewer can perform that check by comparing the diff and test output with the original intent before reading the author’s summary. A separate AI session is optional.",
+          "High requires protected baselines, an independent human domain owner (cannot self-approve), an independent adversarial edge-case check, and separate rollout sign-off where side effects are hard to undo. Meta-change always requires separate human policy-owner approval.",
           "If you are a solo developer without a second engineer for principal separation, do not pretend a fresh AI session equals human sign-off. Compensate by writing acceptance cases before coding (Stage 02), running unconditional main-baseline CI, using a fresh-context or cross-model review pass, and shipping risky work behind flags or small cohorts.",
         ],
       },

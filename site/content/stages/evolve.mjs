@@ -4,7 +4,7 @@ export default {
   title: "Production & Evolution",
   loopTag: "Outer loop · Hours to days",
   description: "Check real customer outcomes on user-facing or risky rollouts, reconcile side effects safely, and build repo memory so stateless agents stop repeating mistakes.",
-  lede: "An endpoint handles twenty pilot cancellations with zero HTTP errors and flat latency, yet ten minutes later two customers still see “Refund pending.” Verification continues into production—and every surprise or repeated review comment becomes a permanent repo upgrade so stateless agents do not repeat it.",
+  lede: "An endpoint handles twenty pilot cancellations with zero HTTP errors and flat latency, yet ten minutes later two customers still see “Refund pending.” The release owner must decide whether to continue the rollout. The team also needs to decide how to catch this failure earlier next time.",
   shift: {
     oldWay: "Human teams carried lessons in their heads after incidents or PR reviews, while postmortems often stopped at hotfixes or bloated checklist docs.",
     newFundamental: "Stateless agents forget every chat and PR comment between sessions. Verify customer outcomes in recoverable cohorts, encode recurring lessons at the lowest-maintenance durable layer, and prune stale prose rules every month.",
@@ -47,8 +47,8 @@ export default {
   orgLearning: {
     id: "organizational-learning",
     title: "Repo memory for stateless agents: the reflexive loop",
-    principle: "Stateless agents forget every review comment on the next session. If a mistake happens twice, encode the fix into the repo.",
-    intro: "Human teammates remember tribal feedback from last week’s PR. AI agents start every session blank. That is why the reflexive loop matters far more with agents than in human-only teams: repeated PR comments, agent retry stalls, verification failures, and production bugs must upgrade the repo itself so future sessions inherit the fix automatically.",
+    principle: "When a mistake repeats or would be costly, decide what the next change should inherit.",
+    intro: "A fresh session may never see the review thread. An agent can propose a fix, but an engineer decides which lesson to keep and how to encode it. Once the team makes a tenant ID mandatory, for example, the compiler can flag missing arguments on every build.",
     figure: "orgLearning",
     table: {
       caption: "Examples of turning recurring review feedback into durable repo memory",
@@ -90,7 +90,7 @@ Second 20-order pilot
   Late events 2 matching confirmations acknowledged, 0 redundant review tasks.
   Customers   19/20 who started an eligible cancellation finished without support (95%).
   Decision    Release owner approves the next larger cohort. Future runs inherit both checks.`,
-    reading: "Reconciling the overdue refunds and adding regression checks for both late-event cases makes the fix permanent. Future human or agent sessions automatically inherit the deadline lookup and webhook checks.",
+    reading: "Payments reconciles the overdue refunds. The team then adds a lookup before the deadline and regression tests for matching and conflicting late webhooks. CI can repeat those tests on future changes.",
   },
   failures: [
     {
@@ -106,6 +106,6 @@ Second 20-order pilot
       response: "Volume metrics reward bloated diffs and review overload. Measure lead time, defect escape rate, rework, human review effort, and customer outcomes instead.",
     },
   ],
-  exit: "The rollout decision (continue, pause, or adjust) is backed by observed customer behavior, and every recurring surprise or review pattern upgrades the earliest durable check or routed doc in the repo.",
+  exit: "The release owner bases the rollout decision on observed customer behavior. The team has encoded lessons from recurring or costly failures in the earliest practical check or in guidance future sessions will read.",
   exitLink: { href: "starter-kit/#reflexive-cadence", text: "Copy the weekly 15-minute triage & monthly pruning routine" },
 };
