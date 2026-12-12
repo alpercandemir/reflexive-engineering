@@ -11,10 +11,9 @@
  *   node scan-repo.mjs [target-repo-path] [--max-files=2500] [--summary]
  */
 
-import { access, lstat, readdir, readFile } from "node:fs/promises";
+import { access, lstat, readdir, readFile, realpath } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 const SKIP_DIRS = new Set([
   ".git",
@@ -654,7 +653,9 @@ function formatSummary(report) {
   return `${lines.join("\n")}\n`;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Earlier Node 22 releases need a resolved entry path for symlinked temporary directories.
+const isMain = import.meta.main ?? (process.argv[1] && (await realpath(process.argv[1]).catch(() => null)) === import.meta.filename);
+if (isMain) {
   const args = process.argv.slice(2);
   let target = process.cwd();
   let maxFiles = 2500;

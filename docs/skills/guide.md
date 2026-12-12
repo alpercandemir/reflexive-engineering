@@ -1,6 +1,6 @@
 # Reflexive Engineering Repository Adoption Toolkit — Usage & Compatibility Guide
 
-This repository ships a lightweight, portable **Repository Adoption Toolkit**—three focused open-standard Agent Skills (`reflexive-init`, `reflexive-setup`, `reflexive-doctor`) paired with two zero-dependency deterministic Node.js scripts—so engineering teams can establish and maintain the Reflexive Engineering playground inside any repository across **Claude Code**, **OpenAI Codex**, and **Google Antigravity**.
+Three optional Agent Skills help you apply the [Reflexive Engineering playbook](https://alpercandemir.github.io/reflexive-engineering/) in an existing repository. Start with a read-only audit or ask for a plan. Review the plan before applying changes.
 
 > **Repository adoption, not daily feature coding:** These skills establish and maintain your repository's Reflexive Engineering foundation (`AGENTS.md`, repeatable `verify` command, module boundaries, protected governance, and drift checks). They are explicitly guarded against triggering during normal feature development, bug fixes, or routine PR work.
 >
@@ -52,6 +52,20 @@ Useful flags & native installers:
   ```
 
 > **Transparent and non-destructive:** Installation copies only the skill directories (`reflexive-init/`, `reflexive-setup/`, `reflexive-doctor/`). It never overwrites your existing `AGENTS.md`, `CLAUDE.md`, `Makefile`, `CODEOWNERS`, or CI workflows, and never requires cloning the Reflexive Engineering website repository.
+
+### Optional Agensi access
+
+The Agensi pack is planned. Use the GitHub installation above until a verified listing is available. The playbook, templates and local skills are free to use without an Agensi account.
+
+Once the pack is live, connect your coding agent using [Agensi’s MCP setup](https://www.agensi.io/mcp), sign in and open the target repository. Ask for the pack and the specific skill by name. MCP loads instructions on demand, so a global install and local slash commands are unnecessary for this route.
+
+```text
+Use reflexive-doctor from the Reflexive Engineering repository adoption pack.
+Audit this repository without editing files. Report the checks you ran,
+any gaps you found and what still needs human review.
+```
+
+The agent needs working-tree access. Automated checks also need a shell and Node.js 22+. A pack can supply instructions and scripts, but it cannot grant local permissions or configure branch rules for you. Confirm the agent loaded the expected skill before authorizing any setup.
 
 ---
 
@@ -112,6 +126,27 @@ node .agents/skills/reflexive-init/scripts/scan-repo.mjs . --summary
 node .agents/skills/reflexive-doctor/scripts/doctor-check.mjs .
 ```
 
+### A local run on the reference service
+
+Both helpers ran against [reflexive-showcase at 31a32ada7bef](https://github.com/alpercandemir/reflexive-showcase/tree/31a32ada7befd3e7a441c1f5fe6ed90d82da34e9). The images below show selected JSON fields from that local run. For the same inputs, use a checkout of that revision as the target directory in place of `.` above. Omit `--summary` for scanner JSON and add `--json` for doctor JSON.
+
+![The scanner found 82 files, 13 test files, a protected workflow, local verification scripts and CODEOWNERS.](../images/scan-showcase.png)
+
+The checker found seven passing structural checks. No adoption plan existed, so there was no saved revision to compare. Both commands exited successfully and the working tree remained clean.
+
+![The local audit found seven passes, zero warnings, zero failures and one inapplicable check for plan drift.](../images/doctor-showcase.png)
+
+Finding a verification command does not establish that it passes. These helpers did not run the application tests or inspect remote branch rules.
+
+<details>
+<summary>How an agent can report a check it could not run</summary>
+
+In this separate [playbook example](https://alpercandemir.github.io/reflexive-engineering/skills/#reflexive-doctor), the agent reports that PostgreSQL was unavailable and marks full verification as untested.
+
+![Illustrative agent report separating the untested database check from structural checks and reviewer judgment.](../images/doctor-example.png)
+
+</details>
+
 ---
 
 ## 7. Maintaining the Toolkit in This Repository
@@ -120,3 +155,5 @@ node .agents/skills/reflexive-doctor/scripts/doctor-check.mjs .
 - Regenerate thin Claude Code adapters with `make sync-skills` (`node scripts/sync-skill-adapters.mjs`).
 - Validate skills, adapters, plugin manifests, example plans, and run all automated scenario tests with `make verify` (or `make verify-skills` + `make test`).
 - See worked adoption plans under [`docs/skills/examples/README.md`](examples/README.md) and evaluation results in [`docs/skills/evals/adoption-evals.md`](evals/adoption-evals.md).
+
+For a separate distribution build, see the [Agensi pack instructions](../agensi/README.md).

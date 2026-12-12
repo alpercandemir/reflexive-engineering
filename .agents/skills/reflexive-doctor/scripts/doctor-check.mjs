@@ -10,10 +10,9 @@
  *   node doctor-check.mjs [target-repo-path] [--json] [--strict]
  */
 
-import { access, lstat, readdir, readFile } from "node:fs/promises";
+import { access, lstat, readdir, readFile, realpath } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 export const VALID_PLAN_READINESS = new Set(["READY", "READY_WITH_WARNINGS", "BLOCKED"]);
 export const VALID_PLAN_APPROVAL = new Set(["pending", "partially_approved", "approved", "rejected", "stale"]);
@@ -764,7 +763,9 @@ function formatTextReport(report) {
   return `${lines.join("\n")}\n`;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Earlier Node 22 releases need a resolved entry path for symlinked temporary directories.
+const isMain = import.meta.main ?? (process.argv[1] && (await realpath(process.argv[1]).catch(() => null)) === import.meta.filename);
+if (isMain) {
   const args = process.argv.slice(2);
   let target = process.cwd();
   let asJson = false;
