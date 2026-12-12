@@ -5,7 +5,6 @@ import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { packFiles } from "../scripts/build-agensi-pack.mjs";
 import { syncClaudeAdapters } from "../scripts/sync-skill-adapters.mjs";
 import {
   validateAdoptionPlan,
@@ -403,60 +402,5 @@ describe("Deterministic playground verifier (doctor-check.mjs) & adoption plan i
     } finally {
       await rm(tmp, { recursive: true, force: true });
     }
-  });
-});
-
-describe("Agensi distribution", () => {
-  it("keeps the marketplace name, summary and capabilities within the submission limits", async () => {
-    const copy = await readFile(path.join(repoRoot, "docs/agensi/listing.md"), "utf8");
-    assert.match(copy, /^# .{1,60}$/m);
-    assert.match(copy, /^## Summary\n\n.{1,300}\n\n## What it does/m);
-    const capabilities = copy.split("## What it does")[1].split("## Who")[0].match(/^- /gm);
-    assert.ok(capabilities.length >= 3 && capabilities.length <= 6);
-    assert.doesNotMatch(copy, /https?:\/\//);
-  });
-
-  it("packages exactly three independently loadable skills with shared resources", async () => {
-    const files = await packFiles();
-    const skills = [...files.keys()].filter((name) => name.endsWith("SKILL.md"));
-    assert.deepEqual(skills.sort(), ["doctor", "init", "setup"].map((id) => `skills/reflexive-${id}/SKILL.md`));
-    for (const name of skills) {
-      const body = files.get(name);
-      assert.match(body, /^license: MIT$/m);
-      assert.match(body, /playbook: \.\.\/\.\.\/shared\/playbook\.md/);
-      assert.doesNotMatch(body, /https?:\/\/|\.\.\/reflexive-|<[^>]*skill-dir>|[`][$/]reflexive-/);
-      assert.match(body, /## Using this pack/);
-    }
-    const setup = files.get("skills/reflexive-setup/SKILL.md");
-    assert.match(setup, /shared\/references\/adoption-plan-format\.md/);
-    assert.match(setup, /shared\/references\/doctor-checks\.md/);
-    assert.match(setup, /pending.*rejected.*Refuse to modify/);
-    assert.equal(files.get("shared/playbook.md").match(/^## 0\d · /gm).length, 5);
-    assert.equal([...files.keys()].filter((name) => name.startsWith("shared/templates/")).length, 9);
-    assert.doesNotMatch(files.get("shared/playbook.md"), /\[object Object\]|\bundefined\b/);
-  });
-
-  it("ships each helper unchanged and runs it without sibling files", async (t) => {
-    const files = await packFiles();
-    const temp = await mkdtemp(path.join(os.tmpdir(), "reflexive-standalone-"));
-    t.after(() => rm(temp, { recursive: true, force: true }));
-    const target = path.join(temp, "repo");
-    const alias = path.join(temp, "alias");
-    await mkdir(path.join(temp, "helpers"));
-    await symlink(path.join(temp, "helpers"), alias, "junction");
-    await mkdir(target);
-    await writeFixture(target, "AGENTS.md", "# Repository\n");
-    const revision = initGitRepo(target);
-    for (const [id, script] of [["init", "scan-repo.mjs"], ["doctor", "doctor-check.mjs"]]) {
-      const content = files.get(`shared/scripts/${script}`);
-      assert.equal(content, await readFile(path.join(repoRoot, ".agents/skills", `reflexive-${id}`, "scripts", script), "utf8"));
-      const filename = path.join(alias, id, script);
-      await writeFixture(alias, `${id}/${script}`, content);
-      const args = id === "init" ? ["."] : [".", "--json"];
-      const report = JSON.parse(execFileSync(process.execPath, [filename, ...args], { cwd: target, encoding: "utf8" }));
-      if (id === "init") assert.equal(report.verifiedFacts.git.headRevision, revision);
-      else assert.equal(report.counts.FAIL, 0);
-    }
-    assert.equal(execFileSync("git", ["status", "--porcelain"], { cwd: target, encoding: "utf8" }), "");
   });
 });

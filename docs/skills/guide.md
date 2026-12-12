@@ -53,20 +53,6 @@ Useful flags & native installers:
 
 > **Transparent and non-destructive:** Installation copies only the skill directories (`reflexive-init/`, `reflexive-setup/`, `reflexive-doctor/`). It never overwrites your existing `AGENTS.md`, `CLAUDE.md`, `Makefile`, `CODEOWNERS`, or CI workflows, and never requires cloning the Reflexive Engineering website repository.
 
-### Optional Agensi access
-
-The Agensi pack is planned. Use the GitHub installation above until a verified listing is available. The playbook, templates and local skills are free to use without an Agensi account.
-
-Once the pack is live, connect your coding agent using [Agensi’s MCP setup](https://www.agensi.io/mcp), sign in and open the target repository. Ask for the pack and the specific skill by name. MCP loads instructions on demand, so a global install and local slash commands are unnecessary for this route.
-
-```text
-Use reflexive-doctor from the Reflexive Engineering repository adoption pack.
-Audit this repository without editing files. Report the checks you ran,
-any gaps you found and what still needs human review.
-```
-
-The agent needs working-tree access. Automated checks also need a shell and Node.js 22+. A pack can supply instructions and scripts, but it cannot grant local permissions or configure branch rules for you. Confirm the agent loaded the expected skill before authorizing any setup.
-
 ---
 
 ## 3. Adapting to Every Repository Archetype
@@ -155,5 +141,3 @@ In this separate [playbook example](https://alpercandemir.github.io/reflexive-en
 - Regenerate thin Claude Code adapters with `make sync-skills` (`node scripts/sync-skill-adapters.mjs`).
 - Validate skills, adapters, plugin manifests, example plans, and run all automated scenario tests with `make verify` (or `make verify-skills` + `make test`).
 - See worked adoption plans under [`docs/skills/examples/README.md`](examples/README.md) and evaluation results in [`docs/skills/evals/adoption-evals.md`](evals/adoption-evals.md).
-
-For a separate distribution build, see the [Agensi pack instructions](../agensi/README.md).
