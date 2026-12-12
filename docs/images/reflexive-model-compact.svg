@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="392" viewBox="0 0 440 392" role="img" aria-labelledby="rmc-title rmc-desc">
+  <title id="rmc-title">Sessions reset — repositories remember</title>
+  <desc id="rmc-desc">Session 1 omits a tenant filter and review catches it. The engineer encodes a required tenantId and protected test behind the main branch boundary. In Session 2, make verify catches the omission before review.</desc>
+  <style>
+    svg {
+      --plate: #faf9f6; --plate-b: #e2dfd7; --surf: #ffffff; --surf-b: #dedbd2;
+      --ink: #181715; --sec: #4f4c45; --mut: #706c63; --bound: #2f2d29;
+      --acc: #1d4ed8; --acc-t: #eef3fc; --acc-b: #bfd2f6; --neg: #b91c1c; --code: #f3f1ec;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --plate: #151513; --plate-b: #2b2925; --surf: #201f1c; --surf-b: #32302b;
+        --ink: #efece6; --sec: #b8b3a8; --mut: #8f8a80; --bound: #c8c3b8;
+        --acc: #60a5fa; --acc-t: #162134; --acc-b: #2a446e; --neg: #f87171; --code: #292824;
+      }
+    }
+    .sans { font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
+  <defs>
+    <marker id="rmc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--acc)"/>
+    </marker>
+    <clipPath id="rmc-clip">
+      <rect x="20" y="188" width="400" height="74" rx="10"/>
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="439" height="391" rx="14" fill="var(--plate)" stroke="var(--plate-b)"/>
+  <text class="sans" x="20" y="34" font-size="16" font-weight="600" letter-spacing="-0.02em" fill="var(--ink)">Sessions reset — repositories remember</text>
+  <line x1="20" y1="50" x2="420" y2="50" stroke="var(--plate-b)"/>
+
+  <rect x="20" y="66" width="400" height="68" rx="9" fill="var(--surf)" stroke="var(--surf-b)"/>
+  <text class="sans" x="36" y="90" font-size="14" font-weight="600" fill="var(--ink)">Session 1</text>
+  <rect x="280" y="75" width="126" height="22" rx="5" fill="var(--code)"/>
+  <text class="mono" x="343" y="90" text-anchor="middle" font-size="11.5" fill="var(--sec)">invoices(range)</text>
+  <circle cx="41" cy="113" r="4" fill="var(--neg)"/>
+  <text class="sans" x="53" y="117" font-size="13" fill="var(--sec)">Reviewer catches missing tenant filter</text>
+
+  <line x1="220" y1="134" x2="220" y2="180" stroke="var(--acc)" stroke-width="1.75" marker-end="url(#rmc-arr)"/>
+
+  <line x1="20" y1="158" x2="420" y2="158" stroke="var(--bound)" stroke-width="1.75"/>
+  <rect x="74" y="146" width="292" height="24" rx="12" fill="var(--plate)" stroke="var(--surf-b)"/>
+  <text class="mono" x="220" y="162" text-anchor="middle" font-size="11" font-weight="500" fill="var(--ink)">Protected on main · CODEOWNERS + ruleset</text>
+
+  <g clip-path="url(#rmc-clip)">
+    <rect x="20" y="188" width="400" height="74" fill="var(--acc-t)"/>
+    <rect x="20" y="188" width="5" height="74" fill="var(--acc)"/>
+  </g>
+  <rect x="20" y="188" width="400" height="74" rx="10" fill="none" stroke="var(--acc-b)" stroke-width="1.25"/>
+  <text class="sans" x="38" y="214" font-size="14" font-weight="600" fill="var(--acc)">Inherited check encoded on main</text>
+  <text class="sans" x="38" y="238" font-size="13" fill="var(--ink)">Require tenantId + protected isolation test</text>
+
+  <line x1="220" y1="262" x2="220" y2="294" stroke="var(--acc)" stroke-width="1.75" marker-end="url(#rmc-arr)"/>
+
+  <rect x="20" y="302" width="400" height="68" rx="9" fill="var(--surf)" stroke="var(--acc-b)" stroke-width="1.25"/>
+  <text class="sans" x="36" y="326" font-size="14" font-weight="600" fill="var(--ink)">Session 2</text>
+  <rect x="280" y="311" width="126" height="22" rx="5" fill="var(--code)"/>
+  <text class="mono" x="343" y="326" text-anchor="middle" font-size="11.5" fill="var(--sec)">invoices(range)</text>
+  <text class="sans" x="36" y="352" font-size="13" font-weight="600" fill="var(--acc)">Stopped by make verify before human review</text>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="428" viewBox="0 0 880 428" role="img" aria-labelledby="aw-title aw-desc">
+  <title id="aw-title">Three adoption skills behind one human approval boundary</title>
+  <desc id="aw-desc">reflexive-doctor runs read-only structural and drift audits without editing files. reflexive-init scans the repository and writes only .reflexive/adoption-plan.md with approval pending. Behind the human approval boundary, reflexive-setup verifies git drift and applies only approved steps—completing safe steps like STEP-01 while leaving blocked steps paused—then loops back to reflexive-doctor.</desc>
+  <style>
+    .sans { font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  </style>
+  <defs>
+    <marker id="aw-arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="aw-arr-wire" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5z" fill="#9a958b"/>
+    </marker>
+    <clipPath id="aw-card3-clip">
+      <rect x="548" y="112" width="300" height="196" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="427" rx="14" fill="#faf9f6" stroke="#e2dfd7"/>
+
+  <!-- Header -->
+  <text class="sans" x="32" y="40" font-size="18.5" font-weight="600" letter-spacing="-0.02em" fill="#181715">Three skills behind one human approval boundary</text>
+  <text class="sans" x="848" y="40" text-anchor="end" font-size="12.5" fill="#706c63">Zero edits to app code or CI before approval</text>
+  <line x1="32" y1="60" x2="848" y2="60" stroke="#e5e2da"/>
+
+  <!-- Zone headers (clean separation, zero overlap with center boundary pill) -->
+  <text class="sans" x="32" y="88" font-size="12" font-weight="600" fill="#4f4c45">Read-only &amp; planning</text>
+  <text class="sans" x="588" y="88" font-size="12" font-weight="600" fill="#1d4ed8">Approved execution</text>
+  <text class="sans" x="848" y="88" text-anchor="end" font-size="11.5" fill="#706c63">Refuses while pending</text>
+
+  <!-- Signature vertical human approval boundary -->
+  <line x1="508" y1="96" x2="508" y2="336" stroke="#2f2d29" stroke-width="1.75"/>
+  <rect x="444" y="72" width="128" height="24" rx="12" fill="#faf9f6" stroke="#bfd2f6" stroke-width="1.25"/>
+  <text class="sans" x="508" y="88" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">Human approval</text>
+
+  <!-- Card 01: reflexive-doctor -->
+  <rect x="32" y="112" width="204" height="196" rx="10" fill="#ffffff" stroke="#dedbd2"/>
+  <text class="mono" x="48" y="138" font-size="12" font-weight="600" fill="#1d4ed8">01</text>
+  <rect x="148" y="123" width="74" height="21" rx="5" fill="#ecfdf3" stroke="#bbf7d0"/>
+  <text class="sans" x="185" y="137" text-anchor="middle" font-size="11" font-weight="500" fill="#15803d">Read-only</text>
+  <text class="mono" x="48" y="166" font-size="14" font-weight="600" fill="#181715">reflexive-doctor</text>
+  <text class="sans" x="48" y="191" font-size="12.5" fill="#4f4c45">Checks instructions,</text>
+  <text class="sans" x="48" y="209" font-size="12.5" fill="#4f4c45">verify target, CI &amp; drift.</text>
+  <text class="sans" x="48" y="233" font-size="12" fill="#706c63">Separates facts from</text>
+  <text class="sans" x="48" y="249" font-size="12" fill="#706c63">human judgment.</text>
+  <line x1="48" y1="274" x2="220" y2="274" stroke="#e5e2da"/>
+  <text class="mono" x="48" y="294" font-size="11" fill="#706c63">Writes: nothing</text>
+
+  <!-- Arrow 01 -> 02 -->
+  <line x1="236" y1="210" x2="258" y2="210" stroke="#9a958b" stroke-width="1.5" marker-end="url(#aw-arr-wire)"/>
+
+  <!-- Card 02: reflexive-init -->
+  <rect x="266" y="112" width="210" height="196" rx="10" fill="#ffffff" stroke="#dedbd2"/>
+  <text class="mono" x="282" y="138" font-size="12" font-weight="600" fill="#1d4ed8">02</text>
+  <rect x="392" y="123" width="70" height="21" rx="5" fill="#f3f1ec"/>
+  <text class="sans" x="427" y="137" text-anchor="middle" font-size="11" font-weight="500" fill="#4f4c45">Plan only</text>
+  <text class="mono" x="282" y="166" font-size="14" font-weight="600" fill="#181715">reflexive-init</text>
+  <text class="sans" x="282" y="191" font-size="12.5" fill="#4f4c45">Scans stack &amp; gaps,</text>
+  <text class="sans" x="282" y="209" font-size="12.5" fill="#4f4c45">asks only high-impact</text>
+  <text class="sans" x="282" y="227" font-size="12.5" fill="#4f4c45">missing decisions.</text>
+  <text class="sans" x="282" y="250" font-size="12" fill="#706c63">Starts approval: pending</text>
+  <line x1="282" y1="274" x2="460" y2="274" stroke="#e5e2da"/>
+  <text class="mono" x="282" y="294" font-size="11" fill="#706c63">Writes: adoption-plan.md</text>
+
+  <!-- Arrow crossing vertical Human Approval Boundary -->
+  <line x1="476" y1="210" x2="540" y2="210" stroke="#1d4ed8" stroke-width="1.75" marker-end="url(#aw-arr-acc)"/>
+  <circle cx="508" cy="210" r="4.5" fill="#faf9f6" stroke="#1d4ed8" stroke-width="2"/>
+
+  <!-- Card 03: reflexive-setup (one cobalt moment + aligned partial-approval proof) -->
+  <g clip-path="url(#aw-card3-clip)">
+    <rect x="548" y="112" width="300" height="196" fill="#eef3fc"/>
+    <rect x="548" y="112" width="5" height="196" fill="#1d4ed8"/>
+  </g>
+  <rect x="548" y="112" width="300" height="196" rx="10" fill="none" stroke="#bfd2f6" stroke-width="1.25"/>
+  <text class="mono" x="566" y="138" font-size="12" font-weight="600" fill="#1d4ed8">03</text>
+  <rect x="732" y="123" width="102" height="21" rx="5" fill="#dbe7fc"/>
+  <text class="sans" x="783" y="137" text-anchor="middle" font-size="11" font-weight="500" fill="#1d4ed8">Approved steps</text>
+  <text class="mono" x="566" y="166" font-size="14" font-weight="600" fill="#181715">reflexive-setup</text>
+  <text class="sans" x="566" y="187" font-size="12" fill="#4f4c45">Checks git drift; applies safe approved steps:</text>
+
+  <!-- Embedded real partial-approval table (uniform column alignment!) -->
+  <rect x="566" y="198" width="268" height="94" rx="7" fill="#ffffff" stroke="#bfd2f6"/>
+  <!-- Row 1 -->
+  <text class="mono" x="576" y="220" font-size="11" font-weight="600" fill="#1d4ed8">STEP-01</text>
+  <rect x="634" y="207" width="68" height="18" rx="4" fill="#ecfdf3"/>
+  <text class="mono" x="668" y="219.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#15803d">completed</text>
+  <text class="sans" x="712" y="220" font-size="11.5" fill="#181715">Add verify script</text>
+  <line x1="576" y1="230" x2="824" y2="230" stroke="#e5e2da"/>
+  <!-- Row 2 -->
+  <text class="mono" x="576" y="250" font-size="11" font-weight="600" fill="#706c63">STEP-02</text>
+  <rect x="634" y="237" width="68" height="18" rx="4" fill="#fffbeb"/>
+  <text class="mono" x="668" y="249.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9a4708">blocked</text>
+  <text class="sans" x="712" y="250" font-size="11.5" fill="#4f4c45">AGENTS vs CLAUDE</text>
+  <line x1="576" y1="260" x2="824" y2="260" stroke="#e5e2da"/>
+  <!-- Row 3 -->
+  <text class="mono" x="576" y="280" font-size="11" font-weight="600" fill="#706c63">STEP-03</text>
+  <rect x="634" y="267" width="68" height="18" rx="4" fill="#fffbeb"/>
+  <text class="mono" x="668" y="279.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9a4708">blocked</text>
+  <text class="sans" x="712" y="280" font-size="11.5" fill="#4f4c45">Confirm owners</text>
+
+  <!-- Bottom return loop anchored by .reflexive/adoption-plan.md -->
+  <path d="M698 308V368Q698 378 688 378H144Q134 378 134 368V316" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#aw-arr-acc)"/>
+  <rect x="180" y="360" width="480" height="34" rx="17" fill="#ffffff" stroke="#dedbd2"/>
+  <text x="420" y="381" text-anchor="middle"><tspan class="mono" font-size="11.5" font-weight="600" fill="#181715">.reflexive/adoption-plan.md</tspan><tspan class="sans" font-size="12" fill="#706c63">  ·  shared state across sessions &amp; agents</tspan></text>
+  <text class="sans" x="714" y="374" font-size="11.5" fill="#706c63">Verify &amp; re-audit</text>
+  <text class="sans" x="714" y="389" font-size="11.5" fill="#706c63">on future commits</text>
+</svg>
