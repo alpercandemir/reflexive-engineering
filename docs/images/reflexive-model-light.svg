@@ -1,98 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="476" viewBox="0 0 880 476" role="img" aria-labelledby="rm-title rm-desc">
-  <title id="rm-title">Sessions reset — repositories can remember</title>
-  <desc id="rm-desc">Comparison across two blank coding sessions. Without repository memory, Session 1 and Session 2 both omit a tenant filter in invoices(range) and the reviewer catches the same bug twice. With Reflexive Engineering, an engineer encodes a required tenantId parameter and protected test on main after Session 1; the check sits behind the protected main boundary and stops Session 2 during make verify before human review.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="428" viewBox="0 0 800 428" role="img" aria-labelledby="f1-title f1-desc">
+  <title id="f1-title">Sessions reset — repositories can remember</title>
+  <desc id="f1-desc">Comparison across two blank coding sessions. Without repository memory, Session 1 and Session 2 both omit a tenant filter in invoices(range) and the reviewer catches the same omission twice. With Reflexive Engineering, after Session 1 an engineer encodes a required tenantId parameter and protected invariant check on main; Session 2 is blocked by make verify at the protected boundary before reaching code review.</desc>
+  <!-- reflexive-model: light/dark pair. Geometry is identical; only CSS color tokens differ. -->
   <style>
-    .sans { font-family: Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    svg {
+      --plate: #faf9f6;
+      --plate-border: #e5e2da;
+      --surface: #ffffff;
+      --ink: #1f1d1a;
+      --secondary: #57534c;
+      --muted: #767168;
+      --hairline: #e5e2da;
+      --rail: #cbc6bc;
+      --accent: #1d4ed8;
+      --accent-tint: #eef3fc;
+      --accent-border: #bfd2f6;
+      --negative: #c4382c;
+    }
+    .plate { fill: var(--plate); stroke: var(--plate-border); stroke-width: 1; }
+    .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .eyebrow { font-size: 12px; font-weight: 400; fill: var(--muted); }
+    .title { font-size: 20px; font-weight: 500; letter-spacing: -0.015em; fill: var(--ink); }
+    .sec { font-size: 13px; font-weight: 500; fill: var(--secondary); }
+    .sec-accent { font-size: 13px; font-weight: 500; fill: var(--accent); }
+    .h { font-size: 14px; font-weight: 500; fill: var(--ink); }
+    .s { font-size: 13px; font-weight: 400; fill: var(--secondary); }
+    .m { font-size: 12px; font-weight: 400; fill: var(--muted); }
+    .code { font-size: 12.5px; font-weight: 400; fill: var(--secondary); }
+    .neg { font-size: 13px; font-weight: 500; fill: var(--negative); }
+    .acc { font-size: 13px; font-weight: 500; fill: var(--accent); }
+    .acc-h { font-size: 14px; font-weight: 500; fill: var(--accent); }
+    .hair { stroke: var(--hairline); stroke-width: 1; fill: none; }
+    .rail { stroke: var(--rail); stroke-width: 1.5; fill: none; }
+    .rail-dash { stroke: var(--rail); stroke-width: 1.25; stroke-dasharray: 3 4; fill: none; }
+    .boundary { stroke: var(--secondary); stroke-width: 1.5; fill: none; }
+    .dot-blank { fill: var(--plate); stroke: var(--ink); stroke-width: 1.5; }
+    .dot-neg { fill: var(--negative); }
+    .dot-gate { fill: var(--plate); stroke: var(--accent); stroke-width: 1.75; }
+    .wire-acc { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+    .stop-bar { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+    .memory-card { fill: var(--accent-tint); stroke: var(--accent-border); stroke-width: 1; }
+    .memory-bar { fill: var(--accent); }
+    .ah-acc { fill: var(--accent); }
   </style>
   <defs>
-    <marker id="rm-arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M1 1.5L9 5L1 8.5z" fill="#1d4ed8"/>
+    <marker id="f1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ah-acc" d="M0 1.5L9 5L0 8.5z"/>
     </marker>
-    <marker id="rm-arr-wire" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M1 1.5L9 5L1 8.5z" fill="#9a958b"/>
-    </marker>
-    <clipPath id="rm-card-clip">
-      <rect x="236" y="366" width="408" height="78" rx="10"/>
-    </clipPath>
   </defs>
 
-  <rect x="0.5" y="0.5" width="879" height="475" rx="14" fill="#faf9f6" stroke="#e2dfd7"/>
+  <rect class="plate" x="0.5" y="0.5" width="799" height="427" rx="12"/>
 
   <!-- Header -->
-  <text class="sans" x="32" y="40" font-size="18.5" font-weight="600" letter-spacing="-0.02em" fill="#181715">Sessions reset — repositories can remember</text>
-  <text class="sans" x="848" y="40" text-anchor="end" font-size="12.5" fill="#706c63">Same task across two blank coding sessions</text>
-  <line x1="32" y1="60" x2="848" y2="60" stroke="#e5e2da"/>
+  <text class="sans eyebrow" x="32" y="32">Reflexive model</text>
+  <text class="sans eyebrow" x="768" y="32" text-anchor="end">Across stateless coding sessions</text>
+  <text class="sans title" x="32" y="60">Sessions reset — repositories can remember</text>
+  <line class="hair" x1="32" y1="80" x2="768" y2="80"/>
 
-  <!-- Band 1: Without repo memory -->
-  <rect x="32" y="76" width="816" height="114" rx="10" fill="#f3f1ec" stroke="#e5e2da"/>
-  <text class="sans" x="48" y="100" font-size="12.5" font-weight="600" fill="#4f4c45">Without repo memory</text>
-  <text class="sans" x="832" y="100" text-anchor="end" font-size="12" fill="#706c63">PR fix disappears when the session ends</text>
+  <!-- Row 1: Without repo memory -->
+  <text class="sans sec" x="32" y="108">Without repo memory</text>
+  <text class="sans m" x="768" y="108" text-anchor="end">○ blank session</text>
 
-  <!-- Session 1 (Without) -->
-  <rect x="48" y="112" width="340" height="64" rx="8" fill="#ffffff" stroke="#dedbd2"/>
-  <text class="sans" x="64" y="135" font-size="13.5" font-weight="600" fill="#181715">Session 1</text>
-  <rect x="248" y="119" width="126" height="22" rx="5" fill="#f3f1ec"/>
-  <text class="mono" x="311" y="134" text-anchor="middle" font-size="11.5" fill="#4f4c45">invoices(range)</text>
-  <circle cx="69" cy="157" r="4" fill="#b91c1c"/>
-  <text class="sans" x="81" y="161" font-size="12.5" font-weight="500" fill="#b91c1c">Reviewer catches missing tenant filter</text>
+  <line class="rail" x1="36" y1="136" x2="344" y2="136"/>
+  <line class="rail-dash" x1="356" y1="136" x2="432" y2="136"/>
+  <line class="rail" x1="444" y1="136" x2="752" y2="136"/>
 
-  <!-- Reset bridge -->
-  <line x1="396" y1="144" x2="478" y2="144" stroke="#9a958b" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#rm-arr-wire)"/>
-  <text class="mono" x="440" y="136" text-anchor="middle" font-size="11" fill="#706c63">resets</text>
+  <text class="sans m" x="394" y="128" text-anchor="middle">resets</text>
 
-  <!-- Session 2 (Without) -->
-  <rect x="492" y="112" width="340" height="64" rx="8" fill="#ffffff" stroke="#dedbd2"/>
-  <text class="sans" x="508" y="135" font-size="13.5" font-weight="600" fill="#181715">Session 2</text>
-  <rect x="692" y="119" width="126" height="22" rx="5" fill="#f3f1ec"/>
-  <text class="mono" x="755" y="134" text-anchor="middle" font-size="11.5" fill="#4f4c45">invoices(range)</text>
-  <circle cx="513" cy="157" r="4" fill="#b91c1c"/>
-  <text class="sans" x="525" y="161" font-size="12.5" font-weight="500" fill="#b91c1c">Reviewer catches the same bug again</text>
+  <circle class="dot-blank" cx="36" cy="136" r="4"/>
+  <circle class="dot-neg" cx="344" cy="136" r="4"/>
+  <text class="sans" x="32" y="160"><tspan class="h">Session 1</tspan><tspan class="mono code">  invoices(range)</tspan></text>
+  <text class="sans" x="32" y="180"><tspan class="neg">Reviewer catches missing tenant filter</tspan><tspan class="m"> · fixed in PR only</tspan></text>
 
-  <!-- Band 2: With Reflexive Engineering -->
-  <text class="sans" x="32" y="220" font-size="13" font-weight="600" fill="#1d4ed8">With Reflexive Engineering</text>
-  <text class="sans" x="848" y="220" text-anchor="end" font-size="12" fill="#706c63">Protected checks live on main — a PR branch cannot weaken them</text>
+  <circle class="dot-blank" cx="444" cy="136" r="4"/>
+  <circle class="dot-neg" cx="752" cy="136" r="4"/>
+  <text class="sans" x="440" y="160"><tspan class="h">Session 2</tspan><tspan class="mono code">  invoices(range)</tspan></text>
+  <text class="sans neg" x="440" y="180">Reviewer catches the same omission again</text>
 
-  <!-- Session 1 (With) -->
-  <rect x="48" y="234" width="340" height="66" rx="8" fill="#ffffff" stroke="#dedbd2"/>
-  <text class="sans" x="64" y="258" font-size="13.5" font-weight="600" fill="#181715">Session 1</text>
-  <rect x="248" y="242" width="126" height="22" rx="5" fill="#f3f1ec"/>
-  <text class="mono" x="311" y="257" text-anchor="middle" font-size="11.5" fill="#4f4c45">invoices(range)</text>
-  <circle cx="69" cy="280" r="3.5" fill="#4f4c45"/>
-  <text class="sans" x="81" y="284" font-size="12.5" fill="#4f4c45">Review catches missing tenant filter</text>
+  <!-- Section divider -->
+  <line class="hair" x1="32" y1="204" x2="768" y2="204"/>
 
-  <!-- Session 2 (With - stopped before review) -->
-  <rect x="492" y="234" width="340" height="66" rx="8" fill="#ffffff" stroke="#bfd2f6" stroke-width="1.25"/>
-  <text class="sans" x="508" y="258" font-size="13.5" font-weight="600" fill="#181715">Session 2</text>
-  <rect x="692" y="242" width="126" height="22" rx="5" fill="#f3f1ec"/>
-  <text class="mono" x="755" y="257" text-anchor="middle" font-size="11.5" fill="#4f4c45">invoices(range)</text>
-  <path d="M513 275l5 2.4v3.4c0 2.7-2.1 4.8-5 5.6-2.9-.8-5-2.9-5-5.6v-3.4l5-2.4z" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linejoin="round"/>
-  <text class="sans" x="526" y="284" font-size="12.5" font-weight="600" fill="#1d4ed8">Stopped by make verify before review</text>
+  <!-- Row 2: With Reflexive Engineering -->
+  <text class="sans sec-accent" x="32" y="232">With Reflexive Engineering</text>
+  <text class="sans m" x="768" y="232" text-anchor="end">Checks live on main, outside the PR branch</text>
+
+  <!-- Session 1 above line -->
+  <circle class="dot-blank" cx="36" cy="260" r="4"/>
+  <text class="sans" x="48" y="264"><tspan class="h">Session 1</tspan><tspan class="mono code">  invoices(range)</tspan></text>
+  <text class="sans s" x="48" y="284">Review catches missing tenant filter</text>
+
+  <!-- Session 2 above line -->
+  <circle class="dot-blank" cx="444" cy="260" r="4"/>
+  <text class="sans" x="456" y="264"><tspan class="h">Session 2</tspan><tspan class="mono code">  invoices(range)</tspan></text>
+  <text class="sans acc" x="456" y="284">Stopped by make verify before review</text>
+
+  <!-- Hard stop hitting protection line -->
+  <line class="wire-acc" x1="504" y1="292" x2="504" y2="312"/>
+  <line class="stop-bar" x1="488" y1="312" x2="520" y2="312"/>
 
   <!-- Signature horizontal protection boundary -->
-  <line x1="32" y1="334" x2="848" y2="334" stroke="#2f2d29" stroke-width="1.75"/>
-  <rect x="272" y="321" width="336" height="26" rx="13" fill="#faf9f6" stroke="#dedbd2"/>
-  <text class="mono" x="440" y="338" text-anchor="middle" font-size="11.5" font-weight="500" fill="#181715">Protected on main · CODEOWNERS + ruleset</text>
+  <line class="boundary" x1="32" y1="320" x2="768" y2="320"/>
+  <text class="sans m" x="32" y="340">Protected on main · CODEOWNERS + branch ruleset</text>
 
-  <!-- Inherited check card (one bright cobalt moment) -->
-  <g clip-path="url(#rm-card-clip)">
-    <rect x="236" y="366" width="408" height="78" fill="#eef3fc"/>
-    <rect x="236" y="366" width="5" height="78" fill="#1d4ed8"/>
-  </g>
-  <rect x="236" y="366" width="408" height="78" rx="10" fill="none" stroke="#bfd2f6" stroke-width="1.25"/>
-  <text class="sans" x="256" y="393" font-size="14" font-weight="600" fill="#1d4ed8">Inherited check on main</text>
-  <rect x="506" y="378" width="124" height="22" rx="5" fill="#dbe7fc"/>
-  <text class="mono" x="568" y="393" text-anchor="middle" font-size="11" font-weight="500" fill="#1d4ed8">tests/protected/</text>
-  <text class="sans" x="256" y="418" font-size="12.5" fill="#181715">Require tenantId argument + protected tenant-isolation test</text>
+  <!-- One bright moment: inherited repository check card -->
+  <rect class="memory-card" x="440" y="340" width="328" height="60" rx="8"/>
+  <rect class="memory-bar" x="440" y="340" width="4" height="60" rx="2"/>
+  <text class="sans acc-h" x="460" y="364">Inherited check on main</text>
+  <text class="sans s" x="460" y="384">Required tenantId + protected invariant test</text>
 
-  <!-- Symmetrical reflexive loop wires across boundary -->
-  <path d="M180 300V395Q180 405 190 405H228" fill="none" stroke="#1d4ed8" stroke-width="1.75" marker-end="url(#rm-arr-acc)"/>
-  <circle cx="180" cy="334" r="4.5" fill="#faf9f6" stroke="#1d4ed8" stroke-width="2"/>
-  <text class="sans" x="166" y="393" text-anchor="end" font-size="12" font-weight="600" fill="#1d4ed8">Engineer encodes</text>
-  <text class="sans" x="166" y="410" text-anchor="end" font-size="11.5" fill="#706c63">On repeat or high cost</text>
-
-  <path d="M644 405H690Q700 405 700 395V308" fill="none" stroke="#1d4ed8" stroke-width="1.75" marker-end="url(#rm-arr-acc)"/>
-  <circle cx="700" cy="334" r="4.5" fill="#faf9f6" stroke="#1d4ed8" stroke-width="2"/>
-  <text class="sans" x="714" y="393" font-size="12" font-weight="600" fill="#1d4ed8">Enforced in CI</text>
-  <text class="sans" x="714" y="410" font-size="11.5" fill="#706c63">Before human review</text>
+  <!-- Single Cobalt promotion elbow connecting Session 1 across boundary -->
+  <path class="wire-acc" d="M280 280 H344 V370 H434" marker-end="url(#f1-arr)"/>
+  <circle class="dot-gate" cx="344" cy="320" r="4"/>
+  <text class="sans acc" x="332" y="366" text-anchor="end">Engineer encodes check</text>
+  <text class="sans m" x="332" y="384" text-anchor="end">On repeat or high-cost failure</text>
 </svg>
